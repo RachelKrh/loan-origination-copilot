@@ -360,6 +360,7 @@ class AuditEvent(BaseModel):
     latency_ms: int | None = None
     tokens: int | None = None
     detail: str = ""
+    trace_id: str | None = None   # links this audit line to its span in var/traces.jsonl
 
 
 # --------------------------------------------------------------------------- #

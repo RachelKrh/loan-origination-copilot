@@ -108,7 +108,10 @@ class ToolBox:
             raise LimitExceeded("max_tool_calls", total, cap)
         self.counts[tool] = self.counts.get(tool, 0) + 1
         t0 = time.monotonic()
-        result = TOOLS[tool](*args, **kwargs)
+        from loan_agents.observability import span
+        with span(f"tool:{tool}", agent=self.agent) as sp:
+            result = TOOLS[tool](*args, **kwargs)
+            sp.set_attribute("ok", bool(getattr(result, "ok", getattr(result, "status", "") == "SCORED")))
         ok = getattr(result, "ok", None)
         if ok is None and hasattr(result, "status"):
             ok = result.status == "SCORED"

@@ -56,6 +56,12 @@ def view(ref: str) -> View:
 
 
 def _drive(ref: str, inp, on_update: OnUpdate | None) -> View:
+    from loan_agents.observability import span
+    with span("copilot.run", application_ref=ref, resumed=isinstance(inp, Command)):
+        return _drive_graph(ref, inp, on_update)
+
+
+def _drive_graph(ref: str, inp, on_update: OnUpdate | None) -> View:
     app = graph.get_app()
     if on_update is None:
         app.invoke(inp, _cfg(ref))

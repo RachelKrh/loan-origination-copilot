@@ -20,6 +20,7 @@ from langgraph.errors import GraphBubbleUp
 from langgraph.graph import END, START, StateGraph
 
 from loan_agents.agents import action, doc_intel, human, intake, memo, policy, scorecard_node
+from loan_agents import observability as obs
 from loan_agents.audit import logger as audit
 from loan_agents.common import models
 from loan_agents.common.models import ApplicationInfo, GuardrailResult, HumanDecisionType
@@ -58,6 +59,10 @@ def wrap(name: str, fn: Callable[[dict], dict]) -> Callable[[dict], dict]:
         steps = state.get("steps", 0) + 1
         t0 = time.monotonic()
         ref = state.get("application_ref", "?")
+        with obs.span(f"node:{name}", application_ref=ref, round=state.get("round", 1), step=steps):
+            return _run(state, steps, t0, ref)
+
+    def _run(state: dict, steps: int, t0: float, ref: str) -> dict:
         try:
             limits.check({**state, "steps": steps})
             upd = fn(state) or {}

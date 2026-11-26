@@ -21,6 +21,11 @@ def _dir() -> Path:
     return d
 
 
+def _trace_id() -> str | None:
+    from loan_agents.observability import current_trace_id
+    return current_trace_id()
+
+
 def digest(obj) -> str:
     if hasattr(obj, "model_dump_json"):
         raw = obj.model_dump_json()
@@ -40,6 +45,7 @@ def event(application_ref: str, actor: str, step: str, *, detail: str = "", stat
         ts=datetime.now(timezone.utc), application_ref=application_ref, actor=actor, step=step,
         model=model, prompt_version=prompt_version, tool=tool, status=status,
         latency_ms=latency_ms, tokens=tokens, detail=detail[:2000],
+        trace_id=_trace_id(),
         input_hash=digest(inputs) if inputs is not None else None,
         output_hash=digest(outputs) if outputs is not None else None,
     )

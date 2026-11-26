@@ -79,6 +79,19 @@ def _get_chat():
 
 def structured(prompt_name: str, variables: dict, schema: type[T],
                fallback: Callable[[], T]) -> LLMResult:
+    from loan_agents.observability import span
+    with span(f"llm:{prompt_name}") as sp:
+        res = _structured(prompt_name, variables, schema, fallback)
+        sp.set_attribute("model", res.model)
+        sp.set_attribute("prompt_version", res.prompt_version)
+        sp.set_attribute("tokens", res.tokens)
+        if res.fallback_reason:
+            sp.set_attribute("fallback_reason", res.fallback_reason[:160])
+        return res
+
+
+def _structured(prompt_name: str, variables: dict, schema: type[T],
+                fallback: Callable[[], T]) -> LLMResult:
     version, template = load_prompt(prompt_name)
     prompt = render(template, variables)
     assert_clean(prompt, f"prompt {version}")  # raises PIIViolation => node fails safe
