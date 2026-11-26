@@ -1,0 +1,51 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Data and knowledge</title><link rel="stylesheet" href="_style.css">
+<style>
+.lanes{display:grid;grid-template-rows:auto auto;gap:26px}
+.lane{border:2px dashed var(--line);border-radius:14px;padding:12px 16px 16px}
+.lane>.t{font-size:22px;font-weight:700;margin-bottom:10px;display:flex;justify-content:space-between;align-items:baseline}
+.lane>.t span{font-size:15px;font-weight:400;color:var(--muted)}
+.flow{display:flex;align-items:stretch}
+.flow .box{flex:1;min-width:0}
+.ar{flex:0 0 30px;display:flex;align-items:center;justify-content:center;font-size:24px;color:#6b7a84}
+.n{display:inline-flex;width:26px;height:26px;border-radius:50%;align-items:center;justify-content:center;background:var(--code-b);color:#fff;font-size:14px;font-weight:700;margin-right:6px;vertical-align:2px}
+.n.b{background:var(--llm-b)}.n.p{background:var(--orch-b)}
+.bottom{display:grid;grid-template-columns:1.25fr 1fr;gap:22px;margin-top:26px}
+.stat{display:inline-block;margin:8px 10px 0 0;padding:8px 14px;border-radius:9px;background:#fff;border:1px solid #b9cbd3;font-size:18px}
+.stat b{font-size:24px;color:var(--ink)}
+</style></head><body><div class="page">
+<header><div class="kicker">Data and knowledge · R3</div>
+<h1>From 842 PDFs and a 412-page manual to cited, verifiable evidence</h1>
+<div class="sub">Two separate pipelines: applicant evidence is extracted by code; policy knowledge is retrieved and every quote is checked</div></header>
+
+<div class="lanes">
+ <div class="lane"><div class="t">Applicant documents → structured, source-linked facts <span>50 dossiers · 842 PDFs · deterministic, no LLM in the numbers</span></div>
+  <div class="flow">
+   <div class="box code"><h3><span class="n">1</span>Discover</h3><ul><li>one folder per application</li><li>sha256 per file, versioned manifest</li><li>incremental re-runs</li></ul></div><div class="ar">▶</div>
+   <div class="box code"><h3><span class="n">2</span>Extract text</h3><ul><li>pypdf / pdfplumber per page</li><li>Tesseract OCR fallback</li><li>unreadable → human review</li></ul></div><div class="ar">▶</div>
+   <div class="box code"><h3><span class="n">3</span>Classify</h3><ul><li>10 document types</li><li>keyword rules on name + content</li><li>LLM only if rules fail</li></ul></div><div class="ar">▶</div>
+   <div class="box code"><h3><span class="n">4</span>Extract fields</h3><ul><li>label / pattern rules</li><li>each value: file, page, confidence</li><li>balances, turnover, periods, dates</li></ul></div><div class="ar">▶</div>
+   <div class="box guard"><h3><span class="n" style="background:var(--guard-b)">5</span>Protect</h3><ul><li>names, addresses → tokens</li><li>accounts → last 4</li><li>GSTIN → keyed fingerprint</li></ul></div><div class="ar">▶</div>
+   <div class="box code"><h3><span class="n">6</span>Validate</h3><ul><li>GSTIN, name, address match</li><li>balance chain, period gaps</li><li>date conflicts, duplicates</li></ul></div>
+  </div></div>
+
+ <div class="lane"><div class="t">Credit policy manual → clause-level retrieval with verified citations <span>16 chapters · 144 sections + 3 annexures · synthetic training edition</span></div>
+  <div class="flow">
+   <div class="box llm"><h3><span class="n b">1</span>Section split</h3><ul><li>headings → clause id (§6.1, §15.3)</li><li>chapter, page range, version (sha256)</li></ul></div><div class="ar">▶</div>
+   <div class="box llm"><h3><span class="n b">2</span>Chunk</h3><ul><li>147 sections → 1,975 chunks</li><li>~180 words, 40 overlap, stays inside a section</li></ul></div><div class="ar">▶</div>
+   <div class="box llm"><h3><span class="n b">3</span>Index</h3><ul><li>text-embedding-3-small, 1536-d, cosine (Chroma)</li><li>BM25 over the same chunks (offline)</li></ul></div><div class="ar">▶</div>
+   <div class="box llm"><h3><span class="n b">4</span>Retrieve</h3><ul><li>rule's query, filtered to its section</li><li>weak match (distance &gt; 0.75) → abstain</li></ul></div><div class="ar">▶</div>
+   <div class="box guard"><h3><span class="n" style="background:var(--guard-b)">5</span>Verify</h3><ul><li>quote must be in that section's text</li><li>not verified → can't reject (REFER)</li></ul></div>
+  </div></div>
+</div>
+
+<div class="bottom">
+ <div class="box"><h3>What the corpus looks like</h3>
+  <span class="stat"><b>299</b> bank statements</span><span class="stat"><b>199</b> GSTR-3B</span><span class="stat"><b>100</b> ITRs</span><span class="stat"><b>244</b> KYC documents</span><span class="stat"><b>10</b> labelled flaws</span>
+  <p style="margin-top:10px">Finding from the data: bank credits include GST, GSTR-3B taxable value does not, so every clean file showed −15.3%. GST is grossed up by 18% before comparing.</p></div>
+ <div class="box orch"><h3>Design choices</h3><ul>
+  <li>policy and applicant evidence in <b>separate</b> collections; applicant search needs an exact application id</li>
+  <li>only masked text can be embedded or sent to a model</li>
+  <li>the manual states no numeric limits, so thresholds are bank config, each citing its section</li></ul></div>
+</div>
+<footer><span>services/policy_rag (R3) · /search · /clauses/{§} · used by the Policy agent and the memo guard</span><span>All data synthetic</span></footer>
+</div></body></html>

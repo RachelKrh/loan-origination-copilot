@@ -1,0 +1,11 @@
+# One container runs everything (see Dockerfile). Secrets (optional Azure keys) come from .env.
+services:
+  copilot:
+    build: .
+    image: g1-banking-copilot:latest
+    env_file: [{path: .env, required: false}]
+    ports: ["8100:8100", "8000:8000", "8200:8200"]
+    volumes: [copilot-var:/app/var]
+    restart: unless-stopped
+volumes:
+  copilot-var: {}

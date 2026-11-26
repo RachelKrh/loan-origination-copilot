@@ -1,0 +1,72 @@
+{
+  "version": "Scorecard v3.2",
+  "note": "Mock of the bank's existing risk scorecard. Change the numbers here, not in code. Higher score = lower risk. Placeholder values for the demo: the real scorecard belongs to the Chief Risk Officer.",
+
+  "base_score": 711,
+  "score_min": 300,
+  "score_max": 900,
+
+  "bands": [
+    {"name": "Low",    "min_score": 720},
+    {"name": "Medium", "min_score": 600},
+    {"name": "High",   "min_score": 0}
+  ],
+
+  "reason_codes": {
+    "max_reasons": 3,
+    "min_points_lost": 0.5
+  },
+
+  "inputs": {
+    "bureau_score":              {"type": "int",   "min": 300, "max": 900, "description": "From the credit bureau"},
+    "business_vintage_years":    {"type": "float", "min": 0,   "max": 100, "description": "Years of relationship, from core banking"},
+    "cheque_returns_12m":        {"type": "int",   "min": 0,   "max": 50,  "description": "Cheque returns in 12 months, computed from bank statements in code"},
+    "turnover_variance_pct":     {"type": "float", "min": 0,   "max": 100, "description": "Gap between GST turnover and bank credits in percent, computed in code"},
+    "avg_balance_12m":           {"type": "int",                           "description": "Rupees, 12-month average balance (negative allowed for overdraft)"},
+    "requested_amount":          {"type": "int",   "min": 1,                "description": "Rupees"},
+    "annual_bank_credits":       {"type": "int",   "min": 1,                "description": "Rupees, verified annual credits from bank statements"},
+    "max_gst_filing_delay_days": {"type": "int",   "min": 0,   "max": 365, "description": "Longest GST filing delay in the last 12 months, in days"}
+  },
+
+  "derived_features": {
+    "balance_to_request_ratio": "max(avg_balance_12m, 0) / requested_amount",
+    "exposure_pct": "requested_amount / annual_bank_credits * 100"
+  },
+
+  "rules_note": "points = (clamp(value, input_min, input_max) - pivot) * slope, then clamp(points, min_points, max_points). Leave a field out for no limit.",
+
+  "rules": [
+    {"key": "bureau_score", "label": "Bureau score", "feature": "bureau_score",
+     "pivot": 700, "slope": 0.4,
+     "reason_code": "RC-BUREAU-SCORE", "reason_text": "Bureau score below benchmark"},
+
+    {"key": "business_vintage", "label": "Business vintage", "feature": "business_vintage_years",
+     "pivot": 3, "slope": 5, "input_max": 10,
+     "reason_code": "RC-VINTAGE", "reason_text": "Short business vintage"},
+
+    {"key": "cheque_returns", "label": "Cheque returns", "feature": "cheque_returns_12m",
+     "pivot": 0, "slope": -20, "input_max": 6,
+     "reason_code": "RC-CHEQUE-RETURNS", "reason_text": "Cheque returns in the last 12 months"},
+
+    {"key": "turnover_mismatch", "label": "Turnover mismatch", "feature": "turnover_variance_pct",
+     "pivot": 5, "slope": -3, "input_max": 40, "max_points": 0,
+     "reason_code": "RC-TURNOVER-MISMATCH", "reason_text": "Turnover differs across sources"},
+
+    {"key": "balance_buffer", "label": "Balance buffer", "feature": "balance_to_request_ratio",
+     "pivot": 0.15, "slope": 200, "input_max": 0.5,
+     "reason_code": "RC-BALANCE-BUFFER", "reason_text": "Short average balance buffer against the requested amount"},
+
+    {"key": "exposure", "label": "Exposure against credits", "feature": "exposure_pct",
+     "pivot": 10, "slope": -1.5, "input_max": 30,
+     "reason_code": "RC-EXPOSURE", "reason_text": "Requested limit is high against annual bank credits"},
+
+    {"key": "gst_delay", "label": "GST filing delay", "feature": "max_gst_filing_delay_days",
+     "pivot": 30, "slope": -0.5, "input_max": 120, "max_points": 0,
+     "reason_code": "RC-GST-DELAY", "reason_text": "Late GST filings"}
+  ],
+
+  "forbidden_fields": [
+    "gender", "sex", "religion", "caste", "community", "marital_status", "age", "nationality",
+    "pin_code", "pincode", "postal_code", "zip", "zipcode", "locality", "city", "district", "state", "address"
+  ]
+}

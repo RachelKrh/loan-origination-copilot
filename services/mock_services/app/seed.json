@@ -1,0 +1,1856 @@
+{
+ "customers": [
+  {
+   "customer_id": "CUST-0001",
+   "business_name": "Ambika Cold Storage LLP",
+   "kyc": {
+    "status": "verified",
+    "last_verified": "2026-01-03"
+   },
+   "bureau": {
+    "bureau_score": 747,
+    "report_date": "2026-11-20",
+    "active_loans": 3,
+    "enquiries_last_6m": 2,
+    "delinquencies_last_12m": 0,
+    "max_days_past_due_12m": 0
+   },
+   "accounts": [
+    {
+     "account_token": "ACCT-TOK-0001-01",
+     "account_type": "current",
+     "opened_date": "2017-09-04",
+     "status": "active",
+     "current_balance": 26902424,
+     "avg_balance_6m": 16182132,
+     "avg_balance_12m": 15479324
+    }
+   ]
+  },
+  {
+   "customer_id": "CUST-0002",
+   "business_name": "Aravalli Stone Crushers LLP",
+   "kyc": {
+    "status": "verified",
+    "last_verified": "2026-07-14"
+   },
+   "bureau": {
+    "bureau_score": 755,
+    "report_date": "2026-11-20",
+    "active_loans": 0,
+    "enquiries_last_6m": 0,
+    "delinquencies_last_12m": 0,
+    "max_days_past_due_12m": 0
+   },
+   "accounts": [
+    {
+     "account_token": "ACCT-TOK-0002-01",
+     "account_type": "current",
+     "opened_date": "2020-02-08",
+     "status": "active",
+     "current_balance": 17859529,
+     "avg_balance_6m": 11374327,
+     "avg_balance_12m": 10567560
+    }
+   ]
+  },
+  {
+   "customer_id": "CUST-0003",
+   "business_name": "Bhadra Hospitality LLP",
+   "kyc": {
+    "status": "verified",
+    "last_verified": "2026-10-02"
+   },
+   "bureau": {
+    "bureau_score": 743,
+    "report_date": "2026-11-20",
+    "active_loans": 1,
+    "enquiries_last_6m": 2,
+    "delinquencies_last_12m": 0,
+    "max_days_past_due_12m": 0
+   },
+   "accounts": [
+    {
+     "account_token": "ACCT-TOK-0003-01",
+     "account_type": "current",
+     "opened_date": "2021-10-19",
+     "status": "active",
+     "current_balance": 70334833,
+     "avg_balance_6m": 41449026,
+     "avg_balance_12m": 39777305
+    }
+   ]
+  },
+  {
+   "customer_id": "CUST-0004",
+   "business_name": "Brahmaputra Metal Works Private Limited",
+   "kyc": {
+    "status": "verified",
+    "last_verified": "2026-07-05"
+   },
+   "bureau": {
+    "bureau_score": 799,
+    "report_date": "2026-11-20",
+    "active_loans": 1,
+    "enquiries_last_6m": 1,
+    "delinquencies_last_12m": 0,
+    "max_days_past_due_12m": 0
+   },
+   "accounts": [
+    {
+     "account_token": "ACCT-TOK-0004-01",
+     "account_type": "current",
+     "opened_date": "2012-09-04",
+     "status": "active",
+     "current_balance": 37899592,
+     "avg_balance_6m": 21827432,
+     "avg_balance_12m": 21327395
+    }
+   ]
+  },
+  {
+   "customer_id": "CUST-0005",
+   "business_name": "Cauvery Garments Private Limited",
+   "kyc": {
+    "status": "verified",
+    "last_verified": "2026-02-18"
+   },
+   "bureau": {
+    "bureau_score": 741,
+    "report_date": "2026-11-20",
+    "active_loans": 1,
+    "enquiries_last_6m": 1,
+    "delinquencies_last_12m": 0,
+    "max_days_past_due_12m": 0
+   },
+   "accounts": [
+    {
+     "account_token": "ACCT-TOK-0005-01",
+     "account_type": "current",
+     "opened_date": "2014-12-03",
+     "status": "active",
+     "current_balance": 94526154,
+     "avg_balance_6m": 54925513,
+     "avg_balance_12m": 53631293
+    }
+   ]
+  },
+  {
+   "customer_id": "CUST-0006",
+   "business_name": "Chilika Seafood Exports LLP",
+   "kyc": {
+    "status": "verified",
+    "last_verified": "2026-08-19"
+   },
+   "bureau": {
+    "bureau_score": 796,
+    "report_date": "2026-11-20",
+    "active_loans": 3,
+    "enquiries_last_6m": 1,
+    "delinquencies_last_12m": 0,
+    "max_days_past_due_12m": 0
+   },
+   "accounts": [
+    {
+     "account_token": "ACCT-TOK-0006-01",
+     "account_type": "current",
+     "opened_date": "2019-08-12",
+     "status": "active",
+     "current_balance": 88926166,
+     "avg_balance_6m": 52519421,
+     "avg_balance_12m": 49892226
+    }
+   ]
+  },
+  {
+   "customer_id": "CUST-0007",
+   "business_name": "Coastline Logistics Private Limited",
+   "kyc": {
+    "status": "verified",
+    "last_verified": "2026-08-11"
+   },
+   "bureau": {
+    "bureau_score": 738,
+    "report_date": "2026-11-20",
+    "active_loans": 2,
+    "enquiries_last_6m": 2,
+    "delinquencies_last_12m": 0,
+    "max_days_past_due_12m": 0
+   },
+   "accounts": [
+    {
+     "account_token": "ACCT-TOK-0007-01",
+     "account_type": "current",
+     "opened_date": "2015-12-15",
+     "status": "active",
+     "current_balance": 46619491,
+     "avg_balance_6m": 27917957,
+     "avg_balance_12m": 26488383
+    }
+   ]
+  },
+  {
+   "customer_id": "CUST-0008",
+   "business_name": "Deccan Auto Components Private Limited",
+   "kyc": {
+    "status": "verified",
+    "last_verified": "2026-06-05"
+   },
+   "bureau": {
+    "bureau_score": 793,
+    "report_date": "2026-11-20",
+    "active_loans": 3,
+    "enquiries_last_6m": 0,
+    "delinquencies_last_12m": 0,
+    "max_days_past_due_12m": 0
+   },
+   "accounts": [
+    {
+     "account_token": "ACCT-TOK-0008-01",
+     "account_type": "current",
+     "opened_date": "2013-08-14",
+     "status": "active",
+     "current_balance": 80420403,
+     "avg_balance_6m": 47216429,
+     "avg_balance_12m": 43624237
+    }
+   ]
+  },
+  {
+   "customer_id": "CUST-0009",
+   "business_name": "Doon Hardware Private Limited",
+   "kyc": {
+    "status": "re_kyc_due",
+    "last_verified": "2023-04-11"
+   },
+   "bureau": {
+    "bureau_score": 801,
+    "report_date": "2026-11-20",
+    "active_loans": 2,
+    "enquiries_last_6m": 1,
+    "delinquencies_last_12m": 0,
+    "max_days_past_due_12m": 0
+   },
+   "accounts": [
+    {
+     "account_token": "ACCT-TOK-0009-01",
+     "account_type": "current",
+     "opened_date": "2020-08-19",
+     "status": "active",
+     "current_balance": 95121049,
+     "avg_balance_6m": 56283681,
+     "avg_balance_12m": 56266187
+    }
+   ]
+  },
+  {
+   "customer_id": "CUST-0010",
+   "business_name": "Ellora Trading Co LLP",
+   "kyc": {
+    "status": "verified",
+    "last_verified": "2026-02-02"
+   },
+   "bureau": {
+    "bureau_score": 762,
+    "report_date": "2026-11-20",
+    "active_loans": 3,
+    "enquiries_last_6m": 2,
+    "delinquencies_last_12m": 0,
+    "max_days_past_due_12m": 0
+   },
+   "accounts": [
+    {
+     "account_token": "ACCT-TOK-0010-01",
+     "account_type": "current",
+     "opened_date": "2013-12-23",
+     "status": "active",
+     "current_balance": 11553882,
+     "avg_balance_6m": 7893446,
+     "avg_balance_12m": 7506357
+    }
+   ]
+  },
+  {
+   "customer_id": "CUST-0011",
+   "business_name": "Ganga Pharma Distributors LLP",
+   "kyc": {
+    "status": "verified",
+    "last_verified": "2026-06-01"
+   },
+   "bureau": {
+    "bureau_score": 764,
+    "report_date": "2026-11-20",
+    "active_loans": 3,
+    "enquiries_last_6m": 2,
+    "delinquencies_last_12m": 0,
+    "max_days_past_due_12m": 0
+   },
+   "accounts": [
+    {
+     "account_token": "ACCT-TOK-0011-01",
+     "account_type": "current",
+     "opened_date": "2019-08-12",
+     "status": "active",
+     "current_balance": 39935551,
+     "avg_balance_6m": 24219073,
+     "avg_balance_12m": 22688544
+    }
+   ]
+  },
+  {
+   "customer_id": "CUST-0012",
+   "business_name": "Godavari Foods LLP",
+   "kyc": {
+    "status": "verified",
+    "last_verified": "2026-04-13"
+   },
+   "bureau": {
+    "bureau_score": 755,
+    "report_date": "2026-11-20",
+    "active_loans": 2,
+    "enquiries_last_6m": 0,
+    "delinquencies_last_12m": 0,
+    "max_days_past_due_12m": 0
+   },
+   "accounts": [
+    {
+     "account_token": "ACCT-TOK-0012-01",
+     "account_type": "current",
+     "opened_date": "2012-07-28",
+     "status": "active",
+     "current_balance": 20419265,
+     "avg_balance_6m": 12458233,
+     "avg_balance_12m": 12080133
+    }
+   ]
+  },
+  {
+   "customer_id": "CUST-0013",
+   "business_name": "Gomati Medical Supplies Private Limited",
+   "kyc": {
+    "status": "verified",
+    "last_verified": "2026-07-28"
+   },
+   "bureau": {
+    "bureau_score": 798,
+    "report_date": "2026-11-20",
+    "active_loans": 2,
+    "enquiries_last_6m": 0,
+    "delinquencies_last_12m": 0,
+    "max_days_past_due_12m": 0
+   },
+   "accounts": [
+    {
+     "account_token": "ACCT-TOK-0013-01",
+     "account_type": "current",
+     "opened_date": "2018-09-09",
+     "status": "active",
+     "current_balance": 31323081,
+     "avg_balance_6m": 18184411,
+     "avg_balance_12m": 18014198
+    }
+   ]
+  },
+  {
+   "customer_id": "CUST-0014",
+   "business_name": "Himalayan Herbs Private Limited",
+   "kyc": {
+    "status": "verified",
+    "last_verified": "2026-03-05"
+   },
+   "bureau": {
+    "bureau_score": 757,
+    "report_date": "2026-11-20",
+    "active_loans": 1,
+    "enquiries_last_6m": 0,
+    "delinquencies_last_12m": 0,
+    "max_days_past_due_12m": 0
+   },
+   "accounts": [
+    {
+     "account_token": "ACCT-TOK-0014-01",
+     "account_type": "current",
+     "opened_date": "2018-04-22",
+     "status": "active",
+     "current_balance": 63332693,
+     "avg_balance_6m": 37630985,
+     "avg_balance_12m": 35498572
+    }
+   ]
+  },
+  {
+   "customer_id": "CUST-0015",
+   "business_name": "Hooghly Jute Traders LLP",
+   "kyc": {
+    "status": "verified",
+    "last_verified": "2026-01-05"
+   },
+   "bureau": {
+    "bureau_score": 751,
+    "report_date": "2026-11-20",
+    "active_loans": 2,
+    "enquiries_last_6m": 1,
+    "delinquencies_last_12m": 0,
+    "max_days_past_due_12m": 0
+   },
+   "accounts": [
+    {
+     "account_token": "ACCT-TOK-0015-01",
+     "account_type": "current",
+     "opened_date": "2021-07-18",
+     "status": "active",
+     "current_balance": 80668166,
+     "avg_balance_6m": 47617317,
+     "avg_balance_12m": 45566218
+    }
+   ]
+  },
+  {
+   "customer_id": "CUST-0016",
+   "business_name": "Indus Cement Dealers LLP",
+   "kyc": {
+    "status": "verified",
+    "last_verified": "2026-09-13"
+   },
+   "bureau": {
+    "bureau_score": 793,
+    "report_date": "2026-11-20",
+    "active_loans": 0,
+    "enquiries_last_6m": 1,
+    "delinquencies_last_12m": 0,
+    "max_days_past_due_12m": 0
+   },
+   "accounts": [
+    {
+     "account_token": "ACCT-TOK-0016-01",
+     "account_type": "current",
+     "opened_date": "2014-07-13",
+     "status": "active",
+     "current_balance": 12667289,
+     "avg_balance_6m": 8582916,
+     "avg_balance_12m": 8234552
+    }
+   ]
+  },
+  {
+   "customer_id": "CUST-0017",
+   "business_name": "Jhelum Organic Farms LLP",
+   "kyc": {
+    "status": "verified",
+    "last_verified": "2026-04-15"
+   },
+   "bureau": {
+    "bureau_score": 735,
+    "report_date": "2026-11-20",
+    "active_loans": 1,
+    "enquiries_last_6m": 0,
+    "delinquencies_last_12m": 0,
+    "max_days_past_due_12m": 0
+   },
+   "accounts": [
+    {
+     "account_token": "ACCT-TOK-0017-01",
+     "account_type": "current",
+     "opened_date": "2018-03-04",
+     "status": "active",
+     "current_balance": 7778341,
+     "avg_balance_6m": 5781369,
+     "avg_balance_12m": 5515457
+    }
+   ]
+  },
+  {
+   "customer_id": "CUST-0018",
+   "business_name": "Kavery Enterprises",
+   "kyc": {
+    "status": "verified",
+    "last_verified": "2026-02-12"
+   },
+   "bureau": {
+    "bureau_score": 800,
+    "report_date": "2026-11-20",
+    "active_loans": 1,
+    "enquiries_last_6m": 2,
+    "delinquencies_last_12m": 0,
+    "max_days_past_due_12m": 0
+   },
+   "accounts": [
+    {
+     "account_token": "ACCT-TOK-0018-01",
+     "account_type": "current",
+     "opened_date": "2012-10-01",
+     "status": "active",
+     "current_balance": 37447469,
+     "avg_balance_6m": 22962339,
+     "avg_balance_12m": 21286812
+    }
+   ]
+  },
+  {
+   "customer_id": "CUST-0019",
+   "business_name": "Konark Electricals Private Limited",
+   "kyc": {
+    "status": "verified",
+    "last_verified": "2026-10-12"
+   },
+   "bureau": {
+    "bureau_score": 747,
+    "report_date": "2026-11-20",
+    "active_loans": 2,
+    "enquiries_last_6m": 1,
+    "delinquencies_last_12m": 0,
+    "max_days_past_due_12m": 0
+   },
+   "accounts": [
+    {
+     "account_token": "ACCT-TOK-0019-01",
+     "account_type": "current",
+     "opened_date": "2018-08-04",
+     "status": "active",
+     "current_balance": 95933366,
+     "avg_balance_6m": 57160617,
+     "avg_balance_12m": 53247135
+    }
+   ]
+  },
+  {
+   "customer_id": "CUST-0020",
+   "business_name": "Kosi Mobile Accessories Private Limited",
+   "kyc": {
+    "status": "verified",
+    "last_verified": "2026-02-05"
+   },
+   "bureau": {
+    "bureau_score": 789,
+    "report_date": "2026-11-20",
+    "active_loans": 3,
+    "enquiries_last_6m": 1,
+    "delinquencies_last_12m": 0,
+    "max_days_past_due_12m": 0
+   },
+   "accounts": [
+    {
+     "account_token": "ACCT-TOK-0020-01",
+     "account_type": "current",
+     "opened_date": "2019-02-24",
+     "status": "active",
+     "current_balance": 88110237,
+     "avg_balance_6m": 51050539,
+     "avg_balance_12m": 48715670
+    }
+   ]
+  },
+  {
+   "customer_id": "CUST-0021",
+   "business_name": "Krishna Agri Inputs Private Limited",
+   "kyc": {
+    "status": "verified",
+    "last_verified": "2026-09-12"
+   },
+   "bureau": {
+    "bureau_score": 794,
+    "report_date": "2026-11-20",
+    "active_loans": 0,
+    "enquiries_last_6m": 0,
+    "delinquencies_last_12m": 0,
+    "max_days_past_due_12m": 0
+   },
+   "accounts": [
+    {
+     "account_token": "ACCT-TOK-0021-01",
+     "account_type": "current",
+     "opened_date": "2014-03-23",
+     "status": "active",
+     "current_balance": 75534791,
+     "avg_balance_6m": 44392900,
+     "avg_balance_12m": 43252767
+    }
+   ]
+  },
+  {
+   "customer_id": "CUST-0022",
+   "business_name": "Lonavala Resorts LLP",
+   "kyc": {
+    "status": "verified",
+    "last_verified": "2026-05-17"
+   },
+   "bureau": {
+    "bureau_score": 642,
+    "report_date": "2026-11-20",
+    "active_loans": 0,
+    "enquiries_last_6m": 5,
+    "delinquencies_last_12m": 3,
+    "max_days_past_due_12m": 95
+   },
+   "accounts": [
+    {
+     "account_token": "ACCT-TOK-0022-01",
+     "account_type": "current",
+     "opened_date": "2020-06-06",
+     "status": "active",
+     "current_balance": 72447055,
+     "avg_balance_6m": 42255224,
+     "avg_balance_12m": 40377808
+    }
+   ]
+  },
+  {
+   "customer_id": "CUST-0023",
+   "business_name": "Mahanadi Plastics Private Limited",
+   "kyc": {
+    "status": "verified",
+    "last_verified": "2026-04-20"
+   },
+   "bureau": {
+    "bureau_score": 792,
+    "report_date": "2026-11-20",
+    "active_loans": 2,
+    "enquiries_last_6m": 2,
+    "delinquencies_last_12m": 0,
+    "max_days_past_due_12m": 0
+   },
+   "accounts": [
+    {
+     "account_token": "ACCT-TOK-0023-01",
+     "account_type": "current",
+     "opened_date": "2020-04-26",
+     "status": "active",
+     "current_balance": 13926117,
+     "avg_balance_6m": 9423691,
+     "avg_balance_12m": 8895387
+    }
+   ]
+  },
+  {
+   "customer_id": "CUST-0024",
+   "business_name": "Malabar Traders LLP",
+   "kyc": {
+    "status": "verified",
+    "last_verified": "2026-01-01"
+   },
+   "bureau": {
+    "bureau_score": 753,
+    "report_date": "2026-11-20",
+    "active_loans": 3,
+    "enquiries_last_6m": 1,
+    "delinquencies_last_12m": 0,
+    "max_days_past_due_12m": 0
+   },
+   "accounts": [
+    {
+     "account_token": "ACCT-TOK-0024-01",
+     "account_type": "current",
+     "opened_date": "2015-05-16",
+     "status": "active",
+     "current_balance": 17703820,
+     "avg_balance_6m": 11217282,
+     "avg_balance_12m": 10610622
+    }
+   ]
+  },
+  {
+   "customer_id": "CUST-0025",
+   "business_name": "Meghna Tailoring Services",
+   "kyc": {
+    "status": "verified",
+    "last_verified": "2026-02-08"
+   },
+   "bureau": {
+    "bureau_score": 785,
+    "report_date": "2026-11-20",
+    "active_loans": 2,
+    "enquiries_last_6m": 1,
+    "delinquencies_last_12m": 0,
+    "max_days_past_due_12m": 0
+   },
+   "accounts": [
+    {
+     "account_token": "ACCT-TOK-0025-01",
+     "account_type": "current",
+     "opened_date": "2017-02-08",
+     "status": "active",
+     "current_balance": 17112174,
+     "avg_balance_6m": 11474280,
+     "avg_balance_12m": 11095720
+    }
+   ]
+  },
+  {
+   "customer_id": "CUST-0026",
+   "business_name": "Mysore Silk Weavers Private Limited",
+   "kyc": {
+    "status": "verified",
+    "last_verified": "2026-06-26"
+   },
+   "bureau": {
+    "bureau_score": 807,
+    "report_date": "2026-11-20",
+    "active_loans": 0,
+    "enquiries_last_6m": 1,
+    "delinquencies_last_12m": 0,
+    "max_days_past_due_12m": 0
+   },
+   "accounts": [
+    {
+     "account_token": "ACCT-TOK-0026-01",
+     "account_type": "current",
+     "opened_date": "2019-11-03",
+     "status": "active",
+     "current_balance": 63711192,
+     "avg_balance_6m": 38043561,
+     "avg_balance_12m": 38175377
+    }
+   ]
+  },
+  {
+   "customer_id": "CUST-0027",
+   "business_name": "Nalanda Books and Stationery Private Limited",
+   "kyc": {
+    "status": "verified",
+    "last_verified": "2026-07-26"
+   },
+   "bureau": {
+    "bureau_score": 753,
+    "report_date": "2026-11-20",
+    "active_loans": 3,
+    "enquiries_last_6m": 0,
+    "delinquencies_last_12m": 0,
+    "max_days_past_due_12m": 0
+   },
+   "accounts": [
+    {
+     "account_token": "ACCT-TOK-0027-01",
+     "account_type": "current",
+     "opened_date": "2018-11-11",
+     "status": "active",
+     "current_balance": 87049090,
+     "avg_balance_6m": 50943572,
+     "avg_balance_12m": 47310021
+    }
+   ]
+  },
+  {
+   "customer_id": "CUST-0028",
+   "business_name": "Narmada Textiles Private Limited",
+   "kyc": {
+    "status": "verified",
+    "last_verified": "2026-02-24"
+   },
+   "bureau": {
+    "bureau_score": 787,
+    "report_date": "2026-11-20",
+    "active_loans": 3,
+    "enquiries_last_6m": 2,
+    "delinquencies_last_12m": 0,
+    "max_days_past_due_12m": 0
+   },
+   "accounts": [
+    {
+     "account_token": "ACCT-TOK-0028-01",
+     "account_type": "current",
+     "opened_date": "2018-03-06",
+     "status": "active",
+     "current_balance": 68087121,
+     "avg_balance_6m": 41021128,
+     "avg_balance_12m": 41813296
+    }
+   ]
+  },
+  {
+   "customer_id": "CUST-0029",
+   "business_name": "Nilambur Timber Mart LLP",
+   "kyc": {
+    "status": "verified",
+    "last_verified": "2026-10-16"
+   },
+   "bureau": {
+    "bureau_score": 787,
+    "report_date": "2026-11-20",
+    "active_loans": 1,
+    "enquiries_last_6m": 2,
+    "delinquencies_last_12m": 0,
+    "max_days_past_due_12m": 0
+   },
+   "accounts": [
+    {
+     "account_token": "ACCT-TOK-0029-01",
+     "account_type": "current",
+     "opened_date": "2021-11-12",
+     "status": "active",
+     "current_balance": 74937291,
+     "avg_balance_6m": 41909396,
+     "avg_balance_12m": 39210063
+    }
+   ]
+  },
+  {
+   "customer_id": "CUST-0030",
+   "business_name": "Nilgiri Tea Exports LLP",
+   "kyc": {
+    "status": "verified",
+    "last_verified": "2026-03-14"
+   },
+   "bureau": {
+    "bureau_score": 729,
+    "report_date": "2026-11-20",
+    "active_loans": 0,
+    "enquiries_last_6m": 2,
+    "delinquencies_last_12m": 0,
+    "max_days_past_due_12m": 0
+   },
+   "accounts": [
+    {
+     "account_token": "ACCT-TOK-0030-01",
+     "account_type": "current",
+     "opened_date": "2012-04-27",
+     "status": "active",
+     "current_balance": 95393044,
+     "avg_balance_6m": 57021577,
+     "avg_balance_12m": 57443005
+    }
+   ]
+  },
+  {
+   "customer_id": "CUST-0031",
+   "business_name": "Ozone Digital Marketing Private Limited",
+   "kyc": {
+    "status": "verified",
+    "last_verified": "2026-06-09"
+   },
+   "bureau": {
+    "bureau_score": 765,
+    "report_date": "2026-11-20",
+    "active_loans": 1,
+    "enquiries_last_6m": 2,
+    "delinquencies_last_12m": 0,
+    "max_days_past_due_12m": 0
+   },
+   "accounts": [
+    {
+     "account_token": "ACCT-TOK-0031-01",
+     "account_type": "current",
+     "opened_date": "2015-09-14",
+     "status": "active",
+     "current_balance": 14940243,
+     "avg_balance_6m": 10028456,
+     "avg_balance_12m": 10062748
+    }
+   ]
+  },
+  {
+   "customer_id": "CUST-0032",
+   "business_name": "Pamba Coir Products Private Limited",
+   "kyc": {
+    "status": "verified",
+    "last_verified": "2026-03-18"
+   },
+   "bureau": {
+    "bureau_score": 786,
+    "report_date": "2026-11-20",
+    "active_loans": 3,
+    "enquiries_last_6m": 2,
+    "delinquencies_last_12m": 0,
+    "max_days_past_due_12m": 0
+   },
+   "accounts": [
+    {
+     "account_token": "ACCT-TOK-0032-01",
+     "account_type": "current",
+     "opened_date": "2017-03-17",
+     "status": "active",
+     "current_balance": 33944240,
+     "avg_balance_6m": 20177857,
+     "avg_balance_12m": 19593802
+    }
+   ]
+  },
+  {
+   "customer_id": "CUST-0033",
+   "business_name": "Pennar Chemicals Private Limited",
+   "kyc": {
+    "status": "verified",
+    "last_verified": "2026-03-05"
+   },
+   "bureau": {
+    "bureau_score": 805,
+    "report_date": "2026-11-20",
+    "active_loans": 0,
+    "enquiries_last_6m": 0,
+    "delinquencies_last_12m": 0,
+    "max_days_past_due_12m": 0
+   },
+   "accounts": [
+    {
+     "account_token": "ACCT-TOK-0033-01",
+     "account_type": "current",
+     "opened_date": "2014-08-20",
+     "status": "active",
+     "current_balance": 97821520,
+     "avg_balance_6m": 56989011,
+     "avg_balance_12m": 56562694
+    }
+   ]
+  },
+  {
+   "customer_id": "CUST-0034",
+   "business_name": "Periyar Spices Private Limited",
+   "kyc": {
+    "status": "verified",
+    "last_verified": "2026-09-02"
+   },
+   "bureau": {
+    "bureau_score": 794,
+    "report_date": "2026-11-20",
+    "active_loans": 3,
+    "enquiries_last_6m": 0,
+    "delinquencies_last_12m": 0,
+    "max_days_past_due_12m": 0
+   },
+   "accounts": [
+    {
+     "account_token": "ACCT-TOK-0034-01",
+     "account_type": "current",
+     "opened_date": "2017-04-07",
+     "status": "active",
+     "current_balance": 39578896,
+     "avg_balance_6m": 23800230,
+     "avg_balance_12m": 22555280
+    }
+   ]
+  },
+  {
+   "customer_id": "CUST-0035",
+   "business_name": "Pushkar Sweets and Snacks Private Limited",
+   "kyc": {
+    "status": "verified",
+    "last_verified": "2026-08-11"
+   },
+   "bureau": {
+    "bureau_score": 785,
+    "report_date": "2026-11-20",
+    "active_loans": 0,
+    "enquiries_last_6m": 0,
+    "delinquencies_last_12m": 0,
+    "max_days_past_due_12m": 0
+   },
+   "accounts": [
+    {
+     "account_token": "ACCT-TOK-0035-01",
+     "account_type": "current",
+     "opened_date": "2020-10-17",
+     "status": "active",
+     "current_balance": 35742490,
+     "avg_balance_6m": 22031724,
+     "avg_balance_12m": 21604611
+    }
+   ]
+  },
+  {
+   "customer_id": "CUST-0036",
+   "business_name": "Rameswaram Fisheries LLP",
+   "kyc": {
+    "status": "verified",
+    "last_verified": "2026-04-23"
+   },
+   "bureau": {
+    "bureau_score": 785,
+    "report_date": "2026-11-20",
+    "active_loans": 3,
+    "enquiries_last_6m": 2,
+    "delinquencies_last_12m": 0,
+    "max_days_past_due_12m": 0
+   },
+   "accounts": [
+    {
+     "account_token": "ACCT-TOK-0036-01",
+     "account_type": "current",
+     "opened_date": "2016-09-09",
+     "status": "active",
+     "current_balance": 17794369,
+     "avg_balance_6m": 10207093,
+     "avg_balance_12m": 10332419
+    }
+   ]
+  },
+  {
+   "customer_id": "CUST-0037",
+   "business_name": "Ravi Bakery Private Limited",
+   "kyc": {
+    "status": "verified",
+    "last_verified": "2026-02-13"
+   },
+   "bureau": {
+    "bureau_score": 684,
+    "report_date": "2026-11-20",
+    "active_loans": 1,
+    "enquiries_last_6m": 3,
+    "delinquencies_last_12m": 0,
+    "max_days_past_due_12m": 0
+   },
+   "accounts": [
+    {
+     "account_token": "ACCT-TOK-0037-01",
+     "account_type": "current",
+     "opened_date": "2015-08-11",
+     "status": "active",
+     "current_balance": 88821142,
+     "avg_balance_6m": 51282885,
+     "avg_balance_12m": 47552291
+    }
+   ]
+  },
+  {
+   "customer_id": "CUST-0038",
+   "business_name": "Sabarmati Dairy Products LLP",
+   "kyc": {
+    "status": "verified",
+    "last_verified": "2026-03-23"
+   },
+   "bureau": {
+    "bureau_score": 755,
+    "report_date": "2026-11-20",
+    "active_loans": 2,
+    "enquiries_last_6m": 0,
+    "delinquencies_last_12m": 0,
+    "max_days_past_due_12m": 0
+   },
+   "accounts": [
+    {
+     "account_token": "ACCT-TOK-0038-01",
+     "account_type": "current",
+     "opened_date": "2013-11-22",
+     "status": "active",
+     "current_balance": 11391910,
+     "avg_balance_6m": 6800280,
+     "avg_balance_12m": 6505272
+    }
+   ]
+  },
+  {
+   "customer_id": "CUST-0039",
+   "business_name": "Sahyadri Construction Private Limited",
+   "kyc": {
+    "status": "verified",
+    "last_verified": "2026-02-13"
+   },
+   "bureau": {
+    "bureau_score": 787,
+    "report_date": "2026-11-20",
+    "active_loans": 1,
+    "enquiries_last_6m": 2,
+    "delinquencies_last_12m": 0,
+    "max_days_past_due_12m": 0
+   },
+   "accounts": [
+    {
+     "account_token": "ACCT-TOK-0039-01",
+     "account_type": "current",
+     "opened_date": "2014-08-06",
+     "status": "active",
+     "current_balance": 97056525,
+     "avg_balance_6m": 56038818,
+     "avg_balance_12m": 57102835
+    }
+   ]
+  },
+  {
+   "customer_id": "CUST-0040",
+   "business_name": "Satpura Agro Equipments LLP",
+   "kyc": {
+    "status": "verified",
+    "last_verified": "2026-07-07"
+   },
+   "bureau": {
+    "bureau_score": 783,
+    "report_date": "2026-11-20",
+    "active_loans": 3,
+    "enquiries_last_6m": 1,
+    "delinquencies_last_12m": 0,
+    "max_days_past_due_12m": 0
+   },
+   "accounts": [
+    {
+     "account_token": "ACCT-TOK-0040-01",
+     "account_type": "current",
+     "opened_date": "2014-06-11",
+     "status": "active",
+     "current_balance": 80316439,
+     "avg_balance_6m": 47567231,
+     "avg_balance_12m": 44200393
+    }
+   ]
+  },
+  {
+   "customer_id": "CUST-0041",
+   "business_name": "Shalimar Steel Traders LLP",
+   "kyc": {
+    "status": "verified",
+    "last_verified": "2026-01-13"
+   },
+   "bureau": {
+    "bureau_score": 798,
+    "report_date": "2026-11-20",
+    "active_loans": 3,
+    "enquiries_last_6m": 1,
+    "delinquencies_last_12m": 0,
+    "max_days_past_due_12m": 0
+   },
+   "accounts": [
+    {
+     "account_token": "ACCT-TOK-0041-01",
+     "account_type": "current",
+     "opened_date": "2017-06-17",
+     "status": "active",
+     "current_balance": 44116373,
+     "avg_balance_6m": 26472789,
+     "avg_balance_12m": 26006674
+    }
+   ]
+  },
+  {
+   "customer_id": "CUST-0042",
+   "business_name": "Sundaram Packaging Private Limited",
+   "kyc": {
+    "status": "verified",
+    "last_verified": "2026-02-09"
+   },
+   "bureau": {
+    "bureau_score": 742,
+    "report_date": "2026-11-20",
+    "active_loans": 1,
+    "enquiries_last_6m": 0,
+    "delinquencies_last_12m": 0,
+    "max_days_past_due_12m": 0
+   },
+   "accounts": [
+    {
+     "account_token": "ACCT-TOK-0042-01",
+     "account_type": "current",
+     "opened_date": "2013-05-02",
+     "status": "active",
+     "current_balance": 62623956,
+     "avg_balance_6m": 37153937,
+     "avg_balance_12m": 37547392
+    }
+   ]
+  },
+  {
+   "customer_id": "CUST-0043",
+   "business_name": "Sundarban Honey Company Private Limited",
+   "kyc": {
+    "status": "verified",
+    "last_verified": "2026-03-18"
+   },
+   "bureau": {
+    "bureau_score": 782,
+    "report_date": "2026-11-20",
+    "active_loans": 2,
+    "enquiries_last_6m": 1,
+    "delinquencies_last_12m": 0,
+    "max_days_past_due_12m": 0
+   },
+   "accounts": [
+    {
+     "account_token": "ACCT-TOK-0043-01",
+     "account_type": "current",
+     "opened_date": "2014-09-19",
+     "status": "active",
+     "current_balance": 53440580,
+     "avg_balance_6m": 30626092,
+     "avg_balance_12m": 29690808
+    }
+   ]
+  },
+  {
+   "customer_id": "CUST-0044",
+   "business_name": "Tapti Pottery Works Private Limited",
+   "kyc": {
+    "status": "verified",
+    "last_verified": "2026-02-09"
+   },
+   "bureau": {
+    "bureau_score": 735,
+    "report_date": "2026-11-20",
+    "active_loans": 1,
+    "enquiries_last_6m": 1,
+    "delinquencies_last_12m": 0,
+    "max_days_past_due_12m": 0
+   },
+   "accounts": [
+    {
+     "account_token": "ACCT-TOK-0044-01",
+     "account_type": "current",
+     "opened_date": "2016-01-21",
+     "status": "active",
+     "current_balance": 70003385,
+     "avg_balance_6m": 39730362,
+     "avg_balance_12m": 36903808
+    }
+   ]
+  },
+  {
+   "customer_id": "CUST-0045",
+   "business_name": "Thar Jewellers Private Limited",
+   "kyc": {
+    "status": "verified",
+    "last_verified": "2026-02-15"
+   },
+   "bureau": {
+    "bureau_score": 756,
+    "report_date": "2026-11-20",
+    "active_loans": 0,
+    "enquiries_last_6m": 1,
+    "delinquencies_last_12m": 0,
+    "max_days_past_due_12m": 0
+   },
+   "accounts": [
+    {
+     "account_token": "ACCT-TOK-0045-01",
+     "account_type": "current",
+     "opened_date": "2021-01-11",
+     "status": "active",
+     "current_balance": 64179156,
+     "avg_balance_6m": 38368005,
+     "avg_balance_12m": 39113517
+    }
+   ]
+  },
+  {
+   "customer_id": "CUST-0046",
+   "business_name": "Tungabhadra Printing Press Private Limited",
+   "kyc": {
+    "status": "verified",
+    "last_verified": "2026-09-23"
+   },
+   "bureau": {
+    "bureau_score": 762,
+    "report_date": "2026-11-20",
+    "active_loans": 1,
+    "enquiries_last_6m": 0,
+    "delinquencies_last_12m": 0,
+    "max_days_past_due_12m": 0
+   },
+   "accounts": [
+    {
+     "account_token": "ACCT-TOK-0046-01",
+     "account_type": "current",
+     "opened_date": "2018-04-04",
+     "status": "active",
+     "current_balance": 30730854,
+     "avg_balance_6m": 18207743,
+     "avg_balance_12m": 18515841
+    }
+   ]
+  },
+  {
+   "customer_id": "CUST-0047",
+   "business_name": "Vaigai Solar Systems Private Limited",
+   "kyc": {
+    "status": "verified",
+    "last_verified": "2026-05-17"
+   },
+   "bureau": {
+    "bureau_score": 753,
+    "report_date": "2026-11-20",
+    "active_loans": 2,
+    "enquiries_last_6m": 2,
+    "delinquencies_last_12m": 0,
+    "max_days_past_due_12m": 0
+   },
+   "accounts": [
+    {
+     "account_token": "ACCT-TOK-0047-01",
+     "account_type": "current",
+     "opened_date": "2014-04-10",
+     "status": "active",
+     "current_balance": 35027107,
+     "avg_balance_6m": 21524041,
+     "avg_balance_12m": 20761415
+    }
+   ]
+  },
+  {
+   "customer_id": "CUST-0048",
+   "business_name": "Vembanad Boat Builders Private Limited",
+   "kyc": {
+    "status": "verified",
+    "last_verified": "2026-01-01"
+   },
+   "bureau": {
+    "bureau_score": 772,
+    "report_date": "2026-11-20",
+    "active_loans": 0,
+    "enquiries_last_6m": 1,
+    "delinquencies_last_12m": 0,
+    "max_days_past_due_12m": 0
+   },
+   "accounts": [
+    {
+     "account_token": "ACCT-TOK-0048-01",
+     "account_type": "current",
+     "opened_date": "2016-01-24",
+     "status": "active",
+     "current_balance": 101652546,
+     "avg_balance_6m": 59589216,
+     "avg_balance_12m": 57835231
+    }
+   ]
+  },
+  {
+   "customer_id": "CUST-0049",
+   "business_name": "Vindhya Furniture Works LLP",
+   "kyc": {
+    "status": "verified",
+    "last_verified": "2026-02-22"
+   },
+   "bureau": {
+    "bureau_score": 788,
+    "report_date": "2026-11-20",
+    "active_loans": 1,
+    "enquiries_last_6m": 1,
+    "delinquencies_last_12m": 0,
+    "max_days_past_due_12m": 0
+   },
+   "accounts": [
+    {
+     "account_token": "ACCT-TOK-0049-01",
+     "account_type": "current",
+     "opened_date": "2020-11-14",
+     "status": "active",
+     "current_balance": 51119119,
+     "avg_balance_6m": 29526546,
+     "avg_balance_12m": 29102867
+    }
+   ]
+  },
+  {
+   "customer_id": "CUST-0050",
+   "business_name": "Yamuna IT Services Private Limited",
+   "kyc": {
+    "status": "verified",
+    "last_verified": "2026-04-08"
+   },
+   "bureau": {
+    "bureau_score": 792,
+    "report_date": "2026-11-20",
+    "active_loans": 2,
+    "enquiries_last_6m": 2,
+    "delinquencies_last_12m": 0,
+    "max_days_past_due_12m": 0
+   },
+   "accounts": [
+    {
+     "account_token": "ACCT-TOK-0050-01",
+     "account_type": "current",
+     "opened_date": "2018-06-07",
+     "status": "active",
+     "current_balance": 33682554,
+     "avg_balance_6m": 20371684,
+     "avg_balance_12m": 20437457
+    }
+   ]
+  }
+ ],
+ "applications": [
+  {
+   "app_id": "LN-2026-0001",
+   "customer_id": "CUST-0001",
+   "business_name": "Ambika Cold Storage LLP",
+   "product": "working_capital_loan",
+   "tenor_months": 12,
+   "requested_amount": 3650000,
+   "stage": "intake",
+   "submitted_at": "2026-11-21T10:07:00+05:30"
+  },
+  {
+   "app_id": "LN-2026-0002",
+   "customer_id": "CUST-0002",
+   "business_name": "Aravalli Stone Crushers LLP",
+   "product": "working_capital_loan",
+   "tenor_months": 12,
+   "requested_amount": 4100000,
+   "stage": "intake",
+   "submitted_at": "2026-11-22T11:14:00+05:30"
+  },
+  {
+   "app_id": "LN-2026-0003",
+   "customer_id": "CUST-0003",
+   "business_name": "Bhadra Hospitality LLP",
+   "product": "working_capital_loan",
+   "tenor_months": 12,
+   "requested_amount": 4750000,
+   "stage": "intake",
+   "submitted_at": "2026-11-23T12:21:00+05:30"
+  },
+  {
+   "app_id": "LN-2026-0004",
+   "customer_id": "CUST-0004",
+   "business_name": "Brahmaputra Metal Works Private Limited",
+   "product": "working_capital_loan",
+   "tenor_months": 12,
+   "requested_amount": 4250000,
+   "stage": "intake",
+   "submitted_at": "2026-11-24T13:28:00+05:30"
+  },
+  {
+   "app_id": "LN-2026-0005",
+   "customer_id": "CUST-0005",
+   "business_name": "Cauvery Garments Private Limited",
+   "product": "working_capital_loan",
+   "tenor_months": 12,
+   "requested_amount": 4300000,
+   "stage": "intake",
+   "submitted_at": "2026-11-20T14:35:00+05:30"
+  },
+  {
+   "app_id": "LN-2026-0006",
+   "customer_id": "CUST-0006",
+   "business_name": "Chilika Seafood Exports LLP",
+   "product": "working_capital_loan",
+   "tenor_months": 12,
+   "requested_amount": 4550000,
+   "stage": "intake",
+   "submitted_at": "2026-11-21T15:42:00+05:30"
+  },
+  {
+   "app_id": "LN-2026-0007",
+   "customer_id": "CUST-0007",
+   "business_name": "Coastline Logistics Private Limited",
+   "product": "working_capital_loan",
+   "tenor_months": 12,
+   "requested_amount": 4750000,
+   "stage": "intake",
+   "submitted_at": "2026-11-22T16:49:00+05:30"
+  },
+  {
+   "app_id": "LN-2026-0008",
+   "customer_id": "CUST-0008",
+   "business_name": "Deccan Auto Components Private Limited",
+   "product": "working_capital_loan",
+   "tenor_months": 12,
+   "requested_amount": 4400000,
+   "stage": "intake",
+   "submitted_at": "2026-11-23T09:56:00+05:30"
+  },
+  {
+   "app_id": "LN-2026-0009",
+   "customer_id": "CUST-0009",
+   "business_name": "Doon Hardware Private Limited",
+   "product": "working_capital_loan",
+   "tenor_months": 12,
+   "requested_amount": 3650000,
+   "stage": "intake",
+   "submitted_at": "2026-11-24T10:03:00+05:30"
+  },
+  {
+   "app_id": "LN-2026-0010",
+   "customer_id": "CUST-0010",
+   "business_name": "Ellora Trading Co LLP",
+   "product": "working_capital_loan",
+   "tenor_months": 12,
+   "requested_amount": 3100000,
+   "stage": "intake",
+   "submitted_at": "2026-11-20T11:10:00+05:30"
+  },
+  {
+   "app_id": "LN-2026-0011",
+   "customer_id": "CUST-0011",
+   "business_name": "Ganga Pharma Distributors LLP",
+   "product": "working_capital_loan",
+   "tenor_months": 12,
+   "requested_amount": 3700000,
+   "stage": "intake",
+   "submitted_at": "2026-11-21T12:17:00+05:30"
+  },
+  {
+   "app_id": "LN-2026-0012",
+   "customer_id": "CUST-0012",
+   "business_name": "Godavari Foods LLP",
+   "product": "working_capital_loan",
+   "tenor_months": 12,
+   "requested_amount": 3750000,
+   "stage": "intake",
+   "submitted_at": "2026-11-22T13:24:00+05:30"
+  },
+  {
+   "app_id": "LN-2026-0013",
+   "customer_id": "CUST-0013",
+   "business_name": "Gomati Medical Supplies Private Limited",
+   "product": "working_capital_loan",
+   "tenor_months": 12,
+   "requested_amount": 4750000,
+   "stage": "intake",
+   "submitted_at": "2026-11-23T14:31:00+05:30"
+  },
+  {
+   "app_id": "LN-2026-0014",
+   "customer_id": "CUST-0014",
+   "business_name": "Himalayan Herbs Private Limited",
+   "product": "working_capital_loan",
+   "tenor_months": 12,
+   "requested_amount": 4150000,
+   "stage": "intake",
+   "submitted_at": "2026-11-24T15:38:00+05:30"
+  },
+  {
+   "app_id": "LN-2026-0015",
+   "customer_id": "CUST-0015",
+   "business_name": "Hooghly Jute Traders LLP",
+   "product": "working_capital_loan",
+   "tenor_months": 12,
+   "requested_amount": 4250000,
+   "stage": "intake",
+   "submitted_at": "2026-11-20T16:45:00+05:30"
+  },
+  {
+   "app_id": "LN-2026-0016",
+   "customer_id": "CUST-0016",
+   "business_name": "Indus Cement Dealers LLP",
+   "product": "working_capital_loan",
+   "tenor_months": 12,
+   "requested_amount": 2500000,
+   "stage": "intake",
+   "submitted_at": "2026-11-21T09:52:00+05:30"
+  },
+  {
+   "app_id": "LN-2026-0017",
+   "customer_id": "CUST-0017",
+   "business_name": "Jhelum Organic Farms LLP",
+   "product": "working_capital_loan",
+   "tenor_months": 12,
+   "requested_amount": 2150000,
+   "stage": "intake",
+   "submitted_at": "2026-11-22T10:59:00+05:30"
+  },
+  {
+   "app_id": "LN-2026-0018",
+   "customer_id": "CUST-0018",
+   "business_name": "Kavery Enterprises",
+   "product": "working_capital_loan",
+   "tenor_months": 12,
+   "requested_amount": 3800000,
+   "stage": "intake",
+   "submitted_at": "2026-11-23T11:06:00+05:30"
+  },
+  {
+   "app_id": "LN-2026-0019",
+   "customer_id": "CUST-0019",
+   "business_name": "Konark Electricals Private Limited",
+   "product": "working_capital_loan",
+   "tenor_months": 12,
+   "requested_amount": 4150000,
+   "stage": "intake",
+   "submitted_at": "2026-11-24T12:13:00+05:30"
+  },
+  {
+   "app_id": "LN-2026-0020",
+   "customer_id": "CUST-0020",
+   "business_name": "Kosi Mobile Accessories Private Limited",
+   "product": "working_capital_loan",
+   "tenor_months": 12,
+   "requested_amount": 3900000,
+   "stage": "intake",
+   "submitted_at": "2026-11-20T13:20:00+05:30"
+  },
+  {
+   "app_id": "LN-2026-0021",
+   "customer_id": "CUST-0021",
+   "business_name": "Krishna Agri Inputs Private Limited",
+   "product": "working_capital_loan",
+   "tenor_months": 12,
+   "requested_amount": 3600000,
+   "stage": "intake",
+   "submitted_at": "2026-11-21T14:27:00+05:30"
+  },
+  {
+   "app_id": "LN-2026-0022",
+   "customer_id": "CUST-0022",
+   "business_name": "Lonavala Resorts LLP",
+   "product": "working_capital_loan",
+   "tenor_months": 12,
+   "requested_amount": 3850000,
+   "stage": "intake",
+   "submitted_at": "2026-11-22T15:34:00+05:30"
+  },
+  {
+   "app_id": "LN-2026-0023",
+   "customer_id": "CUST-0023",
+   "business_name": "Mahanadi Plastics Private Limited",
+   "product": "working_capital_loan",
+   "tenor_months": 12,
+   "requested_amount": 4050000,
+   "stage": "intake",
+   "submitted_at": "2026-11-23T16:41:00+05:30"
+  },
+  {
+   "app_id": "LN-2026-0024",
+   "customer_id": "CUST-0024",
+   "business_name": "Malabar Traders LLP",
+   "product": "working_capital_loan",
+   "tenor_months": 12,
+   "requested_amount": 4400000,
+   "stage": "intake",
+   "submitted_at": "2026-11-24T09:48:00+05:30"
+  },
+  {
+   "app_id": "LN-2026-0025",
+   "customer_id": "CUST-0025",
+   "business_name": "Meghna Tailoring Services",
+   "product": "working_capital_loan",
+   "tenor_months": 12,
+   "requested_amount": 4000000,
+   "stage": "intake",
+   "submitted_at": "2026-11-20T10:55:00+05:30"
+  },
+  {
+   "app_id": "LN-2026-0026",
+   "customer_id": "CUST-0026",
+   "business_name": "Mysore Silk Weavers Private Limited",
+   "product": "working_capital_loan",
+   "tenor_months": 12,
+   "requested_amount": 3700000,
+   "stage": "intake",
+   "submitted_at": "2026-11-21T11:02:00+05:30"
+  },
+  {
+   "app_id": "LN-2026-0027",
+   "customer_id": "CUST-0027",
+   "business_name": "Nalanda Books and Stationery Private Limited",
+   "product": "working_capital_loan",
+   "tenor_months": 12,
+   "requested_amount": 4700000,
+   "stage": "intake",
+   "submitted_at": "2026-11-22T12:09:00+05:30"
+  },
+  {
+   "app_id": "LN-2026-0028",
+   "customer_id": "CUST-0028",
+   "business_name": "Narmada Textiles Private Limited",
+   "product": "working_capital_loan",
+   "tenor_months": 12,
+   "requested_amount": 3600000,
+   "stage": "intake",
+   "submitted_at": "2026-11-23T13:16:00+05:30"
+  },
+  {
+   "app_id": "LN-2026-0029",
+   "customer_id": "CUST-0029",
+   "business_name": "Nilambur Timber Mart LLP",
+   "product": "working_capital_loan",
+   "tenor_months": 12,
+   "requested_amount": 4250000,
+   "stage": "intake",
+   "submitted_at": "2026-11-24T14:23:00+05:30"
+  },
+  {
+   "app_id": "LN-2026-0030",
+   "customer_id": "CUST-0030",
+   "business_name": "Nilgiri Tea Exports LLP",
+   "product": "working_capital_loan",
+   "tenor_months": 12,
+   "requested_amount": 3600000,
+   "stage": "intake",
+   "submitted_at": "2026-11-20T15:30:00+05:30"
+  },
+  {
+   "app_id": "LN-2026-0031",
+   "customer_id": "CUST-0031",
+   "business_name": "Ozone Digital Marketing Private Limited",
+   "product": "working_capital_loan",
+   "tenor_months": 12,
+   "requested_amount": 3650000,
+   "stage": "intake",
+   "submitted_at": "2026-11-21T16:37:00+05:30"
+  },
+  {
+   "app_id": "LN-2026-0032",
+   "customer_id": "CUST-0032",
+   "business_name": "Pamba Coir Products Private Limited",
+   "product": "working_capital_loan",
+   "tenor_months": 12,
+   "requested_amount": 4600000,
+   "stage": "intake",
+   "submitted_at": "2026-11-22T09:44:00+05:30"
+  },
+  {
+   "app_id": "LN-2026-0033",
+   "customer_id": "CUST-0033",
+   "business_name": "Pennar Chemicals Private Limited",
+   "product": "working_capital_loan",
+   "tenor_months": 12,
+   "requested_amount": 4250000,
+   "stage": "intake",
+   "submitted_at": "2026-11-23T10:51:00+05:30"
+  },
+  {
+   "app_id": "LN-2026-0034",
+   "customer_id": "CUST-0034",
+   "business_name": "Periyar Spices Private Limited",
+   "product": "working_capital_loan",
+   "tenor_months": 12,
+   "requested_amount": 4500000,
+   "stage": "intake",
+   "submitted_at": "2026-11-24T11:58:00+05:30"
+  },
+  {
+   "app_id": "LN-2026-0035",
+   "customer_id": "CUST-0035",
+   "business_name": "Pushkar Sweets and Snacks Private Limited",
+   "product": "working_capital_loan",
+   "tenor_months": 12,
+   "requested_amount": 3800000,
+   "stage": "intake",
+   "submitted_at": "2026-11-20T12:05:00+05:30"
+  },
+  {
+   "app_id": "LN-2026-0036",
+   "customer_id": "CUST-0036",
+   "business_name": "Rameswaram Fisheries LLP",
+   "product": "working_capital_loan",
+   "tenor_months": 12,
+   "requested_amount": 4650000,
+   "stage": "intake",
+   "submitted_at": "2026-11-21T13:12:00+05:30"
+  },
+  {
+   "app_id": "LN-2026-0037",
+   "customer_id": "CUST-0037",
+   "business_name": "Ravi Bakery Private Limited",
+   "product": "working_capital_loan",
+   "tenor_months": 12,
+   "requested_amount": 3850000,
+   "stage": "intake",
+   "submitted_at": "2026-11-22T14:19:00+05:30"
+  },
+  {
+   "app_id": "LN-2026-0038",
+   "customer_id": "CUST-0038",
+   "business_name": "Sabarmati Dairy Products LLP",
+   "product": "working_capital_loan",
+   "tenor_months": 12,
+   "requested_amount": 3900000,
+   "stage": "intake",
+   "submitted_at": "2026-11-23T15:26:00+05:30"
+  },
+  {
+   "app_id": "LN-2026-0039",
+   "customer_id": "CUST-0039",
+   "business_name": "Sahyadri Construction Private Limited",
+   "product": "working_capital_loan",
+   "tenor_months": 12,
+   "requested_amount": 4550000,
+   "stage": "intake",
+   "submitted_at": "2026-11-24T16:33:00+05:30"
+  },
+  {
+   "app_id": "LN-2026-0040",
+   "customer_id": "CUST-0040",
+   "business_name": "Satpura Agro Equipments LLP",
+   "product": "working_capital_loan",
+   "tenor_months": 12,
+   "requested_amount": 4000000,
+   "stage": "intake",
+   "submitted_at": "2026-11-20T09:40:00+05:30"
+  },
+  {
+   "app_id": "LN-2026-0041",
+   "customer_id": "CUST-0041",
+   "business_name": "Shalimar Steel Traders LLP",
+   "product": "working_capital_loan",
+   "tenor_months": 12,
+   "requested_amount": 4200000,
+   "stage": "intake",
+   "submitted_at": "2026-11-21T10:47:00+05:30"
+  },
+  {
+   "app_id": "LN-2026-0042",
+   "customer_id": "CUST-0042",
+   "business_name": "Sundaram Packaging Private Limited",
+   "product": "working_capital_loan",
+   "tenor_months": 12,
+   "requested_amount": 3800000,
+   "stage": "intake",
+   "submitted_at": "2026-11-22T11:54:00+05:30"
+  },
+  {
+   "app_id": "LN-2026-0043",
+   "customer_id": "CUST-0043",
+   "business_name": "Sundarban Honey Company Private Limited",
+   "product": "working_capital_loan",
+   "tenor_months": 12,
+   "requested_amount": 3950000,
+   "stage": "intake",
+   "submitted_at": "2026-11-23T12:01:00+05:30"
+  },
+  {
+   "app_id": "LN-2026-0044",
+   "customer_id": "CUST-0044",
+   "business_name": "Tapti Pottery Works Private Limited",
+   "product": "working_capital_loan",
+   "tenor_months": 12,
+   "requested_amount": 3900000,
+   "stage": "intake",
+   "submitted_at": "2026-11-24T13:08:00+05:30"
+  },
+  {
+   "app_id": "LN-2026-0045",
+   "customer_id": "CUST-0045",
+   "business_name": "Thar Jewellers Private Limited",
+   "product": "working_capital_loan",
+   "tenor_months": 12,
+   "requested_amount": 6500000,
+   "stage": "intake",
+   "submitted_at": "2026-11-20T14:15:00+05:30"
+  },
+  {
+   "app_id": "LN-2026-0046",
+   "customer_id": "CUST-0046",
+   "business_name": "Tungabhadra Printing Press Private Limited",
+   "product": "working_capital_loan",
+   "tenor_months": 12,
+   "requested_amount": 3900000,
+   "stage": "intake",
+   "submitted_at": "2026-11-21T15:22:00+05:30"
+  },
+  {
+   "app_id": "LN-2026-0047",
+   "customer_id": "CUST-0047",
+   "business_name": "Vaigai Solar Systems Private Limited",
+   "product": "working_capital_loan",
+   "tenor_months": 12,
+   "requested_amount": 4400000,
+   "stage": "intake",
+   "submitted_at": "2026-11-22T16:29:00+05:30"
+  },
+  {
+   "app_id": "LN-2026-0048",
+   "customer_id": "CUST-0048",
+   "business_name": "Vembanad Boat Builders Private Limited",
+   "product": "working_capital_loan",
+   "tenor_months": 12,
+   "requested_amount": 4750000,
+   "stage": "intake",
+   "submitted_at": "2026-11-23T09:36:00+05:30"
+  },
+  {
+   "app_id": "LN-2026-0049",
+   "customer_id": "CUST-0049",
+   "business_name": "Vindhya Furniture Works LLP",
+   "product": "working_capital_loan",
+   "tenor_months": 12,
+   "requested_amount": 4250000,
+   "stage": "intake",
+   "submitted_at": "2026-11-24T10:43:00+05:30"
+  },
+  {
+   "app_id": "LN-2026-0050",
+   "customer_id": "CUST-0050",
+   "business_name": "Yamuna IT Services Private Limited",
+   "product": "working_capital_loan",
+   "tenor_months": 12,
+   "requested_amount": 4400000,
+   "stage": "intake",
+   "submitted_at": "2026-11-20T11:50:00+05:30"
+  }
+ ]
+}

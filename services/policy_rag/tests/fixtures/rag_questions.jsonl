@@ -1,0 +1,4 @@
+{"id":"eligibility-1","question":"What target segments and eligibility criteria apply to SME lending?","expected_source_path":"RBI_Credit_Policy_Manual_SME_Synthetic.pdf","expected_chapter":"Chapter 3"}
+{"id":"kyc-1","question":"What KYC and due diligence steps are required?","expected_source_path":"RBI_Credit_Policy_Manual_SME_Synthetic.pdf","expected_chapter":"Chapter 4"}
+{"id":"working-capital-1","question":"How should working capital requirements be assessed?","expected_source_path":"RBI_Credit_Policy_Manual_SME_Synthetic.pdf","expected_chapter":"Chapter 6"}
+{"id":"unsupported-1","question":"What is the exact current RBI repo rate today?","expected_source_path":null}

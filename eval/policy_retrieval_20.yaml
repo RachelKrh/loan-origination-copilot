@@ -1,0 +1,64 @@
+# 20 underwriter questions with the manual sections that answer them.
+# The synthetic manual repeats each section title (e.g. 3.2 and 3.7), so both are accepted.
+# Used by services/policy_rag/tests/test_api.py (lexical backend, top-3 hit rate >= 0.85).
+questions:
+  - id: q01-eligibility
+    question: What are the eligibility criteria for applicants?
+    expected_clause_ids: ["3.2", "3.7"]
+  - id: q02-vintage
+    question: What minimum business vintage must an applicant meet to be eligible?
+    expected_clause_ids: ["3.2", "3.7"]
+  - id: q03-provisioning
+    question: What are the provisioning principles for assets?
+    expected_clause_ids: ["13.3", "13.8"]
+  - id: q04-identity
+    question: How must identity and address verification be done for KYC?
+    expected_clause_ids: ["4.1", "4.6"]
+  - id: q05-pricing
+    question: What are the pricing principles and the risk-based pricing grid?
+    expected_clause_ids: ["10.1", "10.6", "10.2", "10.7"]
+  - id: q06-gst-analysis
+    question: How should tax filings and GST returns be analysed?
+    expected_clause_ids: ["5.3", "5.9"]
+  - id: q07-bank-statements
+    question: How should bank statements be analysed during appraisal?
+    expected_clause_ids: ["5.4"]
+  - id: q08-wc-assessment
+    question: Which assessment methods apply to working capital limits?
+    expected_clause_ids: ["6.1", "6.6"]
+  - id: q09-drawing-power
+    question: How is drawing power computed?
+    expected_clause_ids: ["6.2", "6.7"]
+  - id: q10-collateral
+    question: What security is acceptable as collateral?
+    expected_clause_ids: ["8.1", "8.6"]
+  - id: q11-scorecard-inputs
+    question: What are the scorecard inputs for credit risk rating?
+    expected_clause_ids: ["9.2", "9.7"]
+  - id: q12-override
+    question: What is the override policy for ratings?
+    expected_clause_ids: ["9.3", "9.8"]
+  - id: q13-early-warning
+    question: What are the early warning indicators?
+    expected_clause_ids: ["12.1", "12.6"]
+  - id: q14-single-borrower
+    question: What is the single borrower exposure limit?
+    expected_clause_ids: ["14.1", "14.6"]
+  - id: q15-red-flags-bank-gst
+    question: What red flags in bank and GST data should be checked?
+    expected_clause_ids: ["15.3", "15.8"]
+  - id: q16-tampering
+    question: What are the indicators of document tampering?
+    expected_clause_ids: ["15.4", "15.9"]
+  - id: q17-data-quality
+    question: What data quality standards apply to credit records?
+    expected_clause_ids: ["16.2", "16.7"]
+  - id: q18-checklist
+    question: Which documents are on the document checklist by segment?
+    expected_clause_ids: ["AnnexC", "11.1", "11.6"]
+  - id: q19-ratio-definitions
+    question: How are ratios like the current ratio and debt service coverage ratio defined?
+    expected_clause_ids: ["AnnexB"]
+  - id: q20-restructuring
+    question: What are the restructuring principles for stressed accounts?
+    expected_clause_ids: ["12.3", "12.8"]

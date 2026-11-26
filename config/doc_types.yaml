@@ -1,0 +1,118 @@
+# Document types and the required-document checklist (working-capital loan).
+# Classification keywords are matched case-insensitively against the file name and the masked text.
+# A document is classified by code when it meets `min_hits`; otherwise the LLM helps, and with no LLM
+# it is marked UNKNOWN + needs_human_review.
+# Source of the checklist: credit policy manual Annexure C ("Document checklist", page 412) adapted to the
+# documents in the supplied sample packs. Audited financials are listed as mandatory for working capital in
+# Annexure C but none of the 50 sample packs contain them: recorded as an open question for the mentors
+# (docs/adr/0007-checklist-and-thresholds.md); here financials are not required and ratio rules that need a
+# balance sheet are not used.
+
+doc_types:
+  bank_statement:
+    label: Bank statement (current account)
+    keywords: ["account statement", "opening balance", "closing balance", "statement period", "bankstatement"]
+    min_hits: 2
+  gst_return:
+    label: GST return (GSTR-3B)
+    keywords: ["gstr-3b", "summary return", "outward taxable supplies", "tax period", "gstreturn"]
+    min_hits: 2
+  itr:
+    label: Income tax return (ITR-3 summary)
+    keywords: ["income tax return", "assessment year", "gross turnover", "assessee name", "_itr_"]
+    min_hits: 2
+  gst_registration:
+    label: GST registration certificate
+    keywords: ["gst registration certificate", "effective date of registration", "principal place of business", "gstregistrationcertificate"]
+    min_hits: 2
+  udyam:
+    label: Udyam registration certificate
+    keywords: ["udyam registration certificate", "enterprise name", "major activity", "udyamregistration"]
+    min_hits: 2
+  address_proof:
+    label: Address proof (rent agreement)
+    keywords: ["address proof", "rent agreement", "premises", "monthly rent", "addressproof"]
+    min_hits: 2
+  incorporation_certificate:
+    label: Certificate of incorporation (company)
+    keywords: ["certificate of incorporation", "private limited company", "date of incorporation", "certificateofincorporation"]
+    min_hits: 2
+  llp_certificate:
+    label: LLP incorporation certificate
+    keywords: ["llp incorporation certificate", "entity type: llp", "date of incorporation", "llpincorporationcertificate"]
+    min_hits: 2
+  partnership_deed:
+    label: Partnership deed
+    keywords: ["partnership deed", "entity type: partnership", "directors / partners", "partnershipdeed"]
+    min_hits: 2
+  board_resolution:
+    label: Board / partner resolution for borrowing
+    keywords: ["board resolution for borrowing", "resolved at a meeting", "authorised signatory", "boardresolution"]
+    min_hits: 2
+
+# Constitution is derived from the entity document: incorporation_certificate -> pvt_ltd,
+# llp_certificate -> llp, partnership_deed -> partnership.
+constitution_from:
+  incorporation_certificate: pvt_ltd
+  llp_certificate: llp
+  partnership_deed: partnership
+
+# Checklist: item -> rule. `min_months` (contiguous calendar months), `min_quarters` and `min_years` are
+# sufficiency checks done in code. Labels are what the applicant request lists.
+checklist:
+  common:
+    - item_id: bank_statement_6m
+      doc_type: bank_statement
+      label: Bank statements, 6 consecutive months (Jan to Jun 2026)
+      mandatory: true
+      min_months: 6
+    - item_id: gst_returns_4q
+      doc_type: gst_return
+      label: GST returns (GSTR-3B), all 4 quarters of FY2025-26
+      mandatory: true
+      min_quarters: 4
+    - item_id: itr_2y
+      doc_type: itr
+      label: Income tax returns, last 2 assessment years
+      mandatory: true
+      min_years: 2
+    - item_id: gst_registration
+      doc_type: gst_registration
+      label: GST registration certificate
+      mandatory: true
+    - item_id: udyam
+      doc_type: udyam
+      label: Udyam registration certificate
+      mandatory: true
+    - item_id: address_proof
+      doc_type: address_proof
+      label: Address proof of the business premises
+      mandatory: true
+  pvt_ltd:
+    - item_id: incorporation_certificate
+      doc_type: incorporation_certificate
+      label: Certificate of incorporation
+      mandatory: true
+    - item_id: board_resolution
+      doc_type: board_resolution
+      label: Board resolution for borrowing
+      mandatory: true
+  llp:
+    - item_id: llp_certificate
+      doc_type: llp_certificate
+      label: LLP incorporation certificate
+      mandatory: true
+    - item_id: board_resolution
+      doc_type: board_resolution
+      label: Partner resolution for borrowing
+      mandatory: true
+  partnership:
+    - item_id: partnership_deed
+      doc_type: partnership_deed
+      label: Partnership deed
+      mandatory: true
+  unknown:
+    - item_id: entity_proof
+      doc_type: entity_proof
+      label: Constitution document (incorporation certificate, LLP certificate or partnership deed)
+      mandatory: true

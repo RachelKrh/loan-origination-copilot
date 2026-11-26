@@ -1,0 +1,11 @@
+application_no,company,folder,issue_code,description
+2,Malabar Traders LLP,Malabar_Traders_LLP,MISSING_DOC,Bank statement for 2026-03 is absent (incomplete set)
+7,Brahmaputra Metal Works Private Limited,Brahmaputra_Metal_Works_Private_Limited,GST_BANK_MISMATCH,GSTR-3B FY2025-26-Q4 taxable value overstated by 25% vs bank credits Jan-Mar 2026 and ITR turnover
+12,Konark Electricals Private Limited,Konark_Electricals_Private_Limited,GSTIN_MISMATCH,GSTIN on GSTR-3B returns differs in its last character from the GST registration certificate
+18,Cauvery Garments Private Limited,Cauvery_Garments_Private_Limited,ADDRESS_MISMATCH,Address proof shows Coimbatore; GST registration and KYC show Tiruppur
+23,Sahyadri Construction Private Limited,Sahyadri_Construction_Private_Limited,ITR_GST_MISMATCH,ITR AY2026-27 turnover is about 12% lower than the sum of FY2025-26 GSTR-3B taxable values
+27,Bhadra Hospitality LLP,Bhadra_Hospitality_LLP,MISSING_DOC,Board resolution for loan borrowing not provided (incomplete KYC pack)
+33,Kosi Mobile Accessories Private Limited,Kosi_Mobile_Accessories_Private_Limited,NAME_MISMATCH,Bank statements show account holder as 'Kosi Mobile Accessory' vs legal name in KYC
+38,Ellora Trading Co LLP,Ellora_Trading_Co_LLP,BALANCE_BREAK,"2026-03 statement opening balance does not equal 2026-02 closing balance (gap INR 1,85,000)"
+41,Jhelum Organic Farms LLP,Jhelum_Organic_Farms_LLP,DATE_CONFLICT,Incorporation certificate dated 14-Jun-2021 but GST registration certificate dated 01-Aug-2019
+46,Ozone Digital Marketing Private Limited,Ozone_Digital_Marketing_Private_Limited,MISSING_DOC,GSTR-3B for FY2025-26-Q3 missing (incomplete GST history)

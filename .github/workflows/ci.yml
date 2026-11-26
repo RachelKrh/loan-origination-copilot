@@ -1,0 +1,44 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      LLM_OFFLINE: "true"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v4
+        with: {version: "0.5.11"}
+      - uses: actions/setup-node@v4
+        with: {node-version: "22.21.1"}
+      - run: uv sync --python 3.12 --frozen
+      - name: frontend build (type-check + bundle) and lint
+        working-directory: services/workbench/frontend
+        run: npm ci && npm run build && npm run lint
+      - name: agents + workbench tests (real mock APIs and policy RAG, in-process)
+        run: uv run pytest -q
+      - name: mock services tests
+        working-directory: services/mock_services
+        run: ../../.venv/bin/python -m pytest -q
+      - name: policy RAG tests
+        working-directory: services/policy_rag
+        run: ../../.venv/bin/python -m pytest -q
+      - name: offline evaluation over the 50 applications
+        run: uv run python eval/run_eval.py
+      - uses: actions/upload-artifact@v4
+        with: {name: eval-report, path: eval/results/}
+  image:
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t g1-banking-copilot:${{ github.sha }} .
+      - name: smoke test the container
+        run: |
+          docker run -d --name smoke -p 8100:8100 g1-banking-copilot:${{ github.sha }}
+          for i in $(seq 1 60); do curl -fs localhost:8100/api/health && break; sleep 2; done
+          curl -fs localhost:8100/api/health
+      - name: scan image
+        uses: aquasecurity/trivy-action@0.28.0
+        with: {image-ref: "g1-banking-copilot:${{ github.sha }}", severity: "CRITICAL,HIGH", exit-code: "0"}
+      # Deploy: push to the registry chosen in ADR-0004 (TBD: Azure Container Registry + Container Apps).

@@ -1,0 +1,12 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+var/
+.pytest_cache/
+*.sqlite
+.DS_Store
+node_modules/
+services/workbench/frontend/dist/
+services/policy_rag/runtime/
+docker/certs/*.crt

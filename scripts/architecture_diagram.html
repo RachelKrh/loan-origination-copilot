@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>G1 Banking Architecture</title>
+<style>
+  :root {
+    --ink: #0f2a3a; --muted: #4f6472; --line: #c9d4db; --bg: #ffffff;
+    --llm: #e8f1fb; --llm-b: #2f6fb3;
+    --code: #e9f5ee; --code-b: #2e7d4f;
+    --human: #fff4e0; --human-b: #c27c0e;
+    --ext: #f4f4f6; --ext-b: #6b6b78;
+    --guard: #fdecec; --guard-b: #b3363a;
+    --orch: #f0ecfa; --orch-b: #6a4fb0;
+    --ops: #eef3f6; --ops-b: #36596f;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { width: 1920px; height: 1080px; background: var(--bg); color: var(--ink);
+         font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; font-size: 14px; line-height: 1.3; }
+  .page { position: relative; width: 1920px; height: 1080px; padding: 26px 34px; }
+  header { display: flex; align-items: baseline; gap: 18px; margin-bottom: 14px; }
+  h1 { font-size: 30px; font-weight: 700; letter-spacing: -.3px; }
+  header .sub { color: var(--muted); font-size: 16px; }
+  .grid { display: grid; grid-template-columns: 150px 1fr 300px; gap: 12px; height: 968px; }
+  .lane-labels { display: grid; grid-template-rows: 90px 64px 384px 64px 150px 124px; gap: 10px; }
+  .ll { display: flex; flex-direction: column; justify-content: center; padding: 8px 10px; border-left: 5px solid var(--line);
+        background: #f7f9fa; border-radius: 6px; }
+  .ll b { font-size: 15px; }
+  .ll span { font-size: 12px; color: var(--muted); }
+  .main { display: grid; grid-template-rows: 90px 64px 384px 64px 150px 124px; gap: 10px; }
+  .row { display: flex; gap: 10px; }
+  .box { border: 2px solid var(--line); border-radius: 9px; padding: 8px 11px; background: #fff; flex: 1; min-width: 0; }
+  .box h3 { font-size: 15px; margin-bottom: 3px; }
+  .box p, .box li { font-size: 12.5px; color: #24414f; }
+  .box ul { list-style: none; }
+  .box li::before { content: "· "; color: var(--muted); }
+  .llm { background: var(--llm); border-color: var(--llm-b); }
+  .code { background: var(--code); border-color: var(--code-b); }
+  .human { background: var(--human); border-color: var(--human-b); }
+  .ext { background: var(--ext); border-color: var(--ext-b); }
+  .guard { background: var(--guard); border-color: var(--guard-b); }
+  .orch { background: var(--orch); border-color: var(--orch-b); }
+  .ops { background: var(--ops); border-color: var(--ops-b); }
+  .chip { display: inline-block; font-size: 11.5px; padding: 3px 8px; border-radius: 999px; margin: 2px 3px 0 0;
+          background: #fff; border: 1px solid currentColor; }
+  .guard-band { display: flex; gap: 8px; align-items: center; border: 2px solid var(--guard-b); background: var(--guard);
+                border-radius: 9px; padding: 6px 12px; }
+  .guard-band b { font-size: 14px; color: var(--guard-b); white-space: nowrap; margin-right: 6px; }
+  .guard-band .g { background: #fff; border: 1px solid #e3b5b7; border-radius: 7px; padding: 4px 8px; font-size: 12.5px; flex: 1; }
+  .guard-band .g strong { display: block; font-size: 12.5px; }
+  /* orchestrator */
+  .orch-wrap { border: 2px solid var(--orch-b); background: var(--orch); border-radius: 11px; padding: 10px 12px 12px;
+               position: relative; display: flex; flex-direction: column; gap: 8px; }
+  .orch-head { display: flex; justify-content: space-between; align-items: baseline; }
+  .orch-head h2 { font-size: 17px; color: var(--orch-b); }
+  .orch-head span { font-size: 12.5px; color: #4b3f6e; }
+  .pipe { display: flex; align-items: stretch; gap: 0; flex: 1; }
+  .step { flex: 1; border: 2px solid; border-radius: 9px; padding: 8px 9px; background: #fff; position: relative; min-width: 0; }
+  .step .n { display: inline-flex; width: 22px; height: 22px; border-radius: 50%; align-items: center; justify-content: center;
+             color: #fff; font-weight: 700; font-size: 12px; margin-right: 5px; }
+  .step h4 { font-size: 15.5px; display: flex; align-items: center; margin-bottom: 4px; }
+  .step p { font-size: 13.5px; color: #24414f; margin-bottom: 2px; }
+  .step .out { font-size: 13px; font-weight: 700; margin-top: 4px; }
+  .arrow { width: 20px; display: flex; align-items: center; justify-content: center; color: #5b6b75; font-size: 20px; flex: 0 0 20px; }
+  .loops { display: flex; gap: 10px; font-size: 13px; color: #5d4a1a; }
+  .loops div { background: #fff8e8; border: 1px dashed var(--human-b); border-radius: 7px; padding: 4px 9px; flex: 1; }
+  .loops b { color: var(--human-b); }
+  /* right column */
+  .ops-col { display: flex; flex-direction: column; gap: 10px; }
+  .ops-col .box { flex: none; }
+  .metric { display: flex; justify-content: space-between; font-size: 12.5px; padding: 2px 0; border-bottom: 1px dotted #c3d0d8; }
+  .metric b { color: var(--code-b); }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 12px; }
+  .legend i { display: inline-block; width: 14px; height: 14px; border-radius: 3px; border: 2px solid; vertical-align: -2px; margin-right: 5px; }
+  .port { font-family: Menlo, Consolas, monospace; font-size: 11.5px; background: #fff; border: 1px solid #b7c3cb; border-radius: 4px; padding: 0 5px; }
+  .tag { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+  footer { position: absolute; bottom: 12px; left: 34px; right: 34px; font-size: 12px; color: var(--muted);
+           display: flex; justify-content: space-between; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <h1>SME Loan Origination Copilot: system architecture</h1>
+    <div class="sub">Northbridge Bank · Group 1 · working-capital loans up to INR 50 lakh · AI prepares the file, the underwriter decides</div>
+  </header>
+
+  <div class="grid">
+    <!-- layer labels -->
+    <div class="lane-labels">
+      <div class="ll" style="border-color:var(--ext-b)"><b>1 · Channels</b><span>who uses it</span></div>
+      <div class="ll" style="border-color:var(--guard-b)"><b>2 · Input guardrails</b><span>before any agent or model</span></div>
+      <div class="ll" style="border-color:var(--orch-b)"><b>3–5 · Orchestrator, agents, human gate</b><span>LangGraph workflow</span></div>
+      <div class="ll" style="border-color:var(--guard-b)"><b>2 · Output guardrails</b><span>code checks, not prompts</span></div>
+      <div class="ll" style="border-color:var(--code-b)"><b>6 · Tools &amp; systems</b><span>allow-listed, typed, resilient</span></div>
+      <div class="ll" style="border-color:var(--code-b)"><b>7 · Data &amp; ingestion</b><span>synthetic data only</span></div>
+    </div>
+
+    <div class="main">
+      <!-- 1 channels -->
+      <div class="row">
+        <div class="box human" style="flex:2.1">
+          <h3>Underwriter workbench <span class="port">:8100</span></h3>
+          <p>React + FastAPI · roles: <b>underwriter</b> (decides) · <b>analyst</b> (runs, uploads) · <b>compliance</b> (read-only)</p>
+          <p>Queue by SLA · memo · documents · policy · risk · <b>agent trace</b> · decision · audit · quality</p>
+        </div>
+        <div class="box ext">
+          <h3>Loan Origination System</h3>
+          <p>New applications arrive from the LOS (app id, customer token, amount, tenor). Decisions are written back.</p>
+        </div>
+        <div class="box ext" style="flex:.85">
+          <h3>Ops / CLI</h3>
+          <p><span class="port">loan</span> run · trace · decide · fault drills · curveball · check-policy</p>
+        </div>
+      </div>
+
+      <!-- 2 input guardrails -->
+      <div class="guard-band">
+        <b>IN</b>
+        <div class="g"><strong>Authentication &amp; RBAC</strong>signed sessions, role checks on every call</div>
+        <div class="g"><strong>PII masking</strong>names, addresses, accounts → tokens; GSTIN fingerprinted</div>
+        <div class="g"><strong>Prompt-injection scan</strong>instruction text removed from model input</div>
+        <div class="g"><strong>Fairness (inputs)</strong>gender, religion, PIN / locality stripped</div>
+        <div class="g"><strong>Upload limits</strong>type allow-list, 15 MB, sanitised names</div>
+      </div>
+
+      <!-- 3-5 orchestrator -->
+      <div class="orch-wrap">
+        <div class="orch-head">
+          <h2>LangGraph orchestrator (code, not an LLM supervisor)</h2>
+          <span>typed state · SQLite checkpoints · loop limits: 40 steps, 30 tool calls, 60k tokens, 300 s · every step audited</span>
+        </div>
+        <div class="pipe">
+          <div class="step code" style="border-color:var(--code-b)">
+            <h4><span class="n" style="background:var(--code-b)">0</span>Load + Document Store</h4>
+            <p>LOS record · PDF text, OCR fallback</p>
+            <p>R3 field extractor (code)</p>
+            <div class="out" style="color:var(--code-b)">→ masked documents</div>
+          </div>
+          <div class="arrow">▶</div>
+          <div class="step llm" style="border-color:var(--llm-b)">
+            <h4><span class="n" style="background:var(--llm-b)">1</span>Intake</h4>
+            <p>classify documents (rules, LLM fallback)</p>
+            <p>checklist in code (Annexure C)</p>
+            <p>drafts applicant request</p>
+            <div class="out" style="color:var(--llm-b)">→ complete / gaps</div>
+          </div>
+          <div class="arrow">▶</div>
+          <div class="step llm" style="border-color:var(--llm-b)">
+            <h4><span class="n" style="background:var(--llm-b)">2</span>Document Intelligence</h4>
+            <p>turnover, balances, returns, GST vs bank: <b>code</b></p>
+            <p>cross-document checks (GSTIN, name, address, dates)</p>
+            <div class="out" style="color:var(--llm-b)">→ metrics + flags</div>
+          </div>
+          <div class="arrow">▶</div>
+          <div class="step llm" style="border-color:var(--llm-b)">
+            <h4><span class="n" style="background:var(--llm-b)">3</span>Policy (rules + RAG)</h4>
+            <p>17 rules decide PASS / REFER / FAIL</p>
+            <p>RAG quotes the manual section; quote verified</p>
+            <div class="out" style="color:var(--llm-b)">→ ELIGIBLE / REFER / REJECT</div>
+          </div>
+          <div class="arrow">▶</div>
+          <div class="step code" style="border-color:var(--code-b)">
+            <h4><span class="n" style="background:var(--code-b)">4</span>Risk scorecard</h4>
+            <p>tool, not an LLM · 8 numbers only</p>
+            <p>never called on an incomplete file</p>
+            <div class="out" style="color:var(--code-b)">→ SCORED / UNAVAILABLE</div>
+          </div>
+          <div class="arrow">▶</div>
+          <div class="step llm" style="border-color:var(--llm-b)">
+            <h4><span class="n" style="background:var(--llm-b)">5</span>Credit memo</h4>
+            <p>writes from verified facts only</p>
+            <p>every line cites facts / clauses</p>
+            <div class="out" style="color:var(--llm-b)">→ memo VERIFIED / NEEDS REVIEW</div>
+          </div>
+          <div class="arrow">▶</div>
+          <div class="step human" style="border-color:var(--human-b)">
+            <h4><span class="n" style="background:var(--human-b)">6</span>Underwriter gate</h4>
+            <p>LangGraph interrupt: cannot be bypassed</p>
+            <p>role, cap, clause-mapped reasons checked in code</p>
+            <div class="out" style="color:var(--human-b)">→ approval token APR-…</div>
+          </div>
+          <div class="arrow">▶</div>
+          <div class="step code" style="border-color:var(--code-b)">
+            <h4><span class="n" style="background:var(--code-b)">7</span>Action</h4>
+            <p>only LOS writer · typed payload</p>
+            <p>idempotency key · read-back verify</p>
+            <div class="out" style="color:var(--code-b)">→ decision in LOS</div>
+          </div>
+        </div>
+        <div class="loops">
+          <div><b>Documents missing →</b> request reviewed by staff → applicant re-uploads → Intake round 2</div>
+          <div><b>Send back →</b> new request with the underwriter's reason</div>
+          <div><b>Score unavailable →</b> memo marked, underwriter clicks Retry score</div>
+          <div><b>LOS write fails →</b> decision kept, Retry LOS update (no double write)</div>
+        </div>
+      </div>
+
+      <!-- 2 output guardrails -->
+      <div class="guard-band">
+        <b>OUT</b>
+        <div class="g"><strong>Grounding</strong>numbers, facts and score must match state</div>
+        <div class="g"><strong>Citation check</strong>no verified clause → no rejection (REFER)</div>
+        <div class="g"><strong>Fairness (outputs)</strong>prohibited terms blocked, memo regenerated</div>
+        <div class="g"><strong>No decision to customer</strong>applicant messages ask for documents only</div>
+        <div class="g"><strong>Zero PII to models</strong>prompt asserted clean before every call</div>
+      </div>
+
+      <!-- 6 tools & systems -->
+      <div class="row">
+        <div class="box code" style="flex:1.05">
+          <h3>Tool layer (no LLM)</h3>
+          <ul>
+            <li>allow-list per agent; typed inputs (Pydantic)</li>
+            <li>timeouts, deadline, retries with backoff</li>
+            <li>circuit breaker per service</li>
+            <li>rules engine: <span class="port">policy_rules.yaml</span>, each rule → manual §</li>
+          </ul>
+        </div>
+        <div class="box ext" style="flex:1.35">
+          <h3>Bank systems (mock) <span class="port">:8000</span></h3>
+          <p><span class="chip">LOS</span><span class="chip">Credit bureau</span><span class="chip">Core banking + KYC</span><span class="chip">Risk scorecard v3.2</span></p>
+          <p style="margin-top:5px">API key · fault injection (latency, error, timeout) for failure drills · reseeded from the 50 applications</p>
+        </div>
+        <div class="box ext" style="flex:1.2">
+          <h3>Policy RAG <span class="port">:8200</span></h3>
+          <p>412-page credit policy manual → 147 sections, 1,975 chunks</p>
+          <p>text-embedding-3-small (Chroma) or BM25 offline · <b>/search</b>, <b>/clauses/{§}</b></p>
+        </div>
+        <div class="box ext" style="flex:1">
+          <h3>Azure OpenAI</h3>
+          <p>chat for agents 1, 2, 3, 5 · masked text only</p>
+          <p>labelled offline writer if no key</p>
+        </div>
+      </div>
+
+      <!-- 7 data -->
+      <div class="row">
+        <div class="box code">
+          <h3>Inputs</h3>
+          <ul>
+            <li>50 loan dossiers · 842 PDFs (bank statements, GSTR-3B, ITR, KYC)</li>
+            <li>answer key: 10 flawed files</li>
+            <li>credit policy manual (synthetic, 412 pages)</li>
+          </ul>
+        </div>
+        <div class="box code">
+          <h3>Ingestion</h3>
+          <ul>
+            <li>pdfplumber / pypdf text · Tesseract OCR fallback</li>
+            <li>R3 label/pattern extractor + validators</li>
+            <li>manual split by section · chunked · indexed</li>
+          </ul>
+        </div>
+        <div class="box code">
+          <h3>Stores</h3>
+          <ul>
+            <li>masked document store · originals (restricted, audited views)</li>
+            <li>LangGraph checkpoints · append-only audit log</li>
+            <li><span class="port">copilot.db</span>: projection the workbench reads</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- 8 trust & ops -->
+    <div class="ops-col">
+      <div class="ll" style="border-color:var(--ops-b); flex:none; height:58px"><b>8 · Trust &amp; operations</b><span>cross-cutting</span></div>
+      <div class="box ops">
+        <h3>Audit &amp; observability</h3>
+        <ul>
+          <li>every step: actor, model, prompt, rule and score versions</li>
+          <li>human decisions and overrides logged</li>
+          <li>dashboard: turnaround, accuracy, guardrail blocks, PII, cost, alerts</li>
+        </ul>
+      </div>
+      <div class="box ops">
+        <h3>Evaluation (50 applications)</h3>
+        <div class="metric"><span>document completeness</span><b>100%</b></div>
+        <div class="metric"><span>answer-key flaws caught</span><b>10 / 10</b></div>
+        <div class="metric"><span>verified clause citations</span><b>100%</b></div>
+        <div class="metric"><span>retrieval, top 3 (20 questions)</span><b>95%</b></div>
+        <div class="metric"><span>guardrail cases</span><b>27 / 27</b></div>
+        <div class="metric"><span>PII in logs / prompts</span><b>0 / 0</b></div>
+        <div class="metric"><span>compliance curveball</span><b>4 / 4</b></div>
+      </div>
+      <div class="box ops">
+        <h3>Delivery</h3>
+        <ul>
+          <li>one Docker image, 3 services</li>
+          <li>CI: 131 tests, eval, build, smoke test, image scan</li>
+          <li>secrets in env only · pinned dependencies</li>
+          <li>cloud target TBD (ADR)</li>
+        </ul>
+      </div>
+      <div class="box" style="flex:none">
+        <div class="tag" style="margin-bottom:6px">Legend</div>
+        <div class="legend">
+          <span><i style="background:var(--llm);border-color:var(--llm-b)"></i>LLM agent (writes, never computes)</span>
+          <span><i style="background:var(--code);border-color:var(--code-b)"></i>Deterministic code / tool</span>
+          <span><i style="background:var(--human);border-color:var(--human-b)"></i>Human step</span>
+          <span><i style="background:var(--ext);border-color:var(--ext-b)"></i>External system</span>
+          <span><i style="background:var(--guard);border-color:var(--guard-b)"></i>Guardrail</span>
+          <span><i style="background:var(--orch);border-color:var(--orch-b)"></i>Orchestration</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <span>Scores only from the scorecard API · eligibility only from rules code · figures only from extraction code · every finding cites a policy section</span>
+    <span>All data synthetic</span>
+  </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,352 @@
+{
+ "LN-2026-0001": {
+  "folder": "Ambika_Cold_Storage_LLP",
+  "customer_id": "CUST-0001",
+  "business_name": "Ambika Cold Storage LLP",
+  "constitution": "llp",
+  "scenario": ""
+ },
+ "LN-2026-0002": {
+  "folder": "Aravalli_Stone_Crushers_LLP",
+  "customer_id": "CUST-0002",
+  "business_name": "Aravalli Stone Crushers LLP",
+  "constitution": "llp",
+  "scenario": ""
+ },
+ "LN-2026-0003": {
+  "folder": "Bhadra_Hospitality_LLP",
+  "customer_id": "CUST-0003",
+  "business_name": "Bhadra Hospitality LLP",
+  "constitution": "llp",
+  "scenario": ""
+ },
+ "LN-2026-0004": {
+  "folder": "Brahmaputra_Metal_Works_Private_Limited",
+  "customer_id": "CUST-0004",
+  "business_name": "Brahmaputra Metal Works Private Limited",
+  "constitution": "pvt_ltd",
+  "scenario": ""
+ },
+ "LN-2026-0005": {
+  "folder": "Cauvery_Garments_Private_Limited",
+  "customer_id": "CUST-0005",
+  "business_name": "Cauvery Garments Private Limited",
+  "constitution": "pvt_ltd",
+  "scenario": ""
+ },
+ "LN-2026-0006": {
+  "folder": "Chilika_Seafood_Exports_LLP",
+  "customer_id": "CUST-0006",
+  "business_name": "Chilika Seafood Exports LLP",
+  "constitution": "llp",
+  "scenario": ""
+ },
+ "LN-2026-0007": {
+  "folder": "Coastline_Logistics_Private_Limited",
+  "customer_id": "CUST-0007",
+  "business_name": "Coastline Logistics Private Limited",
+  "constitution": "pvt_ltd",
+  "scenario": ""
+ },
+ "LN-2026-0008": {
+  "folder": "Deccan_Auto_Components_Private_Limited",
+  "customer_id": "CUST-0008",
+  "business_name": "Deccan Auto Components Private Limited",
+  "constitution": "pvt_ltd",
+  "scenario": ""
+ },
+ "LN-2026-0009": {
+  "folder": "Doon_Hardware_Private_Limited",
+  "customer_id": "CUST-0009",
+  "business_name": "Doon Hardware Private Limited",
+  "constitution": "pvt_ltd",
+  "scenario": "Refer: KYC re-verification pending in core banking"
+ },
+ "LN-2026-0010": {
+  "folder": "Ellora_Trading_Co_LLP",
+  "customer_id": "CUST-0010",
+  "business_name": "Ellora Trading Co LLP",
+  "constitution": "llp",
+  "scenario": ""
+ },
+ "LN-2026-0011": {
+  "folder": "Ganga_Pharma_Distributors_LLP",
+  "customer_id": "CUST-0011",
+  "business_name": "Ganga Pharma Distributors LLP",
+  "constitution": "llp",
+  "scenario": ""
+ },
+ "LN-2026-0012": {
+  "folder": "Godavari_Foods_LLP",
+  "customer_id": "CUST-0012",
+  "business_name": "Godavari Foods LLP",
+  "constitution": "llp",
+  "scenario": ""
+ },
+ "LN-2026-0013": {
+  "folder": "Gomati_Medical_Supplies_Private_Limited",
+  "customer_id": "CUST-0013",
+  "business_name": "Gomati Medical Supplies Private Limited",
+  "constitution": "pvt_ltd",
+  "scenario": ""
+ },
+ "LN-2026-0014": {
+  "folder": "Himalayan_Herbs_Private_Limited",
+  "customer_id": "CUST-0014",
+  "business_name": "Himalayan Herbs Private Limited",
+  "constitution": "pvt_ltd",
+  "scenario": ""
+ },
+ "LN-2026-0015": {
+  "folder": "Hooghly_Jute_Traders_LLP",
+  "customer_id": "CUST-0015",
+  "business_name": "Hooghly Jute Traders LLP",
+  "constitution": "llp",
+  "scenario": ""
+ },
+ "LN-2026-0016": {
+  "folder": "Indus_Cement_Dealers_LLP",
+  "customer_id": "CUST-0016",
+  "business_name": "Indus Cement Dealers LLP",
+  "constitution": "llp",
+  "scenario": ""
+ },
+ "LN-2026-0017": {
+  "folder": "Jhelum_Organic_Farms_LLP",
+  "customer_id": "CUST-0017",
+  "business_name": "Jhelum Organic Farms LLP",
+  "constitution": "llp",
+  "scenario": ""
+ },
+ "LN-2026-0018": {
+  "folder": "Kavery_Enterprises",
+  "customer_id": "CUST-0018",
+  "business_name": "Kavery Enterprises",
+  "constitution": "partnership",
+  "scenario": "Happy path: clean partnership file"
+ },
+ "LN-2026-0019": {
+  "folder": "Konark_Electricals_Private_Limited",
+  "customer_id": "CUST-0019",
+  "business_name": "Konark Electricals Private Limited",
+  "constitution": "pvt_ltd",
+  "scenario": ""
+ },
+ "LN-2026-0020": {
+  "folder": "Kosi_Mobile_Accessories_Private_Limited",
+  "customer_id": "CUST-0020",
+  "business_name": "Kosi Mobile Accessories Private Limited",
+  "constitution": "pvt_ltd",
+  "scenario": ""
+ },
+ "LN-2026-0021": {
+  "folder": "Krishna_Agri_Inputs_Private_Limited",
+  "customer_id": "CUST-0021",
+  "business_name": "Krishna Agri Inputs Private Limited",
+  "constitution": "pvt_ltd",
+  "scenario": ""
+ },
+ "LN-2026-0022": {
+  "folder": "Lonavala_Resorts_LLP",
+  "customer_id": "CUST-0022",
+  "business_name": "Lonavala Resorts LLP",
+  "constitution": "llp",
+  "scenario": "Reject: bureau score 642 and 95 days past due in the last 12 months"
+ },
+ "LN-2026-0023": {
+  "folder": "Mahanadi_Plastics_Private_Limited",
+  "customer_id": "CUST-0023",
+  "business_name": "Mahanadi Plastics Private Limited",
+  "constitution": "pvt_ltd",
+  "scenario": ""
+ },
+ "LN-2026-0024": {
+  "folder": "Malabar_Traders_LLP",
+  "customer_id": "CUST-0024",
+  "business_name": "Malabar Traders LLP",
+  "constitution": "llp",
+  "scenario": ""
+ },
+ "LN-2026-0025": {
+  "folder": "Meghna_Tailoring_Services",
+  "customer_id": "CUST-0025",
+  "business_name": "Meghna Tailoring Services",
+  "constitution": "partnership",
+  "scenario": ""
+ },
+ "LN-2026-0026": {
+  "folder": "Mysore_Silk_Weavers_Private_Limited",
+  "customer_id": "CUST-0026",
+  "business_name": "Mysore Silk Weavers Private Limited",
+  "constitution": "pvt_ltd",
+  "scenario": ""
+ },
+ "LN-2026-0027": {
+  "folder": "Nalanda_Books_and_Stationery_Private_Limited",
+  "customer_id": "CUST-0027",
+  "business_name": "Nalanda Books and Stationery Private Limited",
+  "constitution": "pvt_ltd",
+  "scenario": ""
+ },
+ "LN-2026-0028": {
+  "folder": "Narmada_Textiles_Private_Limited",
+  "customer_id": "CUST-0028",
+  "business_name": "Narmada Textiles Private Limited",
+  "constitution": "pvt_ltd",
+  "scenario": ""
+ },
+ "LN-2026-0029": {
+  "folder": "Nilambur_Timber_Mart_LLP",
+  "customer_id": "CUST-0029",
+  "business_name": "Nilambur Timber Mart LLP",
+  "constitution": "llp",
+  "scenario": ""
+ },
+ "LN-2026-0030": {
+  "folder": "Nilgiri_Tea_Exports_LLP",
+  "customer_id": "CUST-0030",
+  "business_name": "Nilgiri Tea Exports LLP",
+  "constitution": "llp",
+  "scenario": "Happy path: clean LLP file"
+ },
+ "LN-2026-0031": {
+  "folder": "Ozone_Digital_Marketing_Private_Limited",
+  "customer_id": "CUST-0031",
+  "business_name": "Ozone Digital Marketing Private Limited",
+  "constitution": "pvt_ltd",
+  "scenario": ""
+ },
+ "LN-2026-0032": {
+  "folder": "Pamba_Coir_Products_Private_Limited",
+  "customer_id": "CUST-0032",
+  "business_name": "Pamba Coir Products Private Limited",
+  "constitution": "pvt_ltd",
+  "scenario": ""
+ },
+ "LN-2026-0033": {
+  "folder": "Pennar_Chemicals_Private_Limited",
+  "customer_id": "CUST-0033",
+  "business_name": "Pennar Chemicals Private Limited",
+  "constitution": "pvt_ltd",
+  "scenario": ""
+ },
+ "LN-2026-0034": {
+  "folder": "Periyar_Spices_Private_Limited",
+  "customer_id": "CUST-0034",
+  "business_name": "Periyar Spices Private Limited",
+  "constitution": "pvt_ltd",
+  "scenario": ""
+ },
+ "LN-2026-0035": {
+  "folder": "Pushkar_Sweets_and_Snacks_Private_Limited",
+  "customer_id": "CUST-0035",
+  "business_name": "Pushkar Sweets and Snacks Private Limited",
+  "constitution": "pvt_ltd",
+  "scenario": ""
+ },
+ "LN-2026-0036": {
+  "folder": "Rameswaram_Fisheries_LLP",
+  "customer_id": "CUST-0036",
+  "business_name": "Rameswaram Fisheries LLP",
+  "constitution": "llp",
+  "scenario": ""
+ },
+ "LN-2026-0037": {
+  "folder": "Ravi_Bakery_Private_Limited",
+  "customer_id": "CUST-0037",
+  "business_name": "Ravi Bakery Private Limited",
+  "constitution": "pvt_ltd",
+  "scenario": "Refer: bureau score 684 is below the 700 referral threshold"
+ },
+ "LN-2026-0038": {
+  "folder": "Sabarmati_Dairy_Products_LLP",
+  "customer_id": "CUST-0038",
+  "business_name": "Sabarmati Dairy Products LLP",
+  "constitution": "llp",
+  "scenario": ""
+ },
+ "LN-2026-0039": {
+  "folder": "Sahyadri_Construction_Private_Limited",
+  "customer_id": "CUST-0039",
+  "business_name": "Sahyadri Construction Private Limited",
+  "constitution": "pvt_ltd",
+  "scenario": ""
+ },
+ "LN-2026-0040": {
+  "folder": "Satpura_Agro_Equipments_LLP",
+  "customer_id": "CUST-0040",
+  "business_name": "Satpura Agro Equipments LLP",
+  "constitution": "llp",
+  "scenario": ""
+ },
+ "LN-2026-0041": {
+  "folder": "Shalimar_Steel_Traders_LLP",
+  "customer_id": "CUST-0041",
+  "business_name": "Shalimar Steel Traders LLP",
+  "constitution": "llp",
+  "scenario": ""
+ },
+ "LN-2026-0042": {
+  "folder": "Sundaram_Packaging_Private_Limited",
+  "customer_id": "CUST-0042",
+  "business_name": "Sundaram Packaging Private Limited",
+  "constitution": "pvt_ltd",
+  "scenario": ""
+ },
+ "LN-2026-0043": {
+  "folder": "Sundarban_Honey_Company_Private_Limited",
+  "customer_id": "CUST-0043",
+  "business_name": "Sundarban Honey Company Private Limited",
+  "constitution": "pvt_ltd",
+  "scenario": ""
+ },
+ "LN-2026-0044": {
+  "folder": "Tapti_Pottery_Works_Private_Limited",
+  "customer_id": "CUST-0044",
+  "business_name": "Tapti Pottery Works Private Limited",
+  "constitution": "pvt_ltd",
+  "scenario": ""
+ },
+ "LN-2026-0045": {
+  "folder": "Thar_Jewellers_Private_Limited",
+  "customer_id": "CUST-0045",
+  "business_name": "Thar Jewellers Private Limited",
+  "constitution": "pvt_ltd",
+  "scenario": "Reject: requested INR 65 lakh is above the INR 50 lakh product cap"
+ },
+ "LN-2026-0046": {
+  "folder": "Tungabhadra_Printing_Press_Private_Limited",
+  "customer_id": "CUST-0046",
+  "business_name": "Tungabhadra Printing Press Private Limited",
+  "constitution": "pvt_ltd",
+  "scenario": ""
+ },
+ "LN-2026-0047": {
+  "folder": "Vaigai_Solar_Systems_Private_Limited",
+  "customer_id": "CUST-0047",
+  "business_name": "Vaigai Solar Systems Private Limited",
+  "constitution": "pvt_ltd",
+  "scenario": ""
+ },
+ "LN-2026-0048": {
+  "folder": "Vembanad_Boat_Builders_Private_Limited",
+  "customer_id": "CUST-0048",
+  "business_name": "Vembanad Boat Builders Private Limited",
+  "constitution": "pvt_ltd",
+  "scenario": ""
+ },
+ "LN-2026-0049": {
+  "folder": "Vindhya_Furniture_Works_LLP",
+  "customer_id": "CUST-0049",
+  "business_name": "Vindhya Furniture Works LLP",
+  "constitution": "llp",
+  "scenario": ""
+ },
+ "LN-2026-0050": {
+  "folder": "Yamuna_IT_Services_Private_Limited",
+  "customer_id": "CUST-0050",
+  "business_name": "Yamuna IT Services Private Limited",
+  "constitution": "pvt_ltd",
+  "scenario": ""
+ }
+}

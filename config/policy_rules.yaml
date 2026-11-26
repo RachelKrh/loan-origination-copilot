@@ -1,0 +1,156 @@
+# Policy rules as code. Each rule is tied to a section of the credit policy manual
+# (data/policy/RBI_Credit_Policy_Manual_SME_Synthetic.pdf, 412 pages, served by services/policy_rag).
+# The rules engine (src/loan_agents/tools/rules.py) evaluates these; no LLM is involved.
+#   op: le | lt | ge | gt | eq | ne | is_true | is_false
+#   severity: hard_reject (FAIL => REJECT) | refer (FAIL => REFER) | info (never changes the outcome)
+#   on_missing: not_evaluable (=> REFER for non-info rules) | pass
+#   query: words used to retrieve and quote the most relevant sentence of the cited section
+#
+# IMPORTANT: the supplied manual is a synthetic training edition. It describes each control in words but
+# states no numeric limits ("the illustrative ceiling"). The numbers below are the bank's configured values
+# for this product (owned by the Chief Risk Officer, see docs/adr/0007-checklist-and-thresholds.md). Every
+# rule cites the manual section that requires the control; `loan check-policy` proves each clause_id resolves
+# in the policy index and the quoted sentence is found in that section.
+
+policy_version: "NB-WC-RULES-2026.3"     # version of this rule set
+manual_version: "CPM-2026"               # version label of the indexed manual
+
+constants:
+  max_facility_inr: 5000000          # INR 50 lakh product cap
+  turnover_method_pct: 0.20          # assessed limit = 20% of evidenced annual turnover (turnover method)
+  turnover_headroom: 1.25            # ITR turnover used up to 125% of FY GST turnover
+  gst_rate_gross_up: 0.18            # bank credits include GST; GSTR-3B taxable value does not
+  gst_due_day: 22                    # quarterly GSTR-3B due on the 22nd of the month after the quarter
+
+rules:
+  - rule_id: R-AMT-01
+    query: single borrower exposure limit concentration sanction
+    description: Requested amount within the working-capital product cap of INR 50 lakh
+    metric: requested_amount
+    op: le
+    threshold: 5000000
+    severity: hard_reject
+    clause_id: "14.1"          # Single borrower exposure
+  - rule_id: R-LIM-01
+    query: working capital assessment methods cash credit limits turnover
+    description: Requested amount within the limit assessed by the turnover method (20% of turnover)
+    metric: requested_vs_assessed
+    op: le
+    threshold: 1.0
+    severity: refer
+    clause_id: "6.1"           # Working capital: assessment methods
+  - rule_id: R-VIN-01
+    query: eligibility criteria for applicants micro small enterprises
+    description: Business vintage of at least 2 years from incorporation or registration
+    metric: vintage_years
+    op: ge
+    threshold: 2
+    severity: hard_reject
+    clause_id: "3.2"           # Eligibility criteria for applicants
+  - rule_id: R-BUR-01
+    query: scorecard inputs credit bureau enquiries rating
+    description: Credit bureau score of at least 650
+    metric: bureau_score
+    op: ge
+    threshold: 650
+    severity: hard_reject
+    clause_id: "9.2"           # Scorecard inputs (credit bureau)
+  - rule_id: R-BUR-02
+    query: override policy credit bureau rating deviations approval
+    description: Credit bureau score of at least 700 (650 to 699 needs a referral)
+    metric: bureau_score
+    op: ge
+    threshold: 700
+    severity: refer
+    clause_id: "9.3"           # Override policy
+  - rule_id: R-DPD-01
+    query: history of delayed payments in the last twelve months
+    description: No delinquency above 60 days past due in the last 12 months
+    metric: max_dpd_12m
+    op: le
+    threshold: 60
+    severity: hard_reject
+    clause_id: "12.1"          # Early warning indicators
+  - rule_id: R-DLQ-01
+    query: watch list delayed payments irregular drawings
+    description: Not more than 1 delinquency reported in the last 12 months
+    metric: delinquencies_12m
+    op: le
+    threshold: 1
+    severity: refer
+    clause_id: "12.2"          # Watch list management
+  - rule_id: R-ENQ-01
+    query: credit bureau enquiries reference checks
+    description: Not more than 4 credit enquiries in the last 6 months
+    metric: enquiries_6m
+    op: le
+    threshold: 4
+    severity: info
+    clause_id: "4.4"           # Reference checks and adverse media
+  - rule_id: R-KYC-01
+    query: identity and address verification know your customer
+    description: KYC verified and current in core banking
+    metric: kyc_verified
+    op: is_true
+    severity: refer
+    clause_id: "4.1"           # Identity and address verification
+  - rule_id: R-ID-01
+    query: inconsistent records across documents tampering
+    description: GSTIN and legal name consistent across all documents
+    metric: identity_consistent
+    op: is_true
+    severity: refer
+    clause_id: "15.4"          # Document tampering indicators
+  - rule_id: R-ADDR-01
+    query: identity and address verification address proof
+    description: Business address consistent across KYC, GST and tax documents
+    metric: address_consistent
+    op: is_true
+    severity: refer
+    clause_id: "4.6"           # Identity and address verification
+  - rule_id: R-DATE-01
+    query: data quality standards inconsistent records
+    description: Registration and incorporation dates consistent with each other
+    metric: registration_dates_consistent
+    op: is_true
+    severity: refer
+    clause_id: "16.2"          # Data quality standards
+  - rule_id: R-CONT-01
+    query: bank statements reconcile irregular drawings
+    description: Bank statement balances reconcile (no breaks between or within months)
+    metric: balance_continuity_ok
+    op: is_true
+    severity: refer
+    clause_id: "5.4"           # Analysis of bank statements
+  - rule_id: R-CHQ-01
+    query: cheque returns or irregular drawings
+    description: Not more than 2 cheque or ECS returns in the statement period
+    metric: cheque_returns
+    op: le
+    threshold: 2
+    severity: refer
+    clause_id: "12.6"          # Early warning indicators
+  - rule_id: R-GST-01
+    query: GST turnover and reported sales differ bank credits
+    description: GST turnover (grossed up for GST) within 10% of bank credits for Jan to Mar 2026
+    metric: gst_vs_bank_abs
+    op: le
+    threshold: 10
+    severity: refer
+    clause_id: "15.3"          # Red flags in bank and GST data
+  - rule_id: R-GST-02
+    query: income tax returns GST turnover and reported sales differ
+    description: ITR turnover within 5% of the FY2025-26 GST turnover
+    metric: itr_vs_gst_abs
+    op: le
+    threshold: 5
+    severity: refer
+    clause_id: "5.3"           # Analysis of tax filings and GST returns
+  - rule_id: R-GST-03
+    query: GST returns filing delayed payments
+    description: GST returns filed within 30 days of the due date
+    metric: max_gst_filing_delay_days
+    op: le
+    threshold: 30
+    severity: refer
+    clause_id: "5.9"           # Analysis of tax filings and GST returns

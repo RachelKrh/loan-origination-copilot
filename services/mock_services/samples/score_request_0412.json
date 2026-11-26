@@ -1,0 +1,14 @@
+{
+  "app_id": "LN-2026-0412",
+  "customer_id": "CUST-0412",
+  "features": {
+    "bureau_score": 712,
+    "business_vintage_years": 6,
+    "cheque_returns_12m": 3,
+    "turnover_variance_pct": 13.8,
+    "avg_balance_12m": 620000,
+    "requested_amount": 3200000,
+    "annual_bank_credits": 33100000,
+    "max_gst_filing_delay_days": 41
+  }
+}

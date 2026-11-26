@@ -1,0 +1,9 @@
+.venv
+**/__pycache__
+**/.pytest_cache
+var
+.env
+**/node_modules
+services/workbench/frontend/dist
+docs/background/*.zip
+.git
