@@ -1,11 +1,24 @@
-# One container runs everything (see Dockerfile). Secrets (optional Azure keys) come from .env.
+# One command starts the whole demo: docker compose up --build -d
+#   Workbench        http://localhost:8100   (sign in: uw-01 / analyst-01 / compliance-01, password demo123)
+#   Bank mocks       http://localhost:8000/docs
+#   Policy RAG       http://localhost:8200/docs
+#   Traces (Jaeger)  http://localhost:16686
 services:
   copilot:
     build: .
     image: g1-banking-copilot:latest
     env_file: [{path: .env, required: false}]
+    environment:
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://jaeger:4318/v1/traces
     ports: ["8100:8100", "8000:8000", "8200:8200"]
     volumes: [copilot-var:/app/var]
+    depends_on: [jaeger]
+    restart: unless-stopped
+  jaeger:
+    image: jaegertracing/all-in-one:1.62.0
+    ports: ["16686:16686", "4318:4318"]
+    environment:
+      COLLECTOR_OTLP_ENABLED: "true"
     restart: unless-stopped
 volumes:
   copilot-var: {}

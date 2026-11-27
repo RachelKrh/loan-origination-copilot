@@ -187,5 +187,43 @@ def check_policy():
     raise typer.Exit(1 if bad else 0)
 
 
+@app.command()
+def traces(ref: str = typer.Argument(None, help="application id, e.g. LN-2026-0018; omit for the latest run"),
+           runs: int = typer.Option(1, "--runs", "-n", help="how many recent runs to show")):
+    """Show the trace of each recent run: every step, its duration, and its status.
+
+    The same data is in Jaeger (http://localhost:16686) when the stack is running."""
+    from loan_agents.observability import read_spans
+    spans = read_spans()
+    if not spans:
+        typer.echo("No traces yet. Run an application first (for example: loan run LN-2026-0018).")
+        raise typer.Exit()
+    roots = [s for s in spans if s["name"] == "copilot.run"]
+    if ref:
+        roots = [s for s in roots if s["attributes"].get("application_ref") == ref]
+    for root in roots[-runs:]:
+        group = [s for s in spans if s["trace_id"] == root["trace_id"]]
+        ref_text = root["attributes"].get("application_ref", "?")
+        total = root["duration_ms"]
+        typer.secho(f"\n{ref_text}  trace {root['trace_id'][:12]}…  total {total:.0f} ms", bold=True)
+        _print_tree(group, root["span_id"], depth=0)
+
+
+def _print_tree(group: list[dict], parent_id: str, depth: int) -> None:
+    children = sorted((s for s in group if s["parent_id"] == parent_id), key=lambda s: s["start"])
+    for c in children:
+        if c["name"].startswith(("fastapi.", "GET ", "POST ", "PUT ", "PATCH ")):
+            continue
+        mark = {"error": "✗", "ok": "✓"}.get(c["status"], " ")
+        extra = ""
+        a = c["attributes"]
+        if "model" in a:
+            extra = f"  model={a['model']} prompt={a.get('prompt_version', '')}"
+        elif "ok" in a:
+            extra = f"  ok={a['ok']}"
+        typer.echo(f"  {'  ' * depth}{mark} {c['name']:<32} {c['duration_ms']:>8.1f} ms{extra}")
+        _print_tree(group, c["span_id"], depth + 1)
+
+
 if __name__ == "__main__":
     app()
