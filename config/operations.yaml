@@ -1,0 +1,10 @@
+# Operating thresholds and rates. Bank configuration (owned by the CRO / Operations), not code.
+# Changing a value here is a configuration change: record it in the change log with the reason.
+
+# Confidence routing (src/loan_agents/guardrails/confidence.py). A case whose lowest component
+# confidence is below this value is routed to the underwriter with a summary of the reasons.
+confidence_threshold: 0.7
+
+# Model cost assumption (INR per 1,000 tokens, blended input/output). Used for the cost log and dashboard.
+# Assumption for the demo, not a price quote: confirm with the bank's Azure OpenAI contract.
+cost_per_1k_tokens_inr: 0.06

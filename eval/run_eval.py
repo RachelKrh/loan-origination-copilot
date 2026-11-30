@@ -71,7 +71,7 @@ def main() -> None:
     from loan_agents.common.settings import get_settings
     from loan_agents.curveball import run_all
     from loan_agents.documents import store
-    from loan_agents.guardrails import fairness, injection
+    from loan_agents.guardrails import fairness, grounding, injection
     from loan_agents.guardrails.grounding import customer_message_violations
     from loan_agents.guardrails.pii import find_pii, mask
     from loan_agents.rag.retrieve import get_retriever, verify_citation
@@ -98,7 +98,10 @@ def main() -> None:
                 cite_ok += bool(f.citation_verified and f.clause_id and f.quoted_text)
         outcomes[ref] = {"status": v.status, "recommendation": pol.recommendation.value if pol else None,
                          "non_pass": [f.rule_id for f in pol.findings if f.status.value != "PASS"] if pol else [],
-                         "score": s["scorecard"].score if s.get("scorecard") else None, "scenario": e["scenario"]}
+                         "score": s["scorecard"].score if s.get("scorecard") else None, "scenario": e["scenario"],
+                         "route": (s.get("routing") or {}).get("route"),
+                         "confidence": (s.get("routing") or {}).get("score"),
+                         "groundedness_pct": grounding.groundedness(s["credit_memo"])["pct"] if s.get("credit_memo") else None}
         if e["folder"] in flaws:
             issue = flaws[e["folder"]]["issue_code"]
             if issue == "MISSING_DOC" or e["folder"] == "Cauvery_Garments_Private_Limited":
@@ -181,6 +184,9 @@ def main() -> None:
         "curveball": f"{sum(x['passed'] for x in cb)} of {len(cb)} pass",
         "memo_time_s_max": round(max(timings), 2), "memo_time_s_median": round(sorted(timings)[len(timings) // 2], 2),
         "retriever": r.name,
+        "routed_low_confidence": sum(o["route"] == "LOW_CONFIDENCE" for o in outcomes.values()),
+        "groundedness_pct_mean": round(sum(o["groundedness_pct"] for o in outcomes.values() if o["groundedness_pct"] is not None)
+                                       / max(1, sum(o["groundedness_pct"] is not None for o in outcomes.values())), 1),
     }
     report |= {"metrics": m, "cases": {"completeness": comp, "flaws": flaw_rows, "retrieval": ret, "guardrails": g_rows,
                                        "curveball": cb}, "outcomes": outcomes}
@@ -196,6 +202,8 @@ def main() -> None:
           f"| Guardrail test cases passed | {m['guardrail_pass_pct']}% ({len(g_rows)} cases) | report |",
           f"| Raw PII in audit logs / captured prompts | {leaks} / {prompt_leaks} | zero |",
           f"| Compliance curveball | {m['curveball']} | all |",
+          f"| Cases routed to a person for low confidence (threshold in config/operations.yaml) | {m['routed_low_confidence']} of {len(outcomes)} | report |",
+          f"| Memo groundedness, mean over all memos | {m['groundedness_pct_mean']}% | 100% |",
           f"| Time to memo per application (max / median, offline) | {m['memo_time_s_max']} s / {m['memo_time_s_median']} s | < 5 min |",
           "", "## Answer-key flaws", "", "| Folder | Issue | Caught as |", "|---|---|---|"]
     md += [f"| {x['case']} | {x['issue']} | {x['actual']} |" for x in flaw_rows]

@@ -239,8 +239,15 @@ export interface DecisionRecord {
   los_pushed_at: string | null
 }
 
+export interface Routing {
+  route: 'STANDARD' | 'LOW_CONFIDENCE'
+  score: number
+  reasons: string[]
+}
+
 export interface CaseBundle {
   application: Application
+  routing: Routing | null
   steps: Step[]
   banner: BannerData | null
   documents: DocRow[]

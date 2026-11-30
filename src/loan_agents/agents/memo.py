@@ -260,8 +260,15 @@ def draft_with_guard(state: dict, draft_fn=None) -> tuple[CreditMemo, list[Guard
 
 
 def run(state: dict) -> dict:
+    import logging
     ref = state["application_ref"]
     memo, guards, info = draft_with_guard(state)
+    g = grounding.groundedness(memo)
+    logging.getLogger("loan_agents.memo").log(
+        logging.WARNING if g["ungrounded"] else logging.INFO, "memo grounding checked",
+        extra={"event": "memo_grounding", "application_ref": ref, "groundedness_pct": g["pct"],
+               "items_total": g["total"], "items_ungrounded": g["ungrounded"], "attempts": info.get("attempts"),
+               "memo_status": memo.status})
     ev = [audit.event(ref, "memo", "draft_and_guard", model=info.get("model"),
                       prompt_version=info.get("prompt_version"), tokens=info.get("tokens"), outputs=memo,
                       status="ok" if memo.status == "VERIFIED" else "needs_review",

@@ -1,0 +1,20 @@
+# Loki (logs) and Jaeger (traces). The "Trace" link on a log line opens its trace in Jaeger.
+apiVersion: 1
+datasources:
+  - name: Loki
+    uid: loki
+    type: loki
+    access: proxy
+    url: http://loki:3100
+    isDefault: true
+    jsonData:
+      derivedFields:
+        - name: Trace
+          matcherRegex: '"trace_id": "(\w+)"'
+          url: '$${__value.raw}'
+          datasourceUid: jaeger
+  - name: Jaeger
+    uid: jaeger
+    type: jaeger
+    access: proxy
+    url: http://jaeger:16686

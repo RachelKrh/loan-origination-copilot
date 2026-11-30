@@ -5,6 +5,7 @@ ToolNotAllowed; exceeding the per-application tool budget raises LimitExceeded.
 """
 from __future__ import annotations
 
+import logging
 import re
 import time
 from typing import Any, Callable, Literal
@@ -18,6 +19,39 @@ from loan_agents.tools import enterprise
 REF_RE = re.compile(r"^LN-\d{4}-\d{4}$")
 CUST_RE = re.compile(r"^CUST-\d{4}$")
 MAX_FACILITY = 5_000_000
+
+
+TOOL_TARGET = {
+    "los_get_application": "Loan Origination System (LOS)", "los_write_decision": "Loan Origination System (LOS)",
+    "los_get_decision": "Loan Origination System (LOS)", "los_update_stage": "Loan Origination System (LOS)",
+    "bureau_score": "Credit bureau", "core_banking_accounts": "Core banking", "core_banking_kyc": "Core banking",
+    "scorecard_score": "Risk scorecard",
+}
+
+
+def _record_outcome(sp, tool: str, result) -> dict:
+    """Attach the bank system and the response to the span; a failed call is marked as an error.
+    Returns the same details for the structured log."""
+    from opentelemetry.trace import Status, StatusCode
+    ok = bool(getattr(result, "ok", getattr(result, "status", "") == "SCORED"))
+    sp.set_attribute("target.system", TOOL_TARGET.get(tool, "unknown"))
+    sp.set_attribute("ok", ok)
+    err = getattr(result, "error", None)               # scorecard result carries its error here
+    attempts = getattr(result, "attempts", None) or (getattr(err, "attempts", None) if err else None)
+    status = getattr(result, "last_http_status", None) or (getattr(err, "last_http_status", None) if err else None)
+    kind = getattr(result, "error_type", None) or (getattr(err, "type", None) if err else None)
+    if attempts is not None:
+        sp.set_attribute("attempts", len(attempts) if isinstance(attempts, list) else int(attempts))
+    if status:
+        sp.set_attribute("http.status_code", int(status))
+    if kind:
+        sp.set_attribute("error.type", getattr(kind, "value", str(kind)))
+    if not ok:
+        sp.set_status(Status(StatusCode.ERROR, getattr(kind, "value", "call failed")))
+    return {"target": TOOL_TARGET.get(tool, "unknown"), "ok": ok,
+            "attempts": len(attempts) if isinstance(attempts, list) else (int(attempts) if attempts is not None else None),
+            "http_status": int(status) if status else None,
+            "error_type": getattr(kind, "value", str(kind)) if kind else None}
 
 
 class ToolNotAllowed(PermissionError):
@@ -111,9 +145,13 @@ class ToolBox:
         from loan_agents.observability import span
         with span(f"tool:{tool}", agent=self.agent) as sp:
             result = TOOLS[tool](*args, **kwargs)
-            sp.set_attribute("ok", bool(getattr(result, "ok", getattr(result, "status", "") == "SCORED")))
+            details = _record_outcome(sp, tool, result)
         ok = getattr(result, "ok", None)
         if ok is None and hasattr(result, "status"):
             ok = result.status == "SCORED"
-        self.trace.append({"tool": tool, "ok": ok, "ms": int((time.monotonic() - t0) * 1000)})
+        ms = int((time.monotonic() - t0) * 1000)
+        self.trace.append({"tool": tool, "ok": ok, "ms": ms})
+        logging.getLogger("loan_agents.tools").log(
+            logging.INFO if ok else logging.WARNING, "bank call %s %s", tool, "succeeded" if ok else "failed",
+            extra={"event": "tool_call", "tool": tool, "latency_ms": ms, **details})
         return result

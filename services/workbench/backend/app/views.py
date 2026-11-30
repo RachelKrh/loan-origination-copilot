@@ -204,8 +204,13 @@ def case_bundle(app_id: str) -> dict[str, Any]:
         d["attention"] = bool(d["attention"])
     app["stage_label"] = STAGE_LABELS.get(app["stage"], app["stage"])
     app["state"] = state
+    with db.read() as rc:
+        row = rc.execute("SELECT route, score, reasons FROM routing_decision WHERE app_id = ?", (app_id,)).fetchone()
+    routing = None if row is None else {"route": row["route"], "score": row["score"],
+                                        "reasons": row["reasons"].split("\n") if row["reasons"] else []}
     return {
         "application": app, "steps": steps, "banner": banner, "documents": docs, "findings": findings, "chunks": chunks,
+        "routing": routing,
         "risk": risk, "memo": memo, "fairness": fairness, "request": request, "decision": decision,
         "decision_open": block is None, "decision_block_reason": block, "reason_codes": reason_codes,
         "copilot": copilot, "files": files_view(app_id),

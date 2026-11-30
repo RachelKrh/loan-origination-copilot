@@ -2,7 +2,8 @@
 #   Workbench        http://localhost:8100   (sign in: uw-01 / analyst-01 / compliance-01, password demo123)
 #   Bank mocks       http://localhost:8000/docs
 #   Policy RAG       http://localhost:8200/docs
-#   Traces (Jaeger)  http://localhost:16686
+#   Grafana          http://localhost:3000   (dashboards: Copilot operations, Application investigation)
+#   Jaeger (traces)  http://localhost:16686
 services:
   copilot:
     build: .
@@ -10,6 +11,7 @@ services:
     env_file: [{path: .env, required: false}]
     environment:
       OTEL_EXPORTER_OTLP_ENDPOINT: http://jaeger:4318/v1/traces
+      ALERTS_WEBHOOK_TOKEN: demo-alert-token   # must match docker/observability/grafana/provisioning/alerting/contactpoints.yaml
     ports: ["8100:8100", "8000:8000", "8200:8200"]
     volumes: [copilot-var:/app/var]
     depends_on: [jaeger]
@@ -20,5 +22,36 @@ services:
     environment:
       COLLECTOR_OTLP_ENABLED: "true"
     restart: unless-stopped
+  loki:
+    image: grafana/loki:3.3.2
+    command: ["-config.file=/etc/loki/config.yaml"]
+    volumes:
+      - ./docker/observability/loki.yaml:/etc/loki/config.yaml:ro
+      - loki-data:/loki
+    restart: unless-stopped
+  promtail:
+    image: grafana/promtail:3.3.2
+    command: ["-config.file=/etc/promtail/config.yaml"]
+    volumes:
+      - ./docker/observability/promtail.yaml:/etc/promtail/config.yaml:ro
+      - copilot-var:/logs:ro
+    depends_on: [loki, copilot]
+    restart: unless-stopped
+  grafana:
+    image: grafana/grafana:11.4.0
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: demo123          # for editing dashboards; viewing is open (local demo only)
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    volumes:
+      - ./docker/observability/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./docker/observability/grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana-data:/var/lib/grafana
+    ports: ["3000:3000"]
+    depends_on: [loki, jaeger]
+    restart: unless-stopped
 volumes:
   copilot-var: {}
+  loki-data: {}
+  grafana-data: {}

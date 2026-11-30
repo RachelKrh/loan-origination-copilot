@@ -48,6 +48,7 @@ class OrchestratorState(TypedDict, total=False):
     started_at: float          # wall-clock start of the current invocation (request timeout)
     pending_documents: list[str]  # file paths uploaded by staff for the next intake round
     status_reason: str
+    routing: dict              # confidence routing: route, score, reasons, components
     guardrails: Annotated[list[GuardrailResult], operator.add]
     errors: Annotated[list[str], operator.add]
     audit_log: Annotated[list[AuditEvent], operator.add]

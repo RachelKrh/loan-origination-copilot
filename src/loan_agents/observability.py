@@ -75,6 +75,8 @@ def read_spans() -> list[dict]:
 def setup() -> None:
     """Install the tracer provider once per process."""
     global _setup_done
+    from loan_agents.logs import setup_logging
+    setup_logging()
     with _lock:
         if _setup_done:
             return

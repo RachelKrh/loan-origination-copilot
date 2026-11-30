@@ -59,6 +59,8 @@ def validate_decision(raw: dict, state: dict) -> tuple[HumanDecision | None, str
             reasons.append(f"memo {memo.status}")
         if not sc or sc.status != "SCORED":
             reasons.append("score unavailable")
+        if (state.get("routing") or {}).get("route") == "LOW_CONFIDENCE":
+            reasons.append("routed to you for low confidence")
         if d.decision == HumanDecisionType.APPROVE_WITH_CONDITIONS and not d.conditions:
             return None, "approve with conditions requires at least one condition"
         if reasons:
@@ -85,6 +87,7 @@ def human_gate(state: dict) -> dict:
         "score_status": sc.status if sc else None,
         "rejectable_clauses": sorted({f.clause_id for f in pol.findings
                                       if f.status != RuleStatus.PASS and f.citation_verified}),
+        "routing": state.get("routing"),
     })
     d, err = validate_decision(raw or {}, state)
     if err:

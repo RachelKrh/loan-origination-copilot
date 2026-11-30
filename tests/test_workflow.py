@@ -126,7 +126,7 @@ def test_send_back_returns_to_documents(workspace, uw):
 def test_agent_trace_lists_every_stage(workspace):
     service.start(KAVERY)
     runs = service.trace(KAVERY)
-    assert [r.node for r in runs] == ["load", "intake", "doc_intel", "policy", "scorecard", "memo", "human_gate"]
+    assert [r.node for r in runs] == ["load", "intake", "doc_intel", "policy", "scorecard", "memo", "confidence", "human_gate"]
     assert runs[-1].pending
     intake = next(r for r in runs if r.node == "intake").outputs["intake"]
     assert {c.method for c in intake.classifications} == {"rules"}

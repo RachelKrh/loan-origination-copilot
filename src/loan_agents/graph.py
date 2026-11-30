@@ -2,7 +2,7 @@ r"""LangGraph orchestrator (code, not an LLM supervisor).
 
 load (LOS + Document Store) -> intake -(gaps)-> await_applicant -> intake ...
               \-(complete)-> doc_intel -> policy -> scorecard -(inputs missing)-> await_applicant
-                                                          \-> memo -> human_gate
+                                                          \-> memo -> confidence -> human_gate
 human_gate: APPROVE / APPROVE_WITH_CONDITIONS / REJECT -> action -> END (or await_ops on failure)
             SEND_BACK -> await_applicant      RETRY_SCORE -> scorecard -> memo -> human_gate
             invalid decision -> human_gate (re-asks)
@@ -10,6 +10,7 @@ Any node error or limit breach -> status NEEDS_HUMAN -> END.
 """
 from __future__ import annotations
 
+import logging
 import sqlite3
 import time
 from typing import Callable
@@ -27,6 +28,7 @@ from loan_agents.common.models import ApplicationInfo, GuardrailResult, HumanDec
 from loan_agents.common.settings import get_settings
 from loan_agents.common.state import OrchestratorState
 from loan_agents.documents import store
+from loan_agents.guardrails import confidence as confidence_gate
 from loan_agents.guardrails import limits
 from loan_agents.tools.registry import ToolBox
 
@@ -54,13 +56,26 @@ def load(state: dict) -> dict:
             "tool_calls": tb.counts, "audit_log": [ev], "guardrails": guards, "errors": errors}
 
 
+def _log_node(name: str, ref: str, state: dict, upd: dict, steps: int, t0: float) -> None:
+    status = upd.get("status", state.get("status"))
+    blocked = name == "human_gate" and str(upd.get("status_reason", "")).startswith("decision blocked")
+    level = logging.ERROR if status in ("NEEDS_HUMAN", "FAILED") else \
+        logging.WARNING if (upd.get("errors") or blocked) else logging.INFO
+    logging.getLogger("loan_agents.workflow").log(
+        level, "node %s finished with status %s", name, status,
+        extra={"event": "decision_blocked" if blocked else "node", "application_ref": ref, "node": name, "step": steps,
+               "round": state.get("round", 1), "latency_ms": int((time.monotonic() - t0) * 1000), "status": status})
+
+
 def wrap(name: str, fn: Callable[[dict], dict]) -> Callable[[dict], dict]:
     def run(state: dict) -> dict:
         steps = state.get("steps", 0) + 1
         t0 = time.monotonic()
         ref = state.get("application_ref", "?")
         with obs.span(f"node:{name}", application_ref=ref, round=state.get("round", 1), step=steps):
-            return _run(state, steps, t0, ref)
+            upd = _run(state, steps, t0, ref)
+            _log_node(name, ref, state, upd, steps, t0)
+            return upd
 
     def _run(state: dict, steps: int, t0: float, ref: str) -> dict:
         try:
@@ -130,7 +145,8 @@ def build() -> StateGraph:
     g = StateGraph(OrchestratorState)
     for name, fn in [("load", load), ("intake", intake.run), ("await_applicant", human.await_applicant),
                      ("doc_intel", doc_intel.run), ("policy", policy.run), ("scorecard", scorecard_node.run),
-                     ("memo", memo.run), ("human_gate", human.human_gate), ("action", action.run),
+                     ("memo", memo.run), ("confidence", confidence_gate.run),
+                     ("human_gate", human.human_gate), ("action", action.run),
                      ("await_ops", human.await_ops)]:
         g.add_node(name, wrap(name, fn))
     g.add_edge(START, "load")
@@ -140,7 +156,8 @@ def build() -> StateGraph:
     g.add_conditional_edges("doc_intel", linear("policy"), ["policy", END])
     g.add_conditional_edges("policy", linear("scorecard"), ["scorecard", END])
     g.add_conditional_edges("scorecard", after_scorecard, ["await_applicant", "memo", END])
-    g.add_conditional_edges("memo", linear("human_gate"), ["human_gate", END])
+    g.add_conditional_edges("memo", linear("confidence"), ["confidence", END])
+    g.add_conditional_edges("confidence", linear("human_gate"), ["human_gate", END])
     g.add_conditional_edges("human_gate", after_gate, ["human_gate", "await_applicant", "scorecard", "action", END])
     g.add_conditional_edges("action", after_action, ["await_ops", END])
     g.add_conditional_edges("await_ops", linear("action"), ["action", END])

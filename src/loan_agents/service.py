@@ -7,6 +7,7 @@ keep copilot.db current while the agents run).
 """
 from __future__ import annotations
 
+import logging
 import time
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
@@ -57,8 +58,15 @@ def view(ref: str) -> View:
 
 def _drive(ref: str, inp, on_update: OnUpdate | None) -> View:
     from loan_agents.observability import span
-    with span("copilot.run", application_ref=ref, resumed=isinstance(inp, Command)):
-        return _drive_graph(ref, inp, on_update)
+    log = logging.getLogger("loan_agents.run")
+    from loan_agents.logs import application_context
+    log.info("copilot run started", extra={"event": "run_start", "application_ref": ref})
+    with application_context(ref), span("copilot.run", application_ref=ref, resumed=isinstance(inp, Command)):
+        v = _drive_graph(ref, inp, on_update)
+    log.log(logging.ERROR if v.status in ("NEEDS_HUMAN", "FAILED") else logging.INFO,
+            "copilot run stopped: %s", v.status_reason or v.status,
+            extra={"event": "run_end", "application_ref": ref, "status": v.status})
+    return v
 
 
 def _drive_graph(ref: str, inp, on_update: OnUpdate | None) -> View:
@@ -109,6 +117,9 @@ def decide_as(ref: str, user: dict, decision: str, *, approved_amount: float | N
     v = view(ref)
     if v.waiting_for != "underwriter_decision":
         raise ValueError(f"{ref} is not waiting for an underwriter decision (waiting for {v.waiting_for})")
+    logging.getLogger("loan_agents.decision").info(
+        "decision submitted: %s", decision,
+        extra={"event": "decision", "application_ref": ref, "decision": decision, "approver": user["user_id"]})
     return _resume(ref, {"decision": decision, "approver_id": user["user_id"], "approver_role": user["role"],
                          "approved_amount": approved_amount, "conditions": conditions or [],
                          "justification": justification, "reason_codes": reason_codes or [],

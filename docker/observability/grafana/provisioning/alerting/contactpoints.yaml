@@ -1,0 +1,16 @@
+# Alerts are delivered to the copilot's own webhook: it logs each alert (event=alert, searchable in Loki) and
+# lists firing alerts on the Quality & trust screen. The token is a demo value shared with docker-compose.yml
+# (ALERTS_WEBHOOK_TOKEN). Replace it with the bank's paging channel (Teams, PagerDuty, email) in production.
+apiVersion: 1
+contactPoints:
+  - orgId: 1
+    name: copilot-ops
+    receivers:
+      - uid: copilot-ops-webhook
+        type: webhook
+        disableResolveMessage: false
+        settings:
+          url: http://copilot:8100/api/alerts/webhook
+          httpMethod: POST
+          authorization_scheme: Bearer
+          authorization_credentials: demo-alert-token

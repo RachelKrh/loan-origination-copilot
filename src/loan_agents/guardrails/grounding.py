@@ -93,3 +93,20 @@ NO_DECISION_TERMS = re.compile(
 def customer_message_violations(text: str) -> list[str]:
     """Applicant-facing drafts may only request documents, never hint at a credit decision."""
     return sorted({m.group(0).lower() for m in NO_DECISION_TERMS.finditer(text or "")})
+
+
+_ITEM = re.compile(r"^(summary|strength\[\d+\]|risk\[\d+\]|reason\[\d+\]|deviation\[\d+\])")
+
+
+def groundedness(memo: CreditMemo) -> dict:
+    """Share of memo items with no grounding issue left on the final memo.
+
+    Items: the summary, each strength, risk, recommendation reason and policy deviation. An item is
+    ungrounded when memo.grounding_errors still names it (for example "risk[1]: no fact_ids cited").
+    Memo-level notes (score unavailable, a removed prohibited term) are not counted against one item.
+    """
+    total = 1 + len(memo.strengths) + len(memo.risks) + len(memo.recommendation.reasons) + len(memo.policy_deviations)
+    bad = {m.group(1) for e in memo.grounding_errors if (m := _ITEM.match(e))}
+    ungrounded = min(len(bad), total)
+    pct = round(100 * (total - ungrounded) / total, 1) if total else 100.0
+    return {"total": total, "ungrounded": ungrounded, "pct": pct}

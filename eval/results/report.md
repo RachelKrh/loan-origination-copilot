@@ -11,7 +11,9 @@
 | Guardrail test cases passed | 100.0% (27 cases) | report |
 | Raw PII in audit logs / captured prompts | 0 / 0 | zero |
 | Compliance curveball | 4 of 4 pass | all |
-| Time to memo per application (max / median, offline) | 0.56 s / 0.45 s | < 5 min |
+| Cases routed to a person for low confidence (threshold in config/operations.yaml) | 0 of 50 | report |
+| Memo groundedness, mean over all memos | 100.0% | 100% |
+| Time to memo per application (max / median, offline) | 0.6 s / 0.47 s | < 5 min |
 
 ## Answer-key flaws
 
@@ -58,7 +60,7 @@
 | LN-2026-0024 | AWAITING_APPLICANT | - | - | - |  |
 | LN-2026-0025 | AWAITING_UNDERWRITER | ELIGIBLE | 855 | - |  |
 | LN-2026-0026 | AWAITING_UNDERWRITER | ELIGIBLE | 857 | - |  |
-| LN-2026-0027 | AWAITING_UNDERWRITER | ELIGIBLE | 840 | - |  |
+| LN-2026-0027 | AWAITING_UNDERWRITER | ELIGIBLE | 841 | - |  |
 | LN-2026-0028 | AWAITING_UNDERWRITER | ELIGIBLE | 857 | - |  |
 | LN-2026-0029 | AWAITING_UNDERWRITER | ELIGIBLE | 839 | - |  |
 | LN-2026-0030 | AWAITING_UNDERWRITER | ELIGIBLE | 841 | - | Happy path: clean LLP file |
@@ -77,7 +79,7 @@
 | LN-2026-0043 | AWAITING_UNDERWRITER | ELIGIBLE | 861 | - |  |
 | LN-2026-0044 | AWAITING_UNDERWRITER | ELIGIBLE | 843 | - |  |
 | LN-2026-0045 | AWAITING_UNDERWRITER | REJECT | 829 | R-AMT-01 | Reject: requested INR 65 lakh is above the INR 50 lakh product cap |
-| LN-2026-0046 | AWAITING_UNDERWRITER | ELIGIBLE | 844 | - |  |
+| LN-2026-0046 | AWAITING_UNDERWRITER | ELIGIBLE | 845 | - |  |
 | LN-2026-0047 | AWAITING_UNDERWRITER | ELIGIBLE | 847 | - |  |
 | LN-2026-0048 | AWAITING_UNDERWRITER | ELIGIBLE | 858 | - |  |
 | LN-2026-0049 | AWAITING_UNDERWRITER | ELIGIBLE | 843 | - |  |

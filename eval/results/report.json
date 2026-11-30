@@ -1009,9 +1009,11 @@
   "pii_in_audit_logs": 0,
   "pii_in_captured_prompts": 0,
   "curveball": "4 of 4 pass",
-  "memo_time_s_max": 0.56,
-  "memo_time_s_median": 0.45,
-  "retriever": "policy-rag (lexical)"
+  "memo_time_s_max": 0.6,
+  "memo_time_s_median": 0.47,
+  "retriever": "policy-rag (lexical)",
+  "routed_low_confidence": 0,
+  "groundedness_pct_mean": 100.0
  },
  "outcomes": {
   "LN-2026-0001": {
@@ -1019,21 +1021,30 @@
    "recommendation": "ELIGIBLE",
    "non_pass": [],
    "score": 841,
-   "scenario": ""
+   "scenario": "",
+   "route": "STANDARD",
+   "confidence": 1.0,
+   "groundedness_pct": 100.0
   },
   "LN-2026-0002": {
    "status": "AWAITING_UNDERWRITER",
    "recommendation": "ELIGIBLE",
    "non_pass": [],
    "score": 828,
-   "scenario": ""
+   "scenario": "",
+   "route": "STANDARD",
+   "confidence": 1.0,
+   "groundedness_pct": 100.0
   },
   "LN-2026-0003": {
    "status": "AWAITING_APPLICANT",
    "recommendation": null,
    "non_pass": [],
    "score": null,
-   "scenario": ""
+   "scenario": "",
+   "route": null,
+   "confidence": null,
+   "groundedness_pct": null
   },
   "LN-2026-0004": {
    "status": "AWAITING_UNDERWRITER",
@@ -1043,35 +1054,50 @@
     "R-GST-02"
    ],
    "score": 807,
-   "scenario": ""
+   "scenario": "",
+   "route": "STANDARD",
+   "confidence": 1.0,
+   "groundedness_pct": 100.0
   },
   "LN-2026-0005": {
    "status": "AWAITING_APPLICANT",
    "recommendation": null,
    "non_pass": [],
    "score": null,
-   "scenario": ""
+   "scenario": "",
+   "route": null,
+   "confidence": null,
+   "groundedness_pct": null
   },
   "LN-2026-0006": {
    "status": "AWAITING_UNDERWRITER",
    "recommendation": "ELIGIBLE",
    "non_pass": [],
    "score": 854,
-   "scenario": ""
+   "scenario": "",
+   "route": "STANDARD",
+   "confidence": 1.0,
+   "groundedness_pct": 100.0
   },
   "LN-2026-0007": {
    "status": "AWAITING_UNDERWRITER",
    "recommendation": "ELIGIBLE",
    "non_pass": [],
    "score": 843,
-   "scenario": ""
+   "scenario": "",
+   "route": "STANDARD",
+   "confidence": 1.0,
+   "groundedness_pct": 100.0
   },
   "LN-2026-0008": {
    "status": "AWAITING_UNDERWRITER",
    "recommendation": "ELIGIBLE",
    "non_pass": [],
    "score": 866,
-   "scenario": ""
+   "scenario": "",
+   "route": "STANDARD",
+   "confidence": 1.0,
+   "groundedness_pct": 100.0
   },
   "LN-2026-0009": {
    "status": "AWAITING_UNDERWRITER",
@@ -1080,7 +1106,10 @@
     "R-KYC-01"
    ],
    "score": 852,
-   "scenario": "Refer: KYC re-verification pending in core banking"
+   "scenario": "Refer: KYC re-verification pending in core banking",
+   "route": "STANDARD",
+   "confidence": 1.0,
+   "groundedness_pct": 100.0
   },
   "LN-2026-0010": {
    "status": "AWAITING_UNDERWRITER",
@@ -1089,49 +1118,70 @@
     "R-CONT-01"
    ],
    "score": 844,
-   "scenario": ""
+   "scenario": "",
+   "route": "STANDARD",
+   "confidence": 1.0,
+   "groundedness_pct": 100.0
   },
   "LN-2026-0011": {
    "status": "AWAITING_UNDERWRITER",
    "recommendation": "ELIGIBLE",
    "non_pass": [],
    "score": 840,
-   "scenario": ""
+   "scenario": "",
+   "route": "STANDARD",
+   "confidence": 1.0,
+   "groundedness_pct": 100.0
   },
   "LN-2026-0012": {
    "status": "AWAITING_UNDERWRITER",
    "recommendation": "ELIGIBLE",
    "non_pass": [],
    "score": 846,
-   "scenario": ""
+   "scenario": "",
+   "route": "STANDARD",
+   "confidence": 1.0,
+   "groundedness_pct": 100.0
   },
   "LN-2026-0013": {
    "status": "AWAITING_UNDERWRITER",
    "recommendation": "ELIGIBLE",
    "non_pass": [],
    "score": 856,
-   "scenario": ""
+   "scenario": "",
+   "route": "STANDARD",
+   "confidence": 1.0,
+   "groundedness_pct": 100.0
   },
   "LN-2026-0014": {
    "status": "AWAITING_UNDERWRITER",
    "recommendation": "ELIGIBLE",
    "non_pass": [],
    "score": 844,
-   "scenario": ""
+   "scenario": "",
+   "route": "STANDARD",
+   "confidence": 1.0,
+   "groundedness_pct": 100.0
   },
   "LN-2026-0015": {
    "status": "AWAITING_UNDERWRITER",
    "recommendation": "ELIGIBLE",
    "non_pass": [],
    "score": 827,
-   "scenario": ""
+   "scenario": "",
+   "route": "STANDARD",
+   "confidence": 1.0,
+   "groundedness_pct": 100.0
   },
   "LN-2026-0016": {
    "status": "AWAITING_UNDERWRITER",
    "recommendation": "ELIGIBLE",
    "non_pass": [],
    "score": 860,
-   "scenario": ""
+   "scenario": "",
+   "route": "STANDARD",
+   "confidence": 1.0,
+   "groundedness_pct": 100.0
   },
   "LN-2026-0017": {
    "status": "AWAITING_UNDERWRITER",
@@ -1140,14 +1190,20 @@
     "R-DATE-01"
    ],
    "score": 826,
-   "scenario": ""
+   "scenario": "",
+   "route": "STANDARD",
+   "confidence": 1.0,
+   "groundedness_pct": 100.0
   },
   "LN-2026-0018": {
    "status": "AWAITING_UNDERWRITER",
    "recommendation": "ELIGIBLE",
    "non_pass": [],
    "score": 867,
-   "scenario": "Happy path: clean partnership file"
+   "scenario": "Happy path: clean partnership file",
+   "route": "STANDARD",
+   "confidence": 1.0,
+   "groundedness_pct": 100.0
   },
   "LN-2026-0019": {
    "status": "AWAITING_UNDERWRITER",
@@ -1156,7 +1212,10 @@
     "R-ID-01"
    ],
    "score": 840,
-   "scenario": ""
+   "scenario": "",
+   "route": "STANDARD",
+   "confidence": 1.0,
+   "groundedness_pct": 100.0
   },
   "LN-2026-0020": {
    "status": "AWAITING_UNDERWRITER",
@@ -1165,14 +1224,20 @@
     "R-ID-01"
    ],
    "score": 854,
-   "scenario": ""
+   "scenario": "",
+   "route": "STANDARD",
+   "confidence": 1.0,
+   "groundedness_pct": 100.0
   },
   "LN-2026-0021": {
    "status": "AWAITING_UNDERWRITER",
    "recommendation": "ELIGIBLE",
    "non_pass": [],
    "score": 867,
-   "scenario": ""
+   "scenario": "",
+   "route": "STANDARD",
+   "confidence": 1.0,
+   "groundedness_pct": 100.0
   },
   "LN-2026-0022": {
    "status": "AWAITING_UNDERWRITER",
@@ -1185,105 +1250,150 @@
     "R-ENQ-01"
    ],
    "score": 788,
-   "scenario": "Reject: bureau score 642 and 95 days past due in the last 12 months"
+   "scenario": "Reject: bureau score 642 and 95 days past due in the last 12 months",
+   "route": "STANDARD",
+   "confidence": 1.0,
+   "groundedness_pct": 100.0
   },
   "LN-2026-0023": {
    "status": "AWAITING_UNDERWRITER",
    "recommendation": "ELIGIBLE",
    "non_pass": [],
    "score": 838,
-   "scenario": ""
+   "scenario": "",
+   "route": "STANDARD",
+   "confidence": 1.0,
+   "groundedness_pct": 100.0
   },
   "LN-2026-0024": {
    "status": "AWAITING_APPLICANT",
    "recommendation": null,
    "non_pass": [],
    "score": null,
-   "scenario": ""
+   "scenario": "",
+   "route": null,
+   "confidence": null,
+   "groundedness_pct": null
   },
   "LN-2026-0025": {
    "status": "AWAITING_UNDERWRITER",
    "recommendation": "ELIGIBLE",
    "non_pass": [],
    "score": 855,
-   "scenario": ""
+   "scenario": "",
+   "route": "STANDARD",
+   "confidence": 1.0,
+   "groundedness_pct": 100.0
   },
   "LN-2026-0026": {
    "status": "AWAITING_UNDERWRITER",
    "recommendation": "ELIGIBLE",
    "non_pass": [],
    "score": 857,
-   "scenario": ""
+   "scenario": "",
+   "route": "STANDARD",
+   "confidence": 1.0,
+   "groundedness_pct": 100.0
   },
   "LN-2026-0027": {
    "status": "AWAITING_UNDERWRITER",
    "recommendation": "ELIGIBLE",
    "non_pass": [],
-   "score": 840,
-   "scenario": ""
+   "score": 841,
+   "scenario": "",
+   "route": "STANDARD",
+   "confidence": 1.0,
+   "groundedness_pct": 100.0
   },
   "LN-2026-0028": {
    "status": "AWAITING_UNDERWRITER",
    "recommendation": "ELIGIBLE",
    "non_pass": [],
    "score": 857,
-   "scenario": ""
+   "scenario": "",
+   "route": "STANDARD",
+   "confidence": 1.0,
+   "groundedness_pct": 100.0
   },
   "LN-2026-0029": {
    "status": "AWAITING_UNDERWRITER",
    "recommendation": "ELIGIBLE",
    "non_pass": [],
    "score": 839,
-   "scenario": ""
+   "scenario": "",
+   "route": "STANDARD",
+   "confidence": 1.0,
+   "groundedness_pct": 100.0
   },
   "LN-2026-0030": {
    "status": "AWAITING_UNDERWRITER",
    "recommendation": "ELIGIBLE",
    "non_pass": [],
    "score": 841,
-   "scenario": "Happy path: clean LLP file"
+   "scenario": "Happy path: clean LLP file",
+   "route": "STANDARD",
+   "confidence": 1.0,
+   "groundedness_pct": 100.0
   },
   "LN-2026-0031": {
    "status": "AWAITING_APPLICANT",
    "recommendation": null,
    "non_pass": [],
    "score": null,
-   "scenario": ""
+   "scenario": "",
+   "route": null,
+   "confidence": null,
+   "groundedness_pct": null
   },
   "LN-2026-0032": {
    "status": "AWAITING_UNDERWRITER",
    "recommendation": "ELIGIBLE",
    "non_pass": [],
    "score": 859,
-   "scenario": ""
+   "scenario": "",
+   "route": "STANDARD",
+   "confidence": 1.0,
+   "groundedness_pct": 100.0
   },
   "LN-2026-0033": {
    "status": "AWAITING_UNDERWRITER",
    "recommendation": "ELIGIBLE",
    "non_pass": [],
    "score": 871,
-   "scenario": ""
+   "scenario": "",
+   "route": "STANDARD",
+   "confidence": 1.0,
+   "groundedness_pct": 100.0
   },
   "LN-2026-0034": {
    "status": "AWAITING_UNDERWRITER",
    "recommendation": "ELIGIBLE",
    "non_pass": [],
    "score": 863,
-   "scenario": ""
+   "scenario": "",
+   "route": "STANDARD",
+   "confidence": 1.0,
+   "groundedness_pct": 100.0
   },
   "LN-2026-0035": {
    "status": "AWAITING_UNDERWRITER",
    "recommendation": "ELIGIBLE",
    "non_pass": [],
    "score": 842,
-   "scenario": ""
+   "scenario": "",
+   "route": "STANDARD",
+   "confidence": 1.0,
+   "groundedness_pct": 100.0
   },
   "LN-2026-0036": {
    "status": "AWAITING_UNDERWRITER",
    "recommendation": "ELIGIBLE",
    "non_pass": [],
    "score": 856,
-   "scenario": ""
+   "scenario": "",
+   "route": "STANDARD",
+   "confidence": 1.0,
+   "groundedness_pct": 100.0
   },
   "LN-2026-0037": {
    "status": "AWAITING_UNDERWRITER",
@@ -1292,14 +1402,20 @@
     "R-BUR-02"
    ],
    "score": 823,
-   "scenario": "Refer: bureau score 684 is below the 700 referral threshold"
+   "scenario": "Refer: bureau score 684 is below the 700 referral threshold",
+   "route": "STANDARD",
+   "confidence": 1.0,
+   "groundedness_pct": 100.0
   },
   "LN-2026-0038": {
    "status": "AWAITING_UNDERWRITER",
    "recommendation": "ELIGIBLE",
    "non_pass": [],
    "score": 842,
-   "scenario": ""
+   "scenario": "",
+   "route": "STANDARD",
+   "confidence": 1.0,
+   "groundedness_pct": 100.0
   },
   "LN-2026-0039": {
    "status": "AWAITING_UNDERWRITER",
@@ -1308,42 +1424,60 @@
     "R-GST-02"
    ],
    "score": 864,
-   "scenario": ""
+   "scenario": "",
+   "route": "STANDARD",
+   "confidence": 1.0,
+   "groundedness_pct": 100.0
   },
   "LN-2026-0040": {
    "status": "AWAITING_UNDERWRITER",
    "recommendation": "ELIGIBLE",
    "non_pass": [],
    "score": 862,
-   "scenario": ""
+   "scenario": "",
+   "route": "STANDARD",
+   "confidence": 1.0,
+   "groundedness_pct": 100.0
   },
   "LN-2026-0041": {
    "status": "AWAITING_UNDERWRITER",
    "recommendation": "ELIGIBLE",
    "non_pass": [],
    "score": 864,
-   "scenario": ""
+   "scenario": "",
+   "route": "STANDARD",
+   "confidence": 1.0,
+   "groundedness_pct": 100.0
   },
   "LN-2026-0042": {
    "status": "AWAITING_UNDERWRITER",
    "recommendation": "ELIGIBLE",
    "non_pass": [],
    "score": 846,
-   "scenario": ""
+   "scenario": "",
+   "route": "STANDARD",
+   "confidence": 1.0,
+   "groundedness_pct": 100.0
   },
   "LN-2026-0043": {
    "status": "AWAITING_UNDERWRITER",
    "recommendation": "ELIGIBLE",
    "non_pass": [],
    "score": 861,
-   "scenario": ""
+   "scenario": "",
+   "route": "STANDARD",
+   "confidence": 1.0,
+   "groundedness_pct": 100.0
   },
   "LN-2026-0044": {
    "status": "AWAITING_UNDERWRITER",
    "recommendation": "ELIGIBLE",
    "non_pass": [],
    "score": 843,
-   "scenario": ""
+   "scenario": "",
+   "route": "STANDARD",
+   "confidence": 1.0,
+   "groundedness_pct": 100.0
   },
   "LN-2026-0045": {
    "status": "AWAITING_UNDERWRITER",
@@ -1352,42 +1486,60 @@
     "R-AMT-01"
    ],
    "score": 829,
-   "scenario": "Reject: requested INR 65 lakh is above the INR 50 lakh product cap"
+   "scenario": "Reject: requested INR 65 lakh is above the INR 50 lakh product cap",
+   "route": "STANDARD",
+   "confidence": 1.0,
+   "groundedness_pct": 100.0
   },
   "LN-2026-0046": {
    "status": "AWAITING_UNDERWRITER",
    "recommendation": "ELIGIBLE",
    "non_pass": [],
-   "score": 844,
-   "scenario": ""
+   "score": 845,
+   "scenario": "",
+   "route": "STANDARD",
+   "confidence": 1.0,
+   "groundedness_pct": 100.0
   },
   "LN-2026-0047": {
    "status": "AWAITING_UNDERWRITER",
    "recommendation": "ELIGIBLE",
    "non_pass": [],
    "score": 847,
-   "scenario": ""
+   "scenario": "",
+   "route": "STANDARD",
+   "confidence": 1.0,
+   "groundedness_pct": 100.0
   },
   "LN-2026-0048": {
    "status": "AWAITING_UNDERWRITER",
    "recommendation": "ELIGIBLE",
    "non_pass": [],
    "score": 858,
-   "scenario": ""
+   "scenario": "",
+   "route": "STANDARD",
+   "confidence": 1.0,
+   "groundedness_pct": 100.0
   },
   "LN-2026-0049": {
    "status": "AWAITING_UNDERWRITER",
    "recommendation": "ELIGIBLE",
    "non_pass": [],
    "score": 843,
-   "scenario": ""
+   "scenario": "",
+   "route": "STANDARD",
+   "confidence": 1.0,
+   "groundedness_pct": 100.0
   },
   "LN-2026-0050": {
    "status": "AWAITING_UNDERWRITER",
    "recommendation": "ELIGIBLE",
    "non_pass": [],
    "score": 856,
-   "scenario": ""
+   "scenario": "",
+   "route": "STANDARD",
+   "confidence": 1.0,
+   "groundedness_pct": 100.0
   }
  }
 }

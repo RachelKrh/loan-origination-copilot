@@ -1,0 +1,189 @@
+# Alert rules for the copilot. Each rule is a Loki query that returns one number; it fires when the number
+# passes the threshold. Names match docs/runbook.md, so an alert in Grafana is the same name as its runbook entry.
+# Thresholds are bank settings to confirm with Operations (see docs/observability.md, "Alerts").
+apiVersion: 1
+groups:
+  - orgId: 1
+    name: copilot-ops
+    folder: Copilot
+    interval: 1m
+    rules:
+      - uid: risk_scorecard
+        title: risk_scorecard
+        condition: C
+        for: 0s
+        noDataState: OK
+        execErrState: Error
+        annotations:
+          summary: "Risk scorecard calls failed in the last 5 minutes. Affected cases show score UNAVAILABLE and are routed to a person. Runbook 1."
+        labels: {severity: critical, team: copilot}
+        data:
+          - refId: A
+            relativeTimeRange: {from: 300, to: 0}
+            datasourceUid: loki
+            model:
+              refId: A
+              datasourceUid: loki
+              expr: 'sum(count_over_time({job="copilot", event="tool_call"} | json | target="Risk scorecard" | ok="false" [5m]))'
+              queryType: instant
+              intervalMs: 1000
+              maxDataPoints: 43200
+          - refId: C
+            relativeTimeRange: {from: 300, to: 0}
+            datasourceUid: __expr__
+            model:
+              refId: C
+              type: threshold
+              expression: A
+              conditions:
+                - evaluator: {type: gt, params: [0]}
+
+      - uid: policy_rag
+        title: policy_rag
+        condition: C
+        for: 0s
+        noDataState: OK
+        execErrState: Error
+        annotations:
+          summary: "Policy findings with an unverified clause citation in the last 5 minutes. Such findings cannot be rejection reasons. Runbook 3."
+        labels: {severity: critical, team: copilot}
+        data:
+          - refId: A
+            relativeTimeRange: {from: 300, to: 0}
+            datasourceUid: loki
+            model:
+              refId: A
+              datasourceUid: loki
+              expr: 'sum(sum_over_time({job="copilot", event="policy_check"} | json | unwrap citations_unverified [5m]))'
+              queryType: instant
+              intervalMs: 1000
+              maxDataPoints: 43200
+          - refId: C
+            relativeTimeRange: {from: 300, to: 0}
+            datasourceUid: __expr__
+            model:
+              refId: C
+              type: threshold
+              expression: A
+              conditions:
+                - evaluator: {type: gt, params: [0]}
+
+      - uid: runs_need_person
+        title: runs_need_person
+        condition: C
+        for: 0s
+        noDataState: OK
+        execErrState: Error
+        annotations:
+          summary: "More than 2 copilot runs ended needing a person (NEEDS_HUMAN or FAILED) in 15 minutes. This is the error-rate alert. Check the Copilot operations dashboard and the Warnings and errors panel."
+        labels: {severity: warning, team: copilot}
+        data:
+          - refId: A
+            relativeTimeRange: {from: 900, to: 0}
+            datasourceUid: loki
+            model:
+              refId: A
+              datasourceUid: loki
+              expr: 'sum(count_over_time({job="copilot", event="run_end", level="ERROR"} [15m]))'
+              queryType: instant
+              intervalMs: 1000
+              maxDataPoints: 43200
+          - refId: C
+            relativeTimeRange: {from: 900, to: 0}
+            datasourceUid: __expr__
+            model:
+              refId: C
+              type: threshold
+              expression: A
+              conditions:
+                - evaluator: {type: gt, params: [2]}
+
+      - uid: step_latency
+        title: step_latency_p95
+        condition: C
+        for: 2m
+        noDataState: OK
+        execErrState: Error
+        annotations:
+          summary: "A workflow step is slow: the slowest 95th-percentile step time is above 10 seconds for 2 minutes. Check bank-call latency in the trace."
+        labels: {severity: warning, team: copilot}
+        data:
+          - refId: A
+            relativeTimeRange: {from: 600, to: 0}
+            datasourceUid: loki
+            model:
+              refId: A
+              datasourceUid: loki
+              expr: 'max(quantile_over_time(0.95, {job="copilot", event="node"} | json | unwrap latency_ms [10m]))'
+              queryType: instant
+              intervalMs: 1000
+              maxDataPoints: 43200
+          - refId: C
+            relativeTimeRange: {from: 600, to: 0}
+            datasourceUid: __expr__
+            model:
+              refId: C
+              type: threshold
+              expression: A
+              conditions:
+                - evaluator: {type: gt, params: [10000]}
+
+      - uid: llm_cost_ceiling
+        title: llm_cost_ceiling
+        condition: C
+        for: 0s
+        noDataState: OK
+        execErrState: Error
+        annotations:
+          summary: "Model cost is above the hourly ceiling of INR 100 (assumption in config/operations.yaml). Check which application or prompt is calling the model most."
+        labels: {severity: warning, team: copilot}
+        data:
+          - refId: A
+            relativeTimeRange: {from: 3600, to: 0}
+            datasourceUid: loki
+            model:
+              refId: A
+              datasourceUid: loki
+              expr: 'sum(sum_over_time({job="copilot", event="llm_call"} | json | unwrap cost_inr [1h]))'
+              queryType: instant
+              intervalMs: 1000
+              maxDataPoints: 43200
+          - refId: C
+            relativeTimeRange: {from: 3600, to: 0}
+            datasourceUid: __expr__
+            model:
+              refId: C
+              type: threshold
+              expression: A
+              conditions:
+                - evaluator: {type: gt, params: [100]}
+
+      - uid: memo_grounding
+        title: memo_grounding
+        condition: C
+        for: 0s
+        noDataState: OK
+        execErrState: Error
+        annotations:
+          summary: "A credit memo item failed the grounding check in the last 15 minutes. The memo was regenerated or marked NEEDS_REVIEW. Check the application's Trace and audit trail."
+        labels: {severity: warning, team: copilot}
+        data:
+          - refId: A
+            relativeTimeRange: {from: 900, to: 0}
+            datasourceUid: loki
+            model:
+              refId: A
+              datasourceUid: loki
+              expr: 'sum(count_over_time({job="copilot", event="memo_grounding"} | json | items_ungrounded > 0 [15m]))'
+              queryType: instant
+              intervalMs: 1000
+              maxDataPoints: 43200
+          - refId: C
+            relativeTimeRange: {from: 900, to: 0}
+            datasourceUid: __expr__
+            model:
+              refId: C
+              type: threshold
+              expression: A
+              conditions:
+                - evaluator: {type: gt, params: [0]}

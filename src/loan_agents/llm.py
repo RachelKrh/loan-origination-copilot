@@ -85,8 +85,19 @@ def structured(prompt_name: str, variables: dict, schema: type[T],
         sp.set_attribute("model", res.model)
         sp.set_attribute("prompt_version", res.prompt_version)
         sp.set_attribute("tokens", res.tokens)
+        from loan_agents.common.ops_config import cost_inr
+        import logging as _logging
+        _logging.getLogger("loan_agents.llm").info(
+            "model call %s", prompt_name,
+            extra={"event": "llm_call", "model": res.model, "prompt_version": res.prompt_version,
+                   "tokens": res.tokens, "cost_inr": cost_inr(res.tokens), "latency_ms": res.latency_ms})
         if res.fallback_reason:
             sp.set_attribute("fallback_reason", res.fallback_reason[:160])
+            import logging
+            logging.getLogger("loan_agents.llm").warning(
+                "language model unavailable for %s; used the offline writer", prompt_name,
+                extra={"event": "llm_fallback", "model": res.model, "prompt_version": res.prompt_version,
+                       "fallback": res.fallback_reason[:160]})
         return res
 
 

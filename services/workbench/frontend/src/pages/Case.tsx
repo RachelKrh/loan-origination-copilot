@@ -413,6 +413,12 @@ function DecisionCard({ b, reload }: { b: CaseBundle; reload: () => void }) {
   return (
     <div className="card">
       <h3>Your decision</h3>
+      {b.routing?.route === 'LOW_CONFIDENCE' && (
+        <Banner kind="warn" lead="Routed to you for low confidence.">
+          Confidence {b.routing.score.toFixed(2)} is below the threshold. Reasons: {b.routing.reasons.join('; ')}. 
+          Approving needs a written justification, like an override.
+        </Banner>
+      )}
       {blocked && <Banner kind="bad" lead="Blocked:">{blocked}</Banner>}
       <p className="muted" style={{ margin: '0 0 8px', fontSize: 13 }}>
         {b.decision_open

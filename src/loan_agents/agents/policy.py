@@ -4,6 +4,7 @@ quoted text is found in that clause in the policy index.
 """
 from __future__ import annotations
 
+import logging
 import re
 
 from pydantic import BaseModel
@@ -135,15 +136,20 @@ def run(state: dict) -> dict:
             if e and not fairness.check_text(e):
                 f.explanation = e[:600]
 
-    guards = []
     unverified = [f.rule_id for f in non_pass if not f.citation_verified]
+    rec = rules.recommend(findings)
+    cit_pct = round(100 * (len(non_pass) - len(unverified)) / len(non_pass), 1) if non_pass else 100.0
+    logging.getLogger("loan_agents.policy").log(
+        logging.WARNING if unverified else logging.INFO, "policy citations checked",
+        extra={"event": "policy_check", "application_ref": ref, "citations_total": len(non_pass),
+               "citations_unverified": len(unverified), "citation_pct": cit_pct, "recommendation": rec.value})
+    guards = []
     guards.append(GuardrailResult(
         name="clause_mapping", stage="policy", passed=not unverified,
         action="flagged" if unverified else "none",
         detail=(f"citation not verified for {unverified}; these cannot be rejection reasons"
                 if unverified else f"all {len(non_pass)} non-pass findings cite a verified clause")))
 
-    rec = rules.recommend(findings)
     result = PolicyResult(recommendation=rec, findings=findings, bureau=bureau, assessed_limit=limit,
                           policy_version=rules.load_rules()["policy_version"], retriever=retriever_name)
     ev = [audit.event(ref, "policy", "rules_and_citations", tool="bureau_score",

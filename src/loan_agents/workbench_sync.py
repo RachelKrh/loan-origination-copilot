@@ -23,12 +23,22 @@ from pathlib import Path
 
 import yaml
 
+from loan_agents.common.ops_config import cost_inr
 from loan_agents.common.settings import CONFIG_DIR, PROJECT_ROOT, get_settings
 
 SCHEMA = PROJECT_ROOT / "services" / "workbench" / "backend" / "app" / "schema.sql"
+# Tables added after the first release. Run on every start, so existing volumes get them too.
+MIGRATIONS = """
+CREATE TABLE IF NOT EXISTS routing_decision (        -- confidence routing: LOW_CONFIDENCE goes to a person
+  app_id      TEXT PRIMARY KEY REFERENCES application(app_id),
+  route       TEXT NOT NULL CHECK (route IN ('STANDARD','LOW_CONFIDENCE')),
+  score       REAL NOT NULL,
+  reasons     TEXT,
+  updated_at  TEXT NOT NULL
+);
+"""
 PRODUCT = "working_capital_loan"
 GRAPH_VERSION = "graph-2026.11"
-COST_PER_1K_TOKENS_INR = 0.06          # assumption for the cost tile (gpt-4o-mini class, blended in/out)
 _lock = threading.RLock()
 
 STEP_KEYS = ["intake", "documents", "policy", "risk", "memo", "decision"]
@@ -131,6 +141,7 @@ def init(reset: bool = False) -> None:
     try:
         if fresh:
             conn.executescript(SCHEMA.read_text(encoding="utf-8"))
+        conn.executescript(MIGRATIONS)
     finally:
         conn.close()
     users = yaml.safe_load((CONFIG_DIR / "users.yaml").read_text())["users"]
@@ -242,6 +253,7 @@ def _clear(c, ref: str, full: bool) -> None:
         c.execute("DELETE FROM applicant_request WHERE app_id = ?", (ref,))
         c.execute("DELETE FROM risk_result WHERE app_id = ?", (ref,))
         c.execute("DELETE FROM cost_record WHERE app_id = ?", (ref,))
+        c.execute("DELETE FROM routing_decision WHERE app_id = ?", (ref,))
         c.execute("DELETE FROM guardrail_event WHERE app_id = ?", (ref,))
         c.execute("UPDATE copilot_run SET audit_synced = 0, guardrails_synced = 0 WHERE app_id = ?", (ref,))
     c.execute("DELETE FROM retrieved_chunk WHERE app_id = ?", (ref,))
@@ -315,6 +327,7 @@ def _project(c, ref: str, state: dict, next_node: str | None) -> None:
     _steps(c, ref, state, next_node)
 
     _clear(c, ref, full=False)
+    _routing(c, ref, state)
     docs = state.get("documents") or []
     intake, intel, pol = state.get("intake"), state.get("intelligence"), state.get("policy")
 
@@ -542,6 +555,13 @@ def _memo(c, ref: str, state: dict, memo) -> None:
             regenerations=min(2, attempts - 1), checked_at=_now())
 
 
+def _routing(c, ref: str, state: dict) -> None:
+    r = state.get("routing")
+    if r:
+        _upsert(c, "routing_decision", ("app_id",), app_id=ref, route=r["route"], score=r["score"],
+                reasons="\n".join(r.get("reasons") or []) or None, updated_at=_now())
+
+
 def _decision(c, ref: str, state: dict) -> None:
     d, lr, st = state.get("human_decision"), state.get("los_result"), state.get("status")
     if d is None:
@@ -606,7 +626,7 @@ def _events(c, ref: str, state: dict) -> None:
              pii_tokens_masked=pii, injection_scan=inj)
         if e.model:  # every model call is costed (the offline writer costs nothing)
             _ins(c, "cost_record", app_id=ref, step=e.step, tokens_in=e.tokens or 0, tokens_out=0, ocr_pages=0,
-                 cost_inr=round((e.tokens or 0) / 1000 * COST_PER_1K_TOKENS_INR, 4))
+                 cost_inr=cost_inr(e.tokens or 0))
     for g in guards[g0:]:
         kind = GUARD_KIND.get(g.name)
         if g.name == "memo_output":
