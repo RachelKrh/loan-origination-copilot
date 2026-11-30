@@ -45,7 +45,7 @@ COPY docker ./docker
 RUN sed -i 's/\r$//' docker/start.sh   # tolerate Windows line endings after unzipping
 COPY --from=ui /ui/dist ./services/workbench/frontend/dist
 RUN uv sync --frozen --no-dev \
- && useradd -m -u 10001 app && mkdir -p /app/var/cache && chown -R app /app/var \
+ && useradd -m -u 10001 app && mkdir -p /app/var/cache && chown -R app /app/var /app/services/policy_rag/runtime \
  && su app -c "python -m policy_rag.sections" \
  && rm -rf services/workbench/frontend/node_modules
 USER app

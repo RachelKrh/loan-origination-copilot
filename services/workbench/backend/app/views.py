@@ -87,15 +87,25 @@ def _memo_view(c, app_id: str) -> dict | None:
     if not memo:
         return None
     claims = db.all_rows(
-        c, "SELECT section, claim_text, clause_no, policy_version, evidence_label, finding_id FROM memo_claim "
+        c, "SELECT claim_id, section, claim_text, clause_no, policy_version, evidence_label, finding_id FROM memo_claim "
            "WHERE memo_id = ? ORDER BY position, rowid", (memo["memo_id"],))
+    # the facts each sentence cites, with their values, so the UI can show what an F-number means
+    cited: dict[str, list[dict]] = {}
+    for r in db.all_rows(
+            c, "SELECT cf.claim_id, cf.fact_id, f.name, f.value, f.source_label FROM memo_claim_fact cf "
+               "JOIN memo_claim mc ON mc.claim_id = cf.claim_id "
+               "LEFT JOIN memo_fact f ON f.memo_id = mc.memo_id AND f.fact_id = cf.fact_id "
+               "WHERE mc.memo_id = ? ORDER BY cf.fact_id", (memo["memo_id"],)):
+        cited.setdefault(r["claim_id"], []).append(
+            {"fact_id": r["fact_id"], "name": r["name"], "value": r["value"], "source": r["source_label"]})
     sections = []
     for key, title in SECTION_TITLES:
         items = [
             {"text": x["claim_text"],
              "policy": {"clause_no": x["clause_no"], "policy_version": x["policy_version"],
                         "label": f"Policy §{x['clause_no']} {x['policy_version']}"} if x["clause_no"] else None,
-             "evidence": x["evidence_label"]}
+             "evidence": x["evidence_label"],
+             "facts": cited.get(x["claim_id"], [])}
             for x in claims if x["section"] == key
         ]
         if items:

@@ -36,6 +36,19 @@ CREATE TABLE IF NOT EXISTS routing_decision (        -- confidence routing: LOW_
   reasons     TEXT,
   updated_at  TEXT NOT NULL
 );
+CREATE TABLE IF NOT EXISTS memo_fact (                -- the facts the memo may cite (F01, F31, ...), per memo
+  memo_id       TEXT NOT NULL REFERENCES memo(memo_id),
+  fact_id       TEXT NOT NULL,
+  name          TEXT NOT NULL,
+  value         TEXT NOT NULL,
+  source_label  TEXT NOT NULL,
+  PRIMARY KEY (memo_id, fact_id)
+);
+CREATE TABLE IF NOT EXISTS memo_claim_fact (          -- which facts a memo sentence cites
+  claim_id  TEXT NOT NULL REFERENCES memo_claim(claim_id),
+  fact_id   TEXT NOT NULL,
+  PRIMARY KEY (claim_id, fact_id)
+);
 """
 PRODUCT = "working_capital_loan"
 GRAPH_VERSION = "graph-2026.11"
@@ -243,9 +256,11 @@ def _clear(c, ref: str, full: bool) -> None:
     memos = [r["memo_id"] for r in c.execute("SELECT memo_id FROM memo WHERE app_id = ?", (ref,))]
     for mid in memos:
         c.execute("DELETE FROM fairness_check WHERE memo_id = ?", (mid,))
+        c.execute("DELETE FROM memo_claim_fact WHERE claim_id IN (SELECT claim_id FROM memo_claim WHERE memo_id = ?)", (mid,))
         c.execute("DELETE FROM memo_claim WHERE memo_id = ?", (mid,))
         if full:
             c.execute("DELETE FROM memo_revision WHERE memo_id = ?", (mid,))
+            c.execute("DELETE FROM memo_fact WHERE memo_id = ?", (mid,))
     if full:
         c.execute("DELETE FROM memo WHERE app_id = ?", (ref,))
         c.execute("DELETE FROM decision_reason WHERE app_id = ?", (ref,))
@@ -487,13 +502,17 @@ FACT_LABEL = {"application": "LOS", "LOS application": "LOS", "doc_intel:bank_st
               "rules": "Rules engine", "intake:KYC": "KYC"}
 
 
+def _source_label(f) -> str:
+    return FACT_LABEL.get(f.source, f.source.split(":")[0].replace("_", " ").title())
+
+
 def _evidence(fact_ids: list[str], facts: dict) -> str | None:
     labels = []
     for fid in fact_ids:
         f = facts.get(fid)
         if not f:
             continue
-        src = FACT_LABEL.get(f.source, f.source.split(":")[0].replace("_", " ").title())
+        src = _source_label(f)
         if src not in labels:
             labels.append(src)
     return (" · ".join(labels) + f" ({', '.join(fact_ids)})") if labels else None
@@ -514,13 +533,19 @@ def _memo(c, ref: str, state: dict, memo) -> None:
              generation_seconds=round((step[-1].latency_ms or 0) / 1000, 2) if step else None, ai_disclosure=1)
     pol = state["policy"]
     pos = 0
+    for f in facts.values():
+        c.execute("INSERT OR REPLACE INTO memo_fact (memo_id, fact_id, name, value, source_label) VALUES (?, ?, ?, ?, ?)",
+                  (mid, f.fact_id, f.name, f.value, _source_label(f)))
 
     def claim(section, text, clause=None, fact_ids=(), finding=None):
         nonlocal pos
         pos += 1
-        _ins(c, "memo_claim", claim_id=f"{mid}:{pos}", memo_id=mid, section=section, position=pos, claim_text=text,
+        claim_id = f"{mid}:{pos}"
+        _ins(c, "memo_claim", claim_id=claim_id, memo_id=mid, section=section, position=pos, claim_text=text,
              clause_no=clause, policy_version=pol.findings[0].policy_version if clause and pol.findings else None,
              evidence_label=_evidence(list(fact_ids), facts), finding_id=finding)
+        for fid in dict.fromkeys(fact_ids):
+            c.execute("INSERT OR REPLACE INTO memo_claim_fact (claim_id, fact_id) VALUES (?, ?)", (claim_id, fid))
 
     claim("summary", memo.summary.text, fact_ids=memo.summary.fact_ids)
     for i in memo.strengths:

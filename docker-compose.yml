@@ -11,6 +11,8 @@ services:
     env_file: [{path: .env, required: false}]
     environment:
       OTEL_EXPORTER_OTLP_ENDPOINT: http://jaeger:4318/v1/traces
+      # policy index (Chroma, OpenAI embeddings) copied from R3's repo; see services/policy_rag/README.md
+      CHROMA_PERSIST_DIRECTORY: /app/services/policy_rag/runtime/chroma
       ALERTS_WEBHOOK_TOKEN: demo-alert-token   # must match docker/observability/grafana/provisioning/alerting/contactpoints.yaml
     ports: ["8100:8100", "8000:8000", "8200:8200"]
     volumes: [copilot-var:/app/var]

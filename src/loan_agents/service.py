@@ -153,10 +153,10 @@ def applications() -> list[str]:
 
 
 STAGE_LABELS = {
-    "load": "Load application + Document Store", "intake": "1 · Intake agent",
-    "await_applicant": "Applicant documents (staff)", "doc_intel": "2 · Document Intelligence agent",
-    "policy": "3 · Policy agent (rules + RAG)", "scorecard": "4 · Risk scorecard (tool)", "memo": "5 · Credit memo agent",
-    "human_gate": "6 · Underwriter gate", "action": "7 · Action agent (LOS write)", "await_ops": "Ops retry",
+    "load": "Load application + Document Store", "intake": "Intake agent",
+    "await_applicant": "Applicant documents (staff)", "doc_intel": "Document Intelligence agent",
+    "policy": "Policy agent (rules + RAG)", "scorecard": "Risk scorecard (tool)", "memo": "Credit memo agent",
+    "human_gate": "Underwriter gate", "action": "Action agent (LOS write)", "await_ops": "Ops retry",
 }
 _APPEND_ONLY = {"audit_log", "guardrails", "errors"}
 _BOOKKEEPING = {"steps", "tool_calls", "llm_tokens", "started_at", "pending_documents"}

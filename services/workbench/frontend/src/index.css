@@ -176,6 +176,10 @@ tr.row:hover td{background:#f5fafb}
 .cite{border-radius:999px;padding:1px 9px;background:#eaf6f8;border-color:#cde8ec;font-weight:600;transition:background .12s}
 .cite:hover{background:#d8f0f3}
 .cite.doc{background:#f5eef6;border-color:#e6d2e5;color:#6b2a68}
+.cite.doc.fact-chip{cursor:pointer}
+.cite.doc.fact-chip:hover,.cite.doc.fact-chip[aria-expanded="true"]{background:#ecdcea}
+.fact-panel{display:block;margin:4px 0 8px;padding:8px 10px;border:1px solid #e6d2e5;border-radius:8px;background:#fdfafd;font-size:13px;line-height:1.5}
+.fact-row{display:block}
 .banner{border-radius:12px;padding:12px 14px;border:1px solid transparent;font-size:13.5px}
 .banner.info{background:#eef8f9;border-color:#d3ecef;color:#0a4f55}
 .banner.warn{background:#fff8ea;border-color:#f6e2b8;color:#6b4700}

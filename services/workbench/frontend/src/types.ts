@@ -115,10 +115,18 @@ export interface Risk {
   called_at: string
 }
 
+export interface CitedFact {
+  fact_id: string
+  name: string | null      // null if the fact was not recorded for this memo
+  value: string | null
+  source: string | null
+}
+
 export interface Claim {
   text: string
   policy: { clause_no: string; policy_version: string; label: string } | null
   evidence: string | null
+  facts: CitedFact[]
 }
 
 export interface MemoSection {

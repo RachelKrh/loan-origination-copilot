@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { api } from '../api'
 import { baseClause, inr, minutesSeconds, whenShort } from '../format'
 import { ApiError } from '../api'
-import type { CaseBundle, Chunk, DecisionInput, DocRow, Finding, PillKind, ReasonCode } from '../types'
+import type { CaseBundle, Chunk, CitedFact, DecisionInput, DocRow, Finding, PillKind, ReasonCode } from '../types'
 import { Banner, go, Modal, notify, Pill, useLoad, useMe } from '../ui'
 import { FilesTable, Highlighted, StatusStrip } from './CaseExtras'
 import TraceTab from './Trace'
@@ -22,6 +22,31 @@ function PolicyChip({ clauseNo, version, onOpen }: { clauseNo: string; version: 
     <button className="cite" onClick={() => onOpen(clauseNo, version)} title="Show the clause wording">
       Policy §{clauseNo} {version}
     </button>
+  )
+}
+
+// Click the evidence tag to see what each F-number in it stands for: name, value and source.
+function EvidenceChip({ label, facts }: { label: string; facts: CitedFact[] }) {
+  const [open, setOpen] = useState(false)
+  return (
+    <>
+      <button className="cite doc fact-chip" aria-expanded={open} title="Show the facts behind this sentence"
+              onClick={() => setOpen((o) => !o)}>
+        {label}
+      </button>
+      {open && (
+        <span className="fact-panel" role="region" aria-label="Facts behind this sentence">
+          {facts.length === 0 && <span className="muted">No facts recorded for this sentence.</span>}
+          {facts.map((f) => (
+            <span key={f.fact_id} className="fact-row">
+              <b>{f.fact_id}</b> {f.name ?? <i className="muted">not recorded for this memo</i>}
+              {f.value !== null && <> = <b>{f.value}</b></>}
+              {f.source && <span className="muted"> · source: {f.source}</span>}
+            </span>
+          ))}
+        </span>
+      )}
+    </>
   )
 }
 
@@ -151,7 +176,7 @@ function MemoTab({ b, reload, onOpen }: { b: CaseBundle; reload: () => void; onO
             <span key={i}>
               {c.text}
               {c.policy && <PolicyChip clauseNo={c.policy.clause_no} version={c.policy.policy_version} onOpen={onOpen} />}
-              {c.evidence && <span className="cite doc">{c.evidence}</span>}{' '}
+              {c.evidence && <EvidenceChip label={c.evidence} facts={c.facts} />}{' '}
             </span>
           ))
           return (
