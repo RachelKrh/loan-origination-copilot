@@ -127,7 +127,48 @@ investigation = {
     ],
 }
 
+# ---- queue overview: how many applications, and where they stand (counted per application, from the log)
+DISTINCT_RUNS = 'count(sum by (application_ref) (count_over_time({job="copilot", event="run_start"}[$__range])))'
+
+
+def distinct_decisions(pattern: str) -> str:
+    return ('count(sum by (application_ref) (count_over_time({job="copilot", event="decision"} | json '
+            f'| decision=~"{pattern}" [$__range])))')
+
+
+queue = {
+    "uid": "copilot-queue", "title": "Copilot queue overview", "tags": ["copilot", "queue"],
+    "timezone": "browser", "editable": True, "schemaVersion": 39, "refresh": "1m",
+    "time": {"from": "now-7d", "to": "now"},
+    "description": ("Applications in the queue and their status, from the app's logs. An application is counted once it has "
+                    "started a run; 'approved' and 'rejected' count the final underwriter decision; send-backs stay in process."),
+    "templating": {"list": []},
+    "panels": [
+        stat(1, "Applications in the queue", DISTINCT_RUNS, 0, 0, w=6, red_at=10**9),
+        stat(2, "Approved", distinct_decisions("APPROVE.*"), 6, 0, w=6, red_at=10**9),
+        stat(3, "Rejected", distinct_decisions("REJECT"), 12, 0, w=6, red_at=10**9),
+        stat(4, "Under process",
+             f"{DISTINCT_RUNS} - ({distinct_decisions('APPROVE.*|REJECT')} or vector(0))", 18, 0, w=6, red_at=10**9),
+        stat(5, "Sent back to intake", distinct_decisions("SEND_BACK"), 0, 4, w=6, red_at=10**9),
+        stat(6, "Average turnaround, hours (submission to decision)",
+             'avg(avg_over_time({job="copilot", event="decision"} | json | unwrap turnaround_hours [$__range]))',
+             6, 4, w=6, unit="none", no_value="n/a", red_at=10**9),
+        stat(7, "Decided within 72 hours (3 days)",
+             'count(sum by (application_ref) (count_over_time({job="copilot", event="decision"} | json '
+             '| turnaround_hours <= 72 [$__range])))', 12, 4, w=6, red_at=10**9),
+        stat(8, "Decisions recorded", 'sum(count_over_time({job="copilot", event="decision"}[$__range]))', 18, 4, w=6,
+             red_at=10**9),
+        series(9, "Decisions per day, by outcome",
+               'sum by (decision) (count_over_time({job="copilot", event="decision"} | json [1d]))', 0, 8, "{{decision}}"),
+        series(10, "Average turnaround per day, hours, by outcome",
+               'avg by (decision) (avg_over_time({job="copilot", event="decision"} | json | unwrap turnaround_hours [1d]))',
+               12, 8, "{{decision}}", unit="none"),
+        logs(11, "Recent decisions", '{job="copilot", event="decision"} | json', 0, 16, h=10),
+    ],
+}
+
 OUT.mkdir(parents=True, exist_ok=True)
-for name, doc in (("copilot-operations.json", operations), ("application-investigation.json", investigation)):
+for name, doc in (("copilot-operations.json", operations), ("application-investigation.json", investigation),
+                  ("copilot-queue.json", queue)):
     (OUT / name).write_text(json.dumps(doc, indent=2))
     print("wrote", name, "with", len(doc["panels"]), "panels")

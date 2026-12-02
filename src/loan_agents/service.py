@@ -105,6 +105,21 @@ def submit_documents(ref: str, files: list[str | Path] | None, staff_user: str,
     return _resume(ref, {"files": files, "sent_by": staff_user}, on_update)
 
 
+def _turnaround_hours(v: View) -> float | None:
+    """Hours from the LOS submission time to now (the decision time). None if the record has no date."""
+    app = v.values.get("application")
+    sub = getattr(app, "submitted_at", None)
+    if not sub:
+        return None
+    try:
+        start = datetime.fromisoformat(sub)
+    except ValueError:
+        return None
+    if start.tzinfo is None:
+        start = start.replace(tzinfo=timezone.utc)
+    return round((datetime.now(timezone.utc) - start).total_seconds() / 3600, 2)
+
+
 def decide_as(ref: str, user: dict, decision: str, *, approved_amount: float | None = None,
               conditions: list[str] | None = None, justification: str = "",
               reason_codes: list[str] | None = None, reason_clause_ids: list[str] | None = None,
@@ -119,7 +134,8 @@ def decide_as(ref: str, user: dict, decision: str, *, approved_amount: float | N
         raise ValueError(f"{ref} is not waiting for an underwriter decision (waiting for {v.waiting_for})")
     logging.getLogger("loan_agents.decision").info(
         "decision submitted: %s", decision,
-        extra={"event": "decision", "application_ref": ref, "decision": decision, "approver": user["user_id"]})
+        extra={"event": "decision", "application_ref": ref, "decision": decision, "approver": user["user_id"],
+               "turnaround_hours": _turnaround_hours(v)})
     return _resume(ref, {"decision": decision, "approver_id": user["user_id"], "approver_role": user["role"],
                          "approved_amount": approved_amount, "conditions": conditions or [],
                          "justification": justification, "reason_codes": reason_codes or [],

@@ -53,7 +53,7 @@ export interface Application {
 export interface Step {
   step: string
   position: number
-  status: 'waiting' | 'current' | 'done' | 'failed'
+  status: 'waiting' | 'current' | 'done' | 'failed' | 'attention'
   note: string | null
 }
 

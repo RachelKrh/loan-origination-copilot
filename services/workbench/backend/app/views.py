@@ -159,6 +159,13 @@ def case_bundle(app_id: str) -> dict[str, Any]:
         if not app:
             raise HTTPException(404, f"Application {app_id} not found")
         steps = db.all_rows(c, "SELECT step, position, status, note FROM workflow_step WHERE app_id = ? ORDER BY position", (app_id,))
+        # A failed score does not stop the case, so the decision step is shown as needing attention (yellow).
+        # Only the API response changes; the stored status stays 'current'.
+        if any(s["step"] == "risk" and s["status"] == "failed" for s in steps):
+            for s in steps:
+                if s["step"] == "decision" and s["status"] == "current":
+                    s["status"] = "attention"
+                    s["note"] = "Score unavailable: check the memo and the risk score before you decide"
         docs = db.all_rows(
             c, "SELECT d.doc_type, r.display_name, d.status, d.received_count, d.required_count, d.finding_note, d.attention "
                "FROM application_document d LEFT JOIN required_document r ON r.product = ? AND r.doc_type = d.doc_type "

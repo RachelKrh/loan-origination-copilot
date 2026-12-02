@@ -13,7 +13,7 @@ const STEP_LABELS: Record<string, string> = {
 const TABS: [string, string][] = [
   ['memo', 'Credit memo draft'], ['trace', 'Agent trace'], ['docs', 'Documents'], ['policy', 'Policy findings'], ['risk', 'Risk score'],
 ]
-const STEP_CLASS: Record<string, string> = { done: 'done', current: 'cur', waiting: 'wait', failed: 'fail' }
+const STEP_CLASS: Record<string, string> = { done: 'done', current: 'cur', waiting: 'wait', failed: 'fail', attention: 'attn' }
 
 type OpenClause = (clauseNo: string, version: string) => void
 

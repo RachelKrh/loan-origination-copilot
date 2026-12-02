@@ -173,6 +173,8 @@ tr.row:hover td{background:#f5fafb}
 .stepper .cur .dot{background:var(--teal);box-shadow:0 0 0 4px rgba(0,110,116,.15)}
 .stepper .done .dot{background:#12a376}
 .stepper b{font-weight:600}
+.stepper .attn .dot{background:#e0a800;color:#fff;box-shadow:0 0 0 4px #fbefc2}
+.stepper .attn b{color:#7a5600}
 .cite{border-radius:999px;padding:1px 9px;background:#eaf6f8;border-color:#cde8ec;font-weight:600;transition:background .12s}
 .cite:hover{background:#d8f0f3}
 .cite.doc{background:#f5eef6;border-color:#e6d2e5;color:#6b2a68}

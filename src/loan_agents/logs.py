@@ -20,6 +20,7 @@ from loan_agents.guardrails.pii import find_pii, mask
 # structured fields a log call may pass with extra={...}; anything else is dropped
 FIELDS = ("event", "application_ref", "round", "step", "node", "tool", "target", "ok", "http_status",
           "attempts", "error_type", "latency_ms", "status", "decision", "approver", "outcome", "model",
+          "turnaround_hours",
           "prompt_version", "fallback", "tokens", "cost_inr", "attempts", "memo_status", "groundedness_pct",
           "items_total", "items_ungrounded", "citations_total", "citations_unverified", "citation_pct",
           "recommendation", "route", "score", "reasons", "alertname", "alert_state")

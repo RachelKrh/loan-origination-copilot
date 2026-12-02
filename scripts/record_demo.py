@@ -105,6 +105,14 @@ class Demo:
         time.sleep(1.0)
 
 
+def sign_in(page: Page, user: str, password: str = "demo123"):
+    page.goto(BASE + "/")
+    page.locator("#uid").fill(user)
+    page.locator("#pwd").fill(password)
+    page.get_by_role("button", name="Sign in").click()
+    page.get_by_text("Work queue", exact=False).first.wait_for(timeout=30000)
+
+
 def fault(service: str | None, spec: dict | None = None):
     h = {"X-API-Key": "dev-key"}
     if service is None:
@@ -232,15 +240,20 @@ def main() -> None:
         d.point(p.locator("textarea[aria-label=Rationale]"), pause=0.2)
         p.keyboard.type("Requested INR 65 lakh exceeds the INR 50 lakh product cap (policy §14.1).", delay=20)
         d.point(d.btn("Confirm rejection"), pause=0.3)
-        d.wait_text("Decision recorded", 30)
-        time.sleep(1)
-        d.cap("Rejection recorded with its clause-mapped reason and written to the LOS", "", 4)
+        time.sleep(2.5 * PACE)
+        d.cap("Blocked again: the product-cap clause is not in the verified policy index, so it cannot be a rejection reason",
+              "Nothing unverified reaches the LOS. The case stays with the underwriter.", 5.5)
 
         # ------------------------------------------------------------ 4. handled failure
         d.title("4 · Handled failure: scorecard outage", "We make the bank's risk scorecard fail (mock API fault injection: HTTP 503)", 3.5)
         fault("scorecard", {"mode": "error", "status_code": 503})
         d.open_case("LN-2026-0030")
         d.run_and_wait("Memo ready")
+        attn = p.locator("ol.stepper li.attn").first
+        if attn.count():
+            d.point(attn, click=False, pause=1.0)
+            d.cap("The pipeline shows the failure and the next action: the decision step turns yellow",
+                  "The risk step is red (failed); the decision step asks the underwriter to check the score before deciding", 5)
         d.tab("Risk score")
         d.cap("Three attempts with backoff, then the score is marked UNAVAILABLE", "No score is ever estimated; the memo is flagged for review and an alert is raised", 4.5)
         fault(None)
@@ -249,6 +262,65 @@ def main() -> None:
         p.wait_for_function("() => document.querySelector('.score') !== null", timeout=60000)
         time.sleep(1)
         d.cap("Score returned; memo version 2 is drafted with it", "", 3.5)
+
+        # ------------------------------------------------------------ 5. observability: Grafana, alerts, Jaeger
+        d.title("5 · Observability", "Logs, traces, dashboards and alerts, all from the same runs", 3.5)
+        p.goto("http://127.0.0.1:3000/d/copilot-operations")
+        time.sleep(3.5)
+        d.cap("Grafana · Copilot operations: runs, failed bank calls, step timings, model cost, groundedness",
+              "Read from the app's structured JSON logs in Loki", 4.5)
+        d.scroll(600, 1.5)
+        p.goto("http://127.0.0.1:3000/d/copilot-queue")
+        time.sleep(3.5)
+        d.cap("Copilot queue overview: applications in the queue, approved, rejected, under process, turnaround",
+              "Counted per application from the decision events", 4.5)
+        p.goto("http://127.0.0.1:3000/d/application-investigation?var-application_ref=LN-2026-0030")
+        time.sleep(3.5)
+        d.cap("Application investigation: one case end to end, with its failed bank calls and a trace link",
+              "Here: LN-2026-0030, the scorecard outage", 4.5)
+        p.goto("http://127.0.0.1:3000/alerting/list")
+        time.sleep(3.5)
+        d.cap("Six alert rules, including risk_scorecard: each change is posted to the workbench webhook",
+              "Firing alerts are also listed on the Quality screen", 4.5)
+        p.goto("http://127.0.0.1:16686/search?service=g1-loan-copilot")
+        time.sleep(3.5)
+        d.cap("Jaeger: one trace per run, with a span for each agent step, model call and bank call",
+              "Search by tag application_ref", 4)
+        trace = p.locator("a[href*='/trace/']").first
+        if trace.count():
+            d.point(trace, pause=1.5)
+            time.sleep(1.5)
+            d.cap("Open a trace: the timing of each step, and the failed scorecard call", "", 4.5)
+        p.goto(BASE + "/")
+        time.sleep(2)
+        d.point(p.locator("nav.tabs button", has_text="Quality"), pause=1.2)
+        d.cap("Quality and trust: the alerts that are firing, the evaluation results and the guardrail blocks", "", 4.5)
+
+        # ------------------------------------------------------------ 6. parallel sessions, different roles
+        d.title("6 · Parallel sessions", "Three people signed in at the same time. Each sees only what its role allows.", 3.5)
+        pa_ctx = b.new_context(viewport={"width": W, "height": H}, record_video_dir=str(vid_dir / "analyst"),
+                               record_video_size={"width": W, "height": H})
+        pc_ctx = b.new_context(viewport={"width": W, "height": H}, record_video_dir=str(vid_dir / "compliance"),
+                               record_video_size={"width": W, "height": H})
+        pa, pc = pa_ctx.new_page(), pc_ctx.new_page()
+        sign_in(pa, "analyst-01")
+        sign_in(pc, "compliance-01")
+        d.cap("Underwriter session (this one): can approve, reject or send back", "", 3)
+        da, dc = Demo(pa), Demo(pc)
+        da.open_case("LN-2026-0045")
+        pa.get_by_text("Memo ready", exact=False).first.wait_for(timeout=60000)
+        da.cap("Analyst session, same case: prepares the file and the memo", "", 3)
+        analyst_can_decide = pa.get_by_role("button", name="Approve", exact=True).count() > 0
+        da.cap("Analyst: " + ("the decision buttons are visible" if analyst_can_decide else
+                              "no decision buttons: only an underwriter can approve, reject or send back"), "", 4)
+        dc.open_case("LN-2026-0045")
+        pc.get_by_text("Memo ready", exact=False).first.wait_for(timeout=60000)
+        original_visible = pc.get_by_role("button", name="Original").count() > 0
+        dc.cap("Compliance session: reads the case with personal data masked", "", 3)
+        dc.cap("Compliance: " + ("the original document can be opened (viewing is audited)" if original_visible else
+                                 "the original document is not offered: masked text only"), "", 4)
+        pa_ctx.close()
+        pc_ctx.close()
 
         # ------------------------------------------------------------ audit + close
         d.point(p.locator("nav.tabs button", has_text="Audit trail"), pause=1.2)
