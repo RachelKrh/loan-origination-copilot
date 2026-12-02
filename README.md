@@ -28,9 +28,43 @@ Other ports: `:8000/docs` for the mock bank APIs and fault injection, `:8200/doc
 - Panel walkthrough: [docs/demo.md](docs/demo.md).
 - No Docker: `make install && make dev` runs the same three services locally.
 
-Keys are optional. Without `.env` the copilot runs in a clearly labelled offline mode (`offline-template` writer, lexical retrieval), and the workflow, rules, scorecard and LOS calls are all real. Add Azure OpenAI keys in `.env` for the LLM. Add an Azure `text-embedding-3-small` deployment (or `OPENAI_API_KEY`) and run `make index` for embedding retrieval.
+Keys are optional. Without `.env` the copilot runs in a clearly labelled offline mode (`offline-template` writer, lexical retrieval), and the workflow, rules, scorecard and LOS calls are all real. Add the LLM and embedding keys in `.env` (see the setup checklist below).
 
 Building behind a TLS-inspecting corporate proxy: put the root CA (`*.crt`) in `docker/certs/`.
+
+## Setup checklist (first time)
+
+1. **Install Docker Desktop** and start it. Give it at least 4 GB of memory and 10 GB of disk. Ports 8100, 8000 and 8200 must be free.
+2. **Clone the repository** and open a terminal in its folder.
+3. **Start the stack:** `docker compose up --build -d`. The first build takes 5 to 15 minutes.
+4. **Check health:** `curl http://localhost:8100/api/health` should return `"status":"ok"`.
+5. **Optional, real LLM:** copy `.env.example` to `.env`, then fill in one of:
+   - `OPENAI_API_KEY` (with `OPENAI_MODEL`, default `gpt-5-mini`), or
+   - the Azure OpenAI values (endpoint, key, chat deployment).
+   Then run `docker compose up -d --force-recreate`. The app picks Azure when it's fully configured, otherwise OpenAI. Never commit `.env`.
+6. **Optional, embedding retrieval:** set `OPENAI_API_KEY` (or the Azure `text-embedding-3-small` deployment) and run `make index` to build the policy index.
+7. **Optional, LangSmith tracing:** set `LANGSMITH_TRACING=true`, `LANGSMITH_API_KEY` and `LANGSMITH_PROJECT` in `.env`. LangChain's model calls are then traced to LangSmith. Document text can reach LangSmith, so only enable it where that's approved. Jaeger traces stay on the local stack.
+8. **Optional, scorecard failure drills:** the bank mock's fault switch is at `:8000/admin/faults`. Use `PUT /admin/faults/scorecard` with `{"mode":"error","status_code":503}` to turn it on, and `DELETE /admin/faults` to turn it off. The switch affects every application that runs while it's on.
+
+## External services and links
+
+| Service | Used for | Where it's configured | Needed? |
+|---|---|---|---|
+| [OpenAI API](https://platform.openai.com) | chat model (`gpt-5-mini`) and embeddings for the policy index | `OPENAI_API_KEY`, `OPENAI_MODEL` in `.env` | optional (offline mode without it) |
+| Azure OpenAI (your tenant) | chat and embeddings, if the bank uses Azure | `AZURE_OPENAI_*` in `.env` | optional |
+| [LangSmith](https://smith.langchain.com) | LangChain model-call tracing | `LANGSMITH_*` in `.env` | optional |
+| [Docker Desktop](https://www.docker.com/products/docker-desktop/) | runs the stack | host install | yes |
+| [uv](https://docs.astral.sh/uv/) | Python dependencies for local (non-Docker) runs | host install | only for `make dev` |
+| Node 22 and npm | builds the workbench frontend | container build (or host for `make dev`) | yes |
+| Docker Hub: `python:3.12.8-slim`, `node:22.21.1-alpine` | base images for the build | `Dockerfile` | yes (first build) |
+| Docker Hub: `jaegertracing/all-in-one:1.62.0` | trace viewer at `http://localhost:16686` | `docker-compose.yml` | yes (for the demo) |
+| Docker Hub: `grafana/loki:3.3.2`, `grafana/promtail:3.3.2` | log store and shipper | `docker-compose.yml` | yes (for the demo) |
+| Docker Hub: `grafana/grafana:11.4.0` | dashboards at `http://localhost:3000` | `docker-compose.yml` | yes (for the demo) |
+| GitHub: [loan-origination-copilot](https://github.com/RachelKrh/loan-origination-copilot) | source repository (branch `g1-combined-demo`) | git remote | for pushing |
+
+Local URLs inside the stack (not external): workbench `http://localhost:8100`, bank mocks and fault controls `http://localhost:8000/docs`, policy RAG `http://localhost:8200/docs`, Jaeger `http://localhost:16686`, Grafana `http://localhost:3000`.
+
+The mock services make no external calls. Everything the app calls on the internet is in the table above, and only when its key is set.
 
 ## How one application flows
 
@@ -59,10 +93,12 @@ LOS (mock) ──► Load + Document Store ──► 1 Intake ──(gaps)──
 | Compliance curveball | 4 of 4 | all |
 | Time to memo (offline, per application) | < 1 s | < 5 min |
 
-Tests: `make test` runs 131 tests, all against the real mock APIs and the real policy RAG (in-process):
-- 67 agents and workbench
+Tests: `make test` runs 142 tests, all against the real mock APIs and the real policy RAG (in-process):
+- 78 agents and workbench (including the concurrency tests)
 - 39 mock services
 - 25 policy RAG
+
+Tests never call a live model: `tests/conftest.py` sets `LLM_OFFLINE=true`.
 
 ## Where the rules of CLAUDE.md §2 are enforced
 
