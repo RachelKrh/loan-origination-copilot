@@ -60,7 +60,7 @@ def _money_fields(pages: list[PageText], source_file: str) -> dict[str, dict[str
         "closing_balance_inr": r"Closing balance\s*\(INR\)\s*:\s*([\d,]+(?:\.\d+)?)",
         "taxable_value_inr": r"Taxable value\s*\(INR\)\s*([\d,]+(?:\.\d+)?)",
         "taxable_value_row_inr": r"(?m)^Outward taxable supplies\s+([\d,]+(?:\.\d+)?)",
-        "gross_turnover_inr": r"Gross turnover\s*/\s*receipts from business\s*([\d,]+(?:\.\d+)?)",
+        "gross_turnover_inr": r"(?:Gross turnover\s*/\s*)?receipts from business(?: or profession)?\s*([\d,]+(?:\.\d+)?)",
         "net_profit_before_tax_inr": r"Net profit before tax\s*\(as per P&L\)\s*([\d,]+(?:\.\d+)?)",
         "total_income_inr": r"Total income\s*\(after adjustments\)\s*([\d,]+(?:\.\d+)?)",
         "tax_payable_inr": r"Tax payable(?:\s*\(approx\.\))?\s*([\d,]+(?:\.\d+)?)",
@@ -85,7 +85,7 @@ def extract_document_fields(
     fields: dict[str, dict[str, Any]] = {}
     joined = "\n".join(page.text for page in pages)
     patterns = {
-        "legal_name": r"(?:Account holder|Legal name|Assessee name|Registered to|Name of enterprise)\s*:\s*([^\n]+)",
+        "legal_name": r"(?:Account holder|Legal name|Assessee name|Name of taxpayer|Registered to|Name of enterprise)\s*:\s*([^\n]+)",
         "entity_name": r"Entity name\s*:\s*([^\n]+)",
         "gstin": r"GSTIN\s*:\s*([0-9A-Z]{15})",
         "tax_period": r"Tax period\s*:\s*([^\n]+)",

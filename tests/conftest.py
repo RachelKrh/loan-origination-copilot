@@ -14,6 +14,9 @@ import uvicorn
 
 ROOT = Path(__file__).resolve().parents[1]
 
+# Tests never call a live model, even when OPENAI_API_KEY is set in .env. Set before any settings load.
+os.environ.setdefault("LLM_OFFLINE", "true")
+
 
 def _free_port() -> int:
     with socket.socket() as s:

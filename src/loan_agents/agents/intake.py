@@ -65,37 +65,37 @@ def classify(doc: StoredDocument) -> tuple[DocClassification, dict | None]:
         return DocClassification(doc_id=doc.doc_id, doc_type="UNKNOWN", confidence=0.0,
                                  reasoning="unreadable (no text layer, OCR unavailable or low confidence)",
                                  needs_human_review=True, method="unreadable"), None
-    dtype, conf = classify_by_rules(doc)
-    if dtype != "UNKNOWN":
-        hits = keyword_hits(doc)[dtype]
-        total = len(doc_config()["doc_types"][dtype]["keywords"])
-        others = [k for k in keyword_hits(doc) if k != dtype]
-        reason = f"keyword rules: matched {len(hits)} of {total} keywords for '{dtype}'"
-        if period:
-            reason += f"; period {period}"
-        if others:
-            reason += f"; also partly matched {', '.join(others)} (fewer keywords)"
-        return DocClassification(doc_id=doc.doc_id, doc_type=dtype, confidence=conf, reasoning=reason,
-                                 method="rules", evidence=hits), None
     types = doc_config()["doc_types"]
     res = llm.structured(
         "intake_classify",
         {"doc_types": {k: v["label"] for k, v in types.items()}, "filename": doc.filename,
          "text": injection.neutralise(doc.text)[:2500]},
         _LLMClass,
-        fallback=lambda: _LLMClass(doc_type="UNKNOWN", confidence=0.0,
-                                   reasoning="offline: rules could not classify; needs human review"),
+        fallback=lambda: _LLMClass(doc_type="UNKNOWN", confidence=0.0, reasoning="language model unavailable"),
     )
-    out: _LLMClass = res.output
-    dtype = out.doc_type if out.doc_type in types else "UNKNOWN"
-    review = dtype == "UNKNOWN" or out.confidence < 0.7
+    info = {"model": res.model, "prompt_version": res.prompt_version, "tokens": res.tokens,
+            "latency_ms": res.latency_ms}
     used_llm = res.model != llm.OFFLINE_MODEL
-    return (DocClassification(doc_id=doc.doc_id, doc_type=dtype, confidence=out.confidence,
-                              reasoning=out.reasoning[:300], needs_human_review=review,
-                              method="llm" if used_llm else "unclassified",
-                              evidence=[res.model, res.prompt_version] if used_llm else []),
-            {"model": res.model, "prompt_version": res.prompt_version, "tokens": res.tokens,
-             "latency_ms": res.latency_ms})
+    if used_llm:
+        out: _LLMClass = res.output
+        dtype = out.doc_type if out.doc_type in types else "UNKNOWN"
+        review = dtype == "UNKNOWN" or out.confidence < 0.7
+        return (DocClassification(doc_id=doc.doc_id, doc_type=dtype, confidence=out.confidence,
+                                  reasoning=out.reasoning[:300], needs_human_review=review,
+                                  method="llm", evidence=[res.model, res.prompt_version]), info)
+    # Degraded mode only (no model reachable): the keyword rules classify what they can, the rest goes to review.
+    dtype, conf = classify_by_rules(doc)
+    if dtype != "UNKNOWN":
+        hits = keyword_hits(doc)[dtype]
+        total = len(doc_config()["doc_types"][dtype]["keywords"])
+        reason = f"model unavailable; keyword fallback matched {len(hits)} of {total} keywords for '{dtype}'"
+        if period:
+            reason += f"; period {period}"
+        return DocClassification(doc_id=doc.doc_id, doc_type=dtype, confidence=conf, reasoning=reason,
+                                 needs_human_review=conf < 0.7, method="rules", evidence=hits), info
+    return DocClassification(doc_id=doc.doc_id, doc_type="UNKNOWN", confidence=0.0,
+                             reasoning="model unavailable and keyword fallback could not classify; needs human review",
+                             needs_human_review=True, method="unclassified"), info
 
 
 def constitution(classes: dict[str, DocClassification], business_name: str) -> Constitution | None:

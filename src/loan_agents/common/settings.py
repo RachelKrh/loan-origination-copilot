@@ -23,7 +23,11 @@ class Settings(BaseSettings):
     rag_api_key: str = ""
     rag_top_k: int = 4
 
-    # Force the offline (template) LLM even when Azure keys are present. Useful for tests.
+    # OpenAI API directly (used when Azure OpenAI is not configured).
+    openai_api_key: str = ""
+    openai_model: str = "gpt-5-mini"
+
+    # Force the offline (template) LLM even when API keys are present. Useful for tests.
     llm_offline: bool = False
 
     # Bank systems: services/mock_services (one app: /los, /bureau, /core-banking, /scorecard, /admin)
@@ -57,9 +61,24 @@ class Settings(BaseSettings):
         return self.as_of_date or date.today()
 
     @property
+    def llm_provider(self) -> str | None:
+        """'azure' when Azure OpenAI is fully configured, else 'openai' when OPENAI_API_KEY is set, else None."""
+        if self.llm_offline:
+            return None
+        if self.azure_openai_endpoint and self.azure_openai_api_key and self.azure_openai_chat_deployment:
+            return "azure"
+        if self.openai_api_key:
+            return "openai"
+        return None
+
+    @property
     def llm_online(self) -> bool:
-        return bool(not self.llm_offline and self.azure_openai_endpoint
-                    and self.azure_openai_api_key and self.azure_openai_chat_deployment)
+        return self.llm_provider is not None
+
+    @property
+    def chat_model_name(self) -> str:
+        """Model name recorded in the audit log and traces."""
+        return self.azure_openai_chat_deployment if self.llm_provider == "azure" else self.openai_model
 
 
 @lru_cache

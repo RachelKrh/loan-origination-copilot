@@ -1,12 +1,16 @@
 """Bridge between the workbench and the agent workflow (src/loan_agents).
 
-All workflow runs go through ONE background worker thread and a lock, so LangGraph's checkpoint store and
-copilot.db have a single writer. After every node the state is projected into copilot.db
-(loan_agents.workbench_sync), which is what the screens read while the agents are still running.
+Workflow runs go through a pool of worker threads (COPILOT_WORKERS, default 5), so several applications
+are processed in parallel. Each application has its own lock: one application never runs two jobs at once,
+and the underwriter's decision waits only for that application's run. Shared state is safe for concurrent
+use: LangGraph's SqliteSaver has its own lock, and copilot.db is written under the projection's write lock
+(loan_agents.workbench_sync). After every node the state is projected into copilot.db, which is what the
+screens read while the agents are still running.
 """
 from __future__ import annotations
 
 import logging
+import os
 import queue
 import threading
 import time
@@ -18,9 +22,17 @@ from loan_agents.tools import enterprise
 from . import config
 
 log = logging.getLogger("workbench.engine")
-LOCK = threading.RLock()
+WORKERS = max(1, int(os.environ.get("COPILOT_WORKERS", "5")))
 _jobs: queue.Queue = queue.Queue()
-_worker: threading.Thread | None = None
+_workers: list[threading.Thread] = []
+_workers_guard = threading.Lock()
+_app_locks: dict[str, threading.RLock] = {}
+_app_locks_guard = threading.Lock()
+
+
+def app_lock(ref: str) -> threading.RLock:
+    with _app_locks_guard:
+        return _app_locks.setdefault(ref, threading.RLock())
 
 
 def on_update(ref: str, state: dict, next_node: str | None) -> None:
@@ -31,10 +43,10 @@ def _loop() -> None:
     while True:
         ref, label, fn = _jobs.get()
         try:
-            with LOCK:
+            with app_lock(ref):
                 workbench_sync.set_run(ref, "running", f"Running: {label}")
                 fn()
-        except Exception as e:  # noqa: BLE001 - never kill the worker; show it on the case
+        except Exception as e:  # noqa: BLE001 - never kill a worker; show it on the case
             log.exception("job failed for %s", ref)
             workbench_sync.set_run(ref, "needs_human", f"Needs a person: {type(e).__name__}: {str(e)[:200]}")
         finally:
@@ -42,10 +54,12 @@ def _loop() -> None:
 
 
 def ensure_worker() -> None:
-    global _worker
-    if _worker is None or not _worker.is_alive():
-        _worker = threading.Thread(target=_loop, name="copilot-worker", daemon=True)
-        _worker.start()
+    with _workers_guard:
+        _workers[:] = [w for w in _workers if w.is_alive()]
+        while len(_workers) < WORKERS:
+            w = threading.Thread(target=_loop, name=f"copilot-worker-{len(_workers) + 1}", daemon=True)
+            w.start()
+            _workers.append(w)
 
 
 def submit(ref: str, label: str, fn) -> None:
@@ -72,12 +86,12 @@ def retry_score(ref: str, user: dict) -> None:
 
 def decide(ref: str, user: dict, **kw) -> service.View:
     """Synchronous: the underwriter waits for the gate (and the LOS write) to finish."""
-    with LOCK:
+    with app_lock(ref):
         return service.decide_as(ref, user, on_update=on_update, **kw)
 
 
 def retry_write(ref: str, user_id: str) -> service.View:
-    with LOCK:
+    with app_lock(ref):
         return service.retry_write(ref, user_id, on_update=on_update)
 
 

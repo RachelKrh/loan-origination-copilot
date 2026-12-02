@@ -1,6 +1,7 @@
 """LLM gateway. The only place that talks to a language model.
 
-- Azure OpenAI (chat deployment) when configured; otherwise a deterministic, clearly labelled
+- Azure OpenAI (chat deployment) when configured, else the OpenAI API (OPENAI_API_KEY, OPENAI_MODEL);
+  otherwise a deterministic, clearly labelled
   offline writer (`model="offline-template"`) so the workflow and demo run anywhere.
 - Prompts are versioned files in prompts/ and the version is recorded in the audit log.
 - Hard PII assertion on the rendered prompt before any call (CLAUDE.md rule 4).
@@ -67,13 +68,18 @@ _chat = None
 def _get_chat():
     global _chat
     if _chat is None:
-        from langchain_openai import AzureChatOpenAI
         s = get_settings()
-        _chat = AzureChatOpenAI(
-            azure_endpoint=s.azure_openai_endpoint, api_key=s.azure_openai_api_key,
-            api_version=s.azure_openai_api_version, azure_deployment=s.azure_openai_chat_deployment,
-            temperature=0, timeout=30, max_retries=2,
-        )
+        if s.llm_provider == "azure":
+            from langchain_openai import AzureChatOpenAI
+            _chat = AzureChatOpenAI(
+                azure_endpoint=s.azure_openai_endpoint, api_key=s.azure_openai_api_key,
+                api_version=s.azure_openai_api_version, azure_deployment=s.azure_openai_chat_deployment,
+                temperature=0, timeout=30, max_retries=2,
+            )
+        else:
+            from langchain_openai import ChatOpenAI
+            _chat = ChatOpenAI(model=s.openai_model, api_key=s.openai_api_key,
+                               temperature=0, timeout=60, max_retries=2)
     return _chat
 
 
@@ -113,7 +119,7 @@ def _structured(prompt_name: str, variables: dict, schema: type[T],
         _capture(version, prompt, OFFLINE_MODEL)
         return LLMResult(fallback(), OFFLINE_MODEL, version, 0, int((time.monotonic() - t0) * 1000))
 
-    _capture(version, prompt, s.azure_openai_chat_deployment)
+    _capture(version, prompt, s.chat_model_name)
     try:
         runnable = _get_chat().with_structured_output(schema, include_raw=True)
         res = runnable.invoke([("system", "You are a careful credit-operations assistant at a bank. "
@@ -123,7 +129,7 @@ def _structured(prompt_name: str, variables: dict, schema: type[T],
         if res.get("parsing_error") or res.get("parsed") is None:
             raise ValueError(f"unparseable output: {res.get('parsing_error')}")
         usage = getattr(res["raw"], "usage_metadata", None) or {}
-        return LLMResult(res["parsed"], s.azure_openai_chat_deployment, version,
+        return LLMResult(res["parsed"], s.chat_model_name, version,
                          int(usage.get("total_tokens", 0)), int((time.monotonic() - t0) * 1000))
     except Exception as e:  # noqa: BLE001 - degrade to deterministic writer, recorded in audit
         return LLMResult(fallback(), OFFLINE_MODEL, version, 0, int((time.monotonic() - t0) * 1000),
